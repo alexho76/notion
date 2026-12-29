@@ -1,0 +1,9 @@
+# One quote per line. Put the author after a | sign. Lines starting with # are ignored.
+What I cannot create, I do not understand. | Richard Feynman
+The purpose of computing is insight, not numbers. | Richard Hamming
+Fall seven times, get up eight. | Japanese proverb, 七転び八起き
+Perseverance is strength. | Japanese proverb, 継続は力なり
+Few, but ripe. | Carl Friedrich Gauss's motto
+Chance favours only the prepared mind. | Louis Pasteur
+If I have seen further, it is by standing on the shoulders of giants. | Isaac Newton
+A journey of a thousand miles begins with a single step. | Laozi
