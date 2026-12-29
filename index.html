@@ -796,12 +796,12 @@ function mount(box,n,link,given,key,solo){
    for(let l=0;l<NL;l++){let d='',P=[],cx=0,cy=0;for(let k=0;k<FP.n[l];k++,o+=2){const x=(A[o]+(B[o]-A[o])*u)/10,y=(A[o+1]+(B[o+1]-A[o+1])*u)/10;P.push(x,y);cx+=x;cy+=y}
     if(l===43){const n=FP.n[l];cx/=n;cy/=n;for(let k=0;k<n;k++){const x=P[2*k]-cx,y=P[2*k+1]-cy;P[2*k]=cx+x*cs-y*sn;P[2*k+1]=cy+x*sn+y*cs}}
     for(let k=0;k<FP.n[l];k++)d+=(k?'L':'M')+P[2*k].toFixed(2)+','+P[2*k+1].toFixed(2);ps[l].setAttribute('d',d+'Z')}};
-  const FX=0,FY=100,FS=1.52,rest=()=>{fg.setAttribute('transform',`translate(${FX} ${FY}) scale(${FS})`);rm.setAttribute('transform','translate(-300 -20) scale(.75)')};
+  const FX=0,FY=100,FS=1.52,SX=-50-1.2*Math.max(0,Math.min(1400,Math.max(0,Math.round((innerWidth/innerHeight*600/.95-880)/2)+(innerWidth/innerHeight*600/.95>900?60:0)))-84),rest=()=>{fg.setAttribute('transform',`translate(${FX+SX} ${FY}) scale(${FS})`);rm.setAttribute('transform','translate(-300 -20) scale(.75)')};
   let T=0,Tg=0,H=0,Hg=0,raf=0,t0=0,tl=0;const ez=x=>x*x*(3-2*x)*.75+x*.25;
   const frame=now=>{const dt=Math.min(.05,(now-tl)/1000||0);tl=now;const sec=(now-t0)/1000;
    T+=Math.sign(Tg-T)*Math.min(Math.abs(Tg-T),dt/(Tg>T?.55:.42));H+=(Hg-H)*Math.min(1,dt*5);
    if(!Hg&&H<.002&&T===0){H=0;draw(0);rest();raf=0;return}
-   const e=ez(T);draw(e*(K-1));fg.setAttribute('transform','translate('+(FX+Math.sin(sec*1.7)*5*H)+' '+(FY+Math.sin(sec*2.3)*8*H)+') rotate('+(Math.sin(sec*1.3)*2*H)+' 250 250) scale('+FS+') translate(200 230) scale('+(1+.22*e)+') translate(-200 -230)');
+   const e=ez(T);draw(e*(K-1));fg.setAttribute('transform','translate('+(FX+SX*(1-e)+Math.sin(sec*1.7)*5*H)+' '+(FY+Math.sin(sec*2.3)*8*H)+') rotate('+(Math.sin(sec*1.3)*2*H)+' 250 250) scale('+FS+') translate(200 230) scale('+(1+.22*e)+') translate(-200 -230)');
    rm.setAttribute('transform','translate('+(-300-70*H+Math.sin(sec*.9)*26*H)+' '+(-20-14*H+Math.cos(sec*.7)*14*H)+') scale('+(.75+.05*H)+')');
    raf=requestAnimationFrame(frame)};
   const go=v=>{Tg=v;Hg=v;if(!raf){t0=tl=performance.now();raf=requestAnimationFrame(frame)}};
