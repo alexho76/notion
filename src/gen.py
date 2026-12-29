@@ -117,20 +117,22 @@ body.day .sm[aria-checked=false] svg:nth-of-type(2){fill:#17131f}
 .cr{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:4px solid var(--w);height:68px;align-items:end}
 .cr.cn{height:30px;border:0;font:400 17px 'Archivo Black';color:var(--p);text-align:center}
 .cd{all:unset;cursor:pointer;text-align:center;font:400 43px/1 'Archivo Black';color:var(--w);opacity:.88;height:58px;position:relative;z-index:1;transition:translate .08s,scale .08s}
+.cd.tw:not(.on)::before{content:'';position:absolute;inset:6px -6px 4px;background:var(--HOT);opacity:.4;z-index:-1;clip-path:polygon(2% 10%,100% 0,98% 100%,0 92%)}
 .cd.sa{color:var(--p);opacity:1}.cd.su{color:var(--bad);opacity:1}
 .cd:hover{translate:0 -3px;scale:1.06;opacity:1}
 .cd.on{color:var(--HT);opacity:1}
 .cd.on::before{content:'';position:absolute;inset:2px -8px 0;background:var(--HOT);z-index:-1;clip-path:polygon(4% 14%,100% 0,96% 100%,0 88%);transform:rotate(-6deg)}
 .cd.td::after{content:'TODAY';position:absolute;left:50%;bottom:-6px;translate:-50% 0;font:400 11px 'Archivo Black';background:var(--w);color:var(--k);padding:1px 5px;z-index:2}
 .cd.ev:not(.td)::after{content:'';position:absolute;left:50%;bottom:-5px;width:12px;height:12px;border-radius:50%;background:var(--w);translate:-50% 0;border:2px solid var(--k)}
-.dh{position:absolute;left:626px;top:106px;width:236px;box-sizing:border-box;background:var(--k);color:var(--w);font:400 28px 'Archivo Black';padding:8px 16px;transform:rotate(-2deg);border:3px solid var(--w)}
-.dh small{font:20px DotGothic16}.dh b{float:right;font:400 14px 'Archivo Black';background:var(--HOT);color:var(--HT);padding:3px 7px;margin-top:6px}
+.dh{position:absolute;left:626px;top:106px;width:236px;box-sizing:border-box;background:var(--k);color:var(--w);font:400 25px 'Archivo Black';white-space:nowrap;padding:8px 16px;transform:rotate(-2deg);border:3px solid var(--w)}
+.dh small{font:20px DotGothic16}.dh b{float:none;display:inline-block;vertical-align:middle;font:400 13px 'Archivo Black';background:var(--HOT);color:var(--HT);padding:3px 6px;margin:0 0 4px 6px}
 .el{position:absolute;left:630px;top:172px;width:232px;margin:0;padding:0;list-style:none;color:var(--BX);font:21px/1.25 DotGothic16;max-height:104px;overflow:hidden}
 .el li{padding-left:26px;position:relative;margin-bottom:6px}.el li::before{content:'';position:absolute;left:2px;top:4px;width:12px;height:12px;border:3px solid var(--k);border-radius:50%}.el li.no{opacity:.55}
 .pad{position:absolute;left:588px;top:290px;width:272px;height:292px;box-sizing:border-box;background:var(--w);color:var(--k);border:6px solid var(--k);box-shadow:9px 9px 0 var(--i);transform:rotate(-3deg);padding:8px 14px}
 .pad h4{margin:0;font:400 30px 'Archivo Black'}.pad h4 span{background:var(--m);color:var(--w);padding:0 4px}
 .pad em{position:absolute;right:6px;top:10px;font:400 44px 'Anton';color:var(--bad);transform:rotate(-8deg);font-style:normal;letter-spacing:.02em}
 .pad textarea{display:block;width:100%;height:158px;margin-top:6px;border:0;background:repeating-linear-gradient(transparent 0 29px,#0003 29px 30px);color:var(--k);font:400 19px/30px 'Special Elite',monospace;resize:none;outline:0;padding:0}
+.pad.kd{height:auto;min-height:210px}.pad.kd .ph{position:absolute;right:-14px;top:-18px;font:400 16px 'Archivo Black';background:var(--k);color:var(--w);padding:4px 10px;transform:rotate(4deg);border:3px solid var(--w)}.pad.kd ul{list-style:none;margin:10px 0 0;padding:0;font:400 19px/1.3 'Special Elite',monospace}.pad.kd li{margin-bottom:7px}.pad.kd li b{display:inline-block;min-width:54px;font:400 17px 'Archivo Black';color:var(--m)}.pad.kd li.no{opacity:.55}
 .pad .act{position:absolute;right:12px;bottom:10px;font-size:16px;background:var(--k);color:var(--w)}
 .rw{position:absolute;left:0;height:56px;display:flex;align-items:center;gap:14px;color:var(--w);font:400 22px 'Archivo Black';cursor:pointer;box-sizing:border-box;padding:0 18px;transition:translate .08s cubic-bezier(.2,1.7,.4,1)}
 .rw:hover{translate:-8px 0}
@@ -458,20 +460,20 @@ const W={
    if(st.s==null||new Date(st.s).getUTCMonth()!==m||new Date(st.s).getUTCFullYear()!==y)st.s=(t>=Date.UTC(y,m,1)&&t<=Date.UTC(y,m,len))?t:Date.UTC(y,m,1);
    const sun=o.sun==='1',f=(new Date(Date.UTC(y,m,1)).getUTCDay()+(sun?0:6))%7,names=sun?['SUN','MON','TUE','WED','THU','FRI','SAT']:['MON','TUE','WED','THU','FRI','SAT','SUN'];
    const cells=[...Array(f).fill(0),...Array.from({length:len},(_,k)=>k+1)];while(cells.length%7)cells.push(0);
+   const tw=ms=>{const q=phase(ms);return q.wk>=1&&q.wk<=12&&!q.brk&&q.big.startsWith('Week')};
    let g='<div class="cal"><div class="cr cn">'+names.map(n=>`<span>${n}</span>`).join('')+'</div>';
-   for(let r=0;r<cells.length/7;r++){g+='<div class="cr">';for(const c of cells.slice(r*7,r*7+7)){if(!c){g+='<i></i>';continue}const ms=Date.UTC(y,m,c),dw=new Date(ms).getUTCDay();g+=`<button class="cd${dw===6?' sa':dw===0?' su':''}${ms===st.s?' on':''}${ms===t?' td':''}${ev[ms]?' ev':''}" data-d="${ms}">${c}</button>`}g+='</div>'}
+   for(let r=0;r<cells.length/7;r++){g+='<div class="cr">';for(const c of cells.slice(r*7,r*7+7)){if(!c){g+='<i></i>';continue}const ms=Date.UTC(y,m,c),dw=new Date(ms).getUTCDay();g+=`<button class="cd${dw===6?' sa':dw===0?' su':''}${ms===st.s?' on':''}${ms===t?' td':''}${ev[ms]?' ev':''}${tw(ms)?' tw':''}" data-d="${ms}">${c}</button>`}g+='</div>'}
    put('g',g+'</div>');
    const x=show(+V,{month:'long'}).toUpperCase();put('n',ab(26,6,420,letters(x,autoRec(x,m),64,m+3),'height:76px',-2,'ls'));put('yr',ab(676,30,60,`<b style="font-size:24px">${y}</b>`,'',-3,'tag hard'));
    const sd=new Date(st.s),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][sd.getUTCDay()];
    put('dh',`<div class="dh">${sd.getUTCMonth()+1}/${sd.getUTCDate()} <small>(${dn})</small>${st.s===t?'<b>TODAY</b>':''}</div>`);
    const es=ev[st.s]||[];put('el',`<ul class="el">${es.length?es.map(n=>`<li>${esc(n)}</li>`).join(''):'<li class="no">Nothing planned</li>'}</ul>`);
-   const lk='uw2:log:'+sd.toISOString().slice(0,10),lg=store.get(lk,{t:'',d:0}),key=lk+'|'+lg.d;
-   if(st.k!==key){st.k=key;put('log',`<div class="pad"><h4>Daily <span>L</span>og</h4>${lg.d?'<em>DONE!!</em>':''}<textarea data-lk="${lk}" placeholder="Write the day here">${esc(lg.t)}</textarea><button class="act ldone" data-lk="${lk}">${lg.d?'UNDO':'DONE!'}</button></div>`)}
+   const up=L.filter(e=>e.t>=t).sort((p,q)=>p.t-q.t).slice(0,5),ph=phase(t),fm=ms=>{const d=new Date(ms);return d.getUTCDate()+'/'+(d.getUTCMonth()+1)};
+   put('log',`<div class="pad kd"><h4>Key <span>D</span>ates</h4><div class="ph">${esc(ph.big.toUpperCase())}</div><ul>${up.length?up.map(e=>`<li><b>${fm(e.t)}</b>${esc(e.n)}</li>`).join(''):'<li class="no">Nothing coming up</li>'}</ul></div>`);
    return 6e4},
   on(el,o,st,re,ui){ui('<button class="mini" style="left:628px;top:30px;width:40px;height:34px" aria-label="Previous month (Q)">&lt;</button><button class="mini" style="left:742px;top:30px;width:40px;height:34px" aria-label="Next month (E)">&gt;</button>');
    const mv=d=>{st.i=(st.i||0)+d;st.s=null;re()},[a,b]=el.querySelectorAll('.mini');a.onclick=()=>mv(-1);b.onclick=()=>mv(1);
-   el.addEventListener('click',e=>{const c=e.target.closest('.cd');if(c){st.s=+c.dataset.d;re();return}const q=e.target.closest('.ldone');if(q){const k=q.dataset.lk,v=store.get(k,{t:'',d:0});v.d=v.d?0:1;store.set(k,v);re()}});
-   el.addEventListener('input',e=>{const a=e.target.closest('textarea[data-lk]');if(a){const v=store.get(a.dataset.lk,{t:'',d:0});v.t=a.value;store.set(a.dataset.lk,v)}});
+   el.addEventListener('click',e=>{const c=e.target.closest('.cd');if(c){st.s=+c.dataset.d;re();return}});
    keys(el,e=>{const k=e.key;if(k==='q'||k==='Q')mv(-1);else if(k==='e'||k==='E')mv(1);else{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[k];if(d&&st.s!=null){e.preventDefault();st.s+=d*DAY;const x=new Date(st.s),n=new Date(today());st.i=(x.getUTCFullYear()-n.getUTCFullYear())*12+x.getUTCMonth()-n.getUTCMonth();re()}}})}},
  tasks:{W:880,H:620,o:{list:''},f:[['list','Tasks','textarea']],ph:{list:'Buy a notebook | B | new'},bg:'k',seed:14,
   back:()=>'',art:()=>rays(110,330,22,'var(--i)','r'+uid++),
@@ -619,7 +621,7 @@ if(name==='header'||Object.hasOwn(W,name||'')){
  document.body.innerHTML='<main class="gal"><div class="top"><p>Pick a theme for everything. To change one widget, open its cog. Then copy its link, paste it into Notion and choose Embed.</p>'+TABS()+'</div><div class="tiles"></div></main>';
  const G=document.querySelector('.tiles');
  const LAB={todo:['Header: To-do list','Title banner for the to-do section. Hover it, nothing to click.'],courses:['Header: Courses','Title banner for your units.'],schedule:['Header: Schedule','Title banner for the timetable.'],database:['Header: Database','Title banner for the database section.'],reminders:['Header: Reminders','Title banner for reminders.'],goals:['Header: Goals','Title banner for goals.'],
- countdown:['Countdown','Days until your next event. Click to jump to the next one. Events come from events.txt or the cog.'],weather:['Weather','Today near you. Click to flip between now, hourly rain and details.'],focus:['Focus timer','Study timer. Start, pause, reset, and add or remove 5 minutes.'],calendar:['Calendar','Click a day, then write in its Daily Log and mark it DONE. Q and E (or the arrows) change month. Events come from events.txt or the cog.'],tasks:['To-do list','Click the tag to change status, click a row to select it, scroll the wheel. Q and E change the sort order.'],courses:['Units','Click a unit, then click hearts to show how far through it you are.'],stats:['Stats','Click a skill to level it up, shift-click to level it down.'],menu:['Menu','Links to your Notion pages. Put the links in the cog.'],semester:['Semester tracker','Weeks 1 to 12 of the Monash semester. Click a week to inspect it.'],quote:['Quote','Cycles through quotes.txt. Arrows or click for the next one.']};
+ countdown:['Countdown','Days until your next event. Click to jump to the next one. Events come from events.txt or the cog.'],weather:['Weather','Today near you. Click to flip between now, hourly rain and details.'],focus:['Focus timer','Study timer. Start, pause, reset, and add or remove 5 minutes.'],calendar:['Calendar','Month grid with today marked, teaching weeks shaded and the next key dates. Click a day to see its events. Q and E (or the arrows) change month. Events come from events.txt or the cog.'],tasks:['To-do list','Click the tag to change status, click a row to select it, scroll the wheel. Q and E change the sort order.'],courses:['Units','Click a unit, then click hearts to show how far through it you are.'],stats:['Stats','Click a skill to level it up, shift-click to level it down.'],menu:['Menu','Links to your Notion pages. Put the links in the cog.'],semester:['Semester tracker','Weeks 1 to 12 of the Monash semester. Click a week to inspect it.'],quote:['Quote','Cycles through quotes.txt. Arrows or click for the next one.']};
  const add=(n,link,span,r,key,given={})=>{const f=document.createElement('figure');f.className='fg';f.style.gridColumn='span '+span;const t=document.createElement('section');t.className='t';t.setAttribute('aria-label',key);t.style.cssText=`aspect-ratio:${r}`;const L=key.startsWith('clock ')?['Clock: '+(given.face==='moment'?'Time of day':given.face[0].toUpperCase()+given.face.slice(1)),'Click for the exact time with seconds.']:LAB[key]||[key,''];const c=document.createElement('figcaption');c.innerHTML='<b>'+L[0]+'</b><span>'+L[1]+'</span>';f.append(t,c);G.append(f);mount(t,n,link,given,'uw2:gallery:'+key,false)};
  for(const h of['todo','courses','schedule'])add('header',{h},12,'1400/240',h);
  for(const h of['database','reminders','goals'])add('header',{h},4,'760/240',h);
