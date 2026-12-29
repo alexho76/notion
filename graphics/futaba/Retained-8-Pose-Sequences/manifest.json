@@ -1,0 +1,424 @@
+{
+  "sequences": [
+    2,
+    6,
+    7,
+    8,
+    12,
+    13,
+    17,
+    18
+  ],
+  "width": 384,
+  "height": 384,
+  "frames": [
+    {
+      "sequence": 2,
+      "frame": "A",
+      "filename": "02-salute/A.png",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        22,
+        22,
+        358,
+        356
+      ]
+    },
+    {
+      "sequence": 2,
+      "frame": "B",
+      "filename": "02-salute/B.png",
+      "cell": {
+        "x": 384,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        22,
+        28,
+        362,
+        354
+      ]
+    },
+    {
+      "sequence": 2,
+      "frame": "C",
+      "filename": "02-salute/C.png",
+      "cell": {
+        "x": 768,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        23,
+        27,
+        367,
+        353
+      ]
+    },
+    {
+      "sequence": 6,
+      "frame": "A",
+      "filename": "06-spark/A.png",
+      "cell": {
+        "x": 0,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        29,
+        25,
+        330,
+        353
+      ]
+    },
+    {
+      "sequence": 6,
+      "frame": "B",
+      "filename": "06-spark/B.png",
+      "cell": {
+        "x": 384,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        54,
+        28,
+        308,
+        353
+      ]
+    },
+    {
+      "sequence": 6,
+      "frame": "C",
+      "filename": "06-spark/C.png",
+      "cell": {
+        "x": 768,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        14,
+        32,
+        350,
+        353
+      ]
+    },
+    {
+      "sequence": 7,
+      "frame": "A",
+      "filename": "07-idea/A.png",
+      "cell": {
+        "x": 0,
+        "y": 768,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        27,
+        43,
+        337,
+        344
+      ]
+    },
+    {
+      "sequence": 7,
+      "frame": "B",
+      "filename": "07-idea/B.png",
+      "cell": {
+        "x": 384,
+        "y": 768,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        37,
+        35,
+        341,
+        342
+      ]
+    },
+    {
+      "sequence": 7,
+      "frame": "C",
+      "filename": "07-idea/C.png",
+      "cell": {
+        "x": 768,
+        "y": 768,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        46,
+        33,
+        349,
+        341
+      ]
+    },
+    {
+      "sequence": 8,
+      "frame": "A",
+      "filename": "08-visor-focus/A.png",
+      "cell": {
+        "x": 0,
+        "y": 1152,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        32,
+        38,
+        359,
+        333
+      ]
+    },
+    {
+      "sequence": 8,
+      "frame": "B",
+      "filename": "08-visor-focus/B.png",
+      "cell": {
+        "x": 384,
+        "y": 1152,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        17,
+        50,
+        354,
+        333
+      ]
+    },
+    {
+      "sequence": 8,
+      "frame": "C",
+      "filename": "08-visor-focus/C.png",
+      "cell": {
+        "x": 768,
+        "y": 1152,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        24,
+        35,
+        352,
+        336
+      ]
+    },
+    {
+      "sequence": 12,
+      "frame": "A",
+      "filename": "12-laptop/A.png",
+      "cell": {
+        "x": 1152,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        31,
+        31,
+        338,
+        343
+      ]
+    },
+    {
+      "sequence": 12,
+      "frame": "B",
+      "filename": "12-laptop/B.png",
+      "cell": {
+        "x": 1536,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        13,
+        21,
+        350,
+        343
+      ]
+    },
+    {
+      "sequence": 12,
+      "frame": "C",
+      "filename": "12-laptop/C.png",
+      "cell": {
+        "x": 1920,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        11,
+        58,
+        360,
+        317
+      ]
+    },
+    {
+      "sequence": 13,
+      "frame": "A",
+      "filename": "13-float/A.png",
+      "cell": {
+        "x": 1152,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        92,
+        28,
+        322,
+        334
+      ]
+    },
+    {
+      "sequence": 13,
+      "frame": "B",
+      "filename": "13-float/B.png",
+      "cell": {
+        "x": 1536,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        45,
+        20,
+        309,
+        328
+      ]
+    },
+    {
+      "sequence": 13,
+      "frame": "C",
+      "filename": "13-float/C.png",
+      "cell": {
+        "x": 1920,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        28,
+        49,
+        289,
+        341
+      ]
+    },
+    {
+      "sequence": 17,
+      "frame": "A",
+      "filename": "17-idle/A.png",
+      "cell": {
+        "x": 1152,
+        "y": 768,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        85,
+        34,
+        328,
+        366
+      ]
+    },
+    {
+      "sequence": 17,
+      "frame": "B",
+      "filename": "17-idle/B.png",
+      "cell": {
+        "x": 1536,
+        "y": 768,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        96,
+        36,
+        286,
+        367
+      ]
+    },
+    {
+      "sequence": 17,
+      "frame": "C",
+      "filename": "17-idle/C.png",
+      "cell": {
+        "x": 1920,
+        "y": 768,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        96,
+        29,
+        228,
+        365
+      ]
+    },
+    {
+      "sequence": 18,
+      "frame": "A",
+      "filename": "18-headphones/A.png",
+      "cell": {
+        "x": 1152,
+        "y": 1152,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        61,
+        27,
+        322,
+        357
+      ]
+    },
+    {
+      "sequence": 18,
+      "frame": "B",
+      "filename": "18-headphones/B.png",
+      "cell": {
+        "x": 1536,
+        "y": 1152,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        79,
+        27,
+        304,
+        357
+      ]
+    },
+    {
+      "sequence": 18,
+      "frame": "C",
+      "filename": "18-headphones/C.png",
+      "cell": {
+        "x": 1920,
+        "y": 1152,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": [
+        113,
+        27,
+        271,
+        357
+      ]
+    }
+  ]
+}

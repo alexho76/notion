@@ -1,0 +1,921 @@
+{
+  "sampledPoseCount": 101,
+  "rasterBoundsSampleCount": 21,
+  "minimumCanvasMargin": 24,
+  "maximumScreenViewingAngleDeg": 44.020391319883664,
+  "uniqueSVGIds": 61,
+  "jointLengthsConstant": true,
+  "consistentLayerTopology": true,
+  "noSignedBendReversal": true,
+  "checks": [
+    {
+      "t": 0,
+      "aim": 0.7496869349405249,
+      "screenViewingAngleDeg": 41.43673349570081,
+      "leadKneeBendDeg": -150,
+      "trailKneeBendDeg": -72,
+      "reachElbowBendDeg": 96,
+      "freeElbowBendDeg": -22
+    },
+    {
+      "t": 0.01,
+      "aim": 0.7496543180207216,
+      "screenViewingAngleDeg": 41.43955728001678,
+      "leadKneeBendDeg": -149.88108544392298,
+      "trailKneeBendDeg": -72.00481707967975,
+      "reachElbowBendDeg": 95.94679262608696,
+      "freeElbowBendDeg": -21.989343999999996
+    },
+    {
+      "t": 0.02,
+      "aim": 0.749557739226726,
+      "screenViewingAngleDeg": 41.44791758931318,
+      "leadKneeBendDeg": -149.5302613312901,
+      "trailKneeBendDeg": -72.01903835303088,
+      "reachElbowBendDeg": 95.78997926956518,
+      "freeElbowBendDeg": -21.957952000000002
+    },
+    {
+      "t": 0.03,
+      "aim": 0.7493987147774713,
+      "screenViewingAngleDeg": 41.46168047581438,
+      "leadKneeBendDeg": -148.95640699549853,
+      "trailKneeBendDeg": -72.04231887152115,
+      "reachElbowBendDeg": 95.53377307826088,
+      "freeElbowBendDeg": -21.906687999999995
+    },
+    {
+      "t": 0.04,
+      "aim": 0.7491783196074088,
+      "screenViewingAngleDeg": 41.480748552044346,
+      "leadKneeBendDeg": -148.16840176994543,
+      "trailKneeBendDeg": -72.0743136866184,
+      "reachElbowBendDeg": 95.1823872,
+      "freeElbowBendDeg": -21.836416
+    },
+    {
+      "t": 0.05,
+      "aim": 0.7488972936411645,
+      "screenViewingAngleDeg": 41.50505185768182,
+      "leadKneeBendDeg": -147.17512498802796,
+      "trailKneeBendDeg": -72.1146778497903,
+      "reachElbowBendDeg": 94.7400347826087,
+      "freeElbowBendDeg": -21.748
+    },
+    {
+      "t": 0.06,
+      "aim": 0.7485561510342441,
+      "screenViewingAngleDeg": 41.53453844378622,
+      "leadKneeBendDeg": -145.98545598314337,
+      "trailKneeBendDeg": -72.16306641250476,
+      "reachElbowBendDeg": 94.21092897391303,
+      "freeElbowBendDeg": -21.642304
+    },
+    {
+      "t": 0.07,
+      "aim": 0.748155289221993,
+      "screenViewingAngleDeg": 41.56916496954717,
+      "leadKneeBendDeg": -144.6082740886888,
+      "trailKneeBendDeg": -72.2191344262295,
+      "reachElbowBendDeg": 93.5992829217391,
+      "freeElbowBendDeg": -21.520192000000005
+    },
+    {
+      "t": 0.08,
+      "aim": 0.7476950950205858,
+      "screenViewingAngleDeg": 41.60888757009904,
+      "leadKneeBendDeg": -143.05245863806147,
+      "trailKneeBendDeg": -72.28253694243233,
+      "reachElbowBendDeg": 92.90930977391305,
+      "freeElbowBendDeg": -21.382528
+    },
+    {
+      "t": 0.09,
+      "aim": 0.7471760453959251,
+      "screenViewingAngleDeg": 41.65365321936615,
+      "leadKneeBendDeg": -141.32688896465854,
+      "trailKneeBendDeg": -72.35292901258101,
+      "reachElbowBendDeg": 92.14522267826086,
+      "freeElbowBendDeg": -21.230176
+    },
+    {
+      "t": 0.1,
+      "aim": 0.7465988008650226,
+      "screenViewingAngleDeg": 41.70339177881289,
+      "leadKneeBendDeg": -139.44044440187722,
+      "trailKneeBendDeg": -72.42996568814334,
+      "reachElbowBendDeg": 91.31123478260866,
+      "freeElbowBendDeg": -21.063999999999997
+    },
+    {
+      "t": 0.11,
+      "aim": 0.7459642898239063,
+      "screenViewingAngleDeg": 41.758008890988386,
+      "leadKneeBendDeg": -137.40200428311465,
+      "trailKneeBendDeg": -72.5133020205871,
+      "reachElbowBendDeg": 90.4115592347826,
+      "freeElbowBendDeg": -20.884864
+    },
+    {
+      "t": 0.12,
+      "aim": 0.7452737824087288,
+      "screenViewingAngleDeg": 41.817379845694745,
+      "leadKneeBendDeg": -135.22044794176804,
+      "trailKneeBendDeg": -72.6025930613801,
+      "reachElbowBendDeg": 89.45040918260871,
+      "freeElbowBendDeg": -20.693632
+    },
+    {
+      "t": 0.13,
+      "aim": 0.7445289527932368,
+      "screenViewingAngleDeg": 41.88134451649714,
+      "leadKneeBendDeg": -132.90465471123457,
+      "trailKneeBendDeg": -72.69749386199008,
+      "reachElbowBendDeg": 88.43199777391304,
+      "freeElbowBendDeg": -20.491168000000005
+    },
+    {
+      "t": 0.14,
+      "aim": 0.7437319291055371,
+      "screenViewingAngleDeg": 41.94970343632063,
+      "leadKneeBendDeg": -130.4635039249114,
+      "trailKneeBendDeg": -72.79765947388486,
+      "reachElbowBendDeg": 87.36053815652173,
+      "freeElbowBendDeg": -20.278336
+    },
+    {
+      "t": 0.15,
+      "aim": 0.742885330408857,
+      "screenViewingAngleDeg": 42.022215053353804,
+      "leadKneeBendDeg": -127.90587491619577,
+      "trailKneeBendDeg": -72.90274494853222,
+      "reachElbowBendDeg": 86.24024347826087,
+      "freeElbowBendDeg": -20.055999999999997
+    },
+    {
+      "t": 0.16,
+      "aim": 0.7419922904332541,
+      "screenViewingAngleDeg": 42.09859418276666,
+      "leadKneeBendDeg": -125.24064701848482,
+      "trailKneeBendDeg": -73.01240533739991,
+      "reachElbowBendDeg": 85.0753268869565,
+      "freeElbowBendDeg": -19.825024
+    },
+    {
+      "t": 0.17,
+      "aim": 0.741056467966827,
+      "screenViewingAngleDeg": 42.17851164620472,
+      "leadKneeBendDeg": -122.47669956517575,
+      "trailKneeBendDeg": -73.12629569195579,
+      "reachElbowBendDeg": 83.87000153043478,
+      "freeElbowBendDeg": -19.586271999999997
+    },
+    {
+      "t": 0.18,
+      "aim": 0.7400820440154119,
+      "screenViewingAngleDeg": 42.26159506994226,
+      "leadKneeBendDeg": -119.62291188966573,
+      "trailKneeBendDeg": -73.24407106366756,
+      "reachElbowBendDeg": 82.62848055652175,
+      "freeElbowBendDeg": -19.340608000000003
+    },
+    {
+      "t": 0.19,
+      "aim": 0.7390737060194836,
+      "screenViewingAngleDeg": 42.34743079415676,
+      "leadKneeBendDeg": -116.68816332535201,
+      "trailKneeBendDeg": -73.36538650400306,
+      "reachElbowBendDeg": 81.35497711304345,
+      "freeElbowBendDeg": -19.088896000000002
+    },
+    {
+      "t": 0.2,
+      "aim": 0.7380366195774108,
+      "screenViewingAngleDeg": 42.43556683009733,
+      "leadKneeBendDeg": -113.68133320563163,
+      "trailKneeBendDeg": -73.48989706443004,
+      "reachElbowBendDeg": 80.05370434782611,
+      "freeElbowBendDeg": -18.832
+    },
+    {
+      "t": 0.21,
+      "aim": 0.7369763882677519,
+      "screenViewingAngleDeg": 42.52551678889336,
+      "leadKneeBendDeg": -110.61130086390192,
+      "trailKneeBendDeg": -73.61725779641633,
+      "reachElbowBendDeg": 78.72887540869566,
+      "freeElbowBendDeg": -18.570784
+    },
+    {
+      "t": 0.22,
+      "aim": 0.7358990022930001,
+      "screenViewingAngleDeg": 42.616764695197,
+      "leadKneeBendDeg": -107.48694563356,
+      "trailKneeBendDeg": -73.74712375142965,
+      "reachElbowBendDeg": 77.38470344347827,
+      "freeElbowBendDeg": -18.306112
+    },
+    {
+      "t": 0.23,
+      "aim": 0.7348107767867262,
+      "screenViewingAngleDeg": 42.70877059046972,
+      "leadKneeBendDeg": -104.31714684800306,
+      "trailKneeBendDeg": -73.87914998093785,
+      "reachElbowBendDeg": 76.0254016,
+      "freeElbowBendDeg": -18.038847999999998
+    },
+    {
+      "t": 0.24,
+      "aim": 0.7337182807392054,
+      "screenViewingAngleDeg": 42.80097682412807,
+      "leadKneeBendDeg": -101.11078384062829,
+      "trailKneeBendDeg": -74.0129915364087,
+      "reachElbowBendDeg": 74.65518302608695,
+      "freeElbowBendDeg": -17.769855999999997
+    },
+    {
+      "t": 0.25,
+      "aim": 0.7326282576070455,
+      "screenViewingAngleDeg": 42.8928149255164,
+      "leadKneeBendDeg": -97.87673594483287,
+      "trailKneeBendDeg": -74.14830346930995,
+      "reachElbowBendDeg": 73.27826086956523,
+      "freeElbowBendDeg": -17.5
+    },
+    {
+      "t": 0.26,
+      "aim": 0.7315475387832975,
+      "screenViewingAngleDeg": 42.983712945325166,
+      "leadKneeBendDeg": -94.62388249401398,
+      "trailKneeBendDeg": -74.28474083110942,
+      "reachElbowBendDeg": 71.89884827826089,
+      "freeElbowBendDeg": -17.230144
+    },
+    {
+      "t": 0.27,
+      "aim": 0.7304829512185215,
+      "screenViewingAngleDeg": 43.07310315118304,
+      "leadKneeBendDeg": -91.36110282156879,
+      "trailKneeBendDeg": -74.42195867327489,
+      "reachElbowBendDeg": 70.52115839999999,
+      "freeElbowBendDeg": -16.961152
+    },
+    {
+      "t": 0.28,
+      "aim": 0.7294412206019192,
+      "screenViewingAngleDeg": 43.16042995832791,
+      "leadKneeBendDeg": -88.09727626089455,
+      "trailKneeBendDeg": -74.5596120472741,
+      "reachElbowBendDeg": 69.1494043826087,
+      "freeElbowBendDeg": -16.693887999999998
+    },
+    {
+      "t": 0.29,
+      "aim": 0.7284288716352626,
+      "screenViewingAngleDeg": 43.2451579721919,
+      "leadKneeBendDeg": -84.84128214538839,
+      "trailKneeBendDeg": -74.69735600457491,
+      "reachElbowBendDeg": 67.78779937391305,
+      "freeElbowBendDeg": -16.429216
+    },
+    {
+      "t": 0.3,
+      "aim": 0.7274521270600252,
+      "screenViewingAngleDeg": 43.3267800152025,
+      "leadKneeBendDeg": -81.60199980844747,
+      "trailKneeBendDeg": -74.83484559664505,
+      "reachElbowBendDeg": 66.44055652173911,
+      "freeElbowBendDeg": -16.168
+    },
+    {
+      "t": 0.31,
+      "aim": 0.7265168072274677,
+      "screenViewingAngleDeg": 43.404825005009016,
+      "leadKneeBendDeg": -78.38830858346904,
+      "trailKneeBendDeg": -74.97173587495234,
+      "reachElbowBendDeg": 65.11188897391305,
+      "freeElbowBendDeg": -15.911104
+    },
+    {
+      "t": 0.32,
+      "aim": 0.7256282321285313,
+      "screenViewingAngleDeg": 43.478865545729676,
+      "leadKneeBendDeg": -75.20908780385022,
+      "trailKneeBendDeg": -75.10768189096454,
+      "reachElbowBendDeg": 63.806009878260895,
+      "freeElbowBendDeg": -15.659392000000002
+    },
+    {
+      "t": 0.33,
+      "aim": 0.7247911279198166,
+      "screenViewingAngleDeg": 43.54852508786915,
+      "leadKneeBendDeg": -72.07321680298823,
+      "trailKneeBendDeg": -75.24233869614945,
+      "reachElbowBendDeg": 62.5271323826087,
+      "freeElbowBendDeg": -15.413727999999999
+    },
+    {
+      "t": 0.34,
+      "aim": 0.724009540086911,
+      "screenViewingAngleDeg": 43.61348450660745,
+      "leadKneeBendDeg": -68.98957491428025,
+      "trailKneeBendDeg": -75.37536134197484,
+      "reachElbowBendDeg": 61.27946963478263,
+      "freeElbowBendDeg": -15.174976000000001
+    },
+    {
+      "t": 0.35,
+      "aim": 0.7232867554686825,
+      "screenViewingAngleDeg": 43.67348794270598,
+      "leadKneeBendDeg": -65.96704147112347,
+      "trailKneeBendDeg": -75.5064048799085,
+      "reachElbowBendDeg": 60.06723478260872,
+      "freeElbowBendDeg": -14.944
+    },
+    {
+      "t": 0.36,
+      "aim": 0.7226252354168669,
+      "screenViewingAngleDeg": 43.72834774593489,
+      "leadKneeBendDeg": -63.014495806915036,
+      "trailKneeBendDeg": -75.63512436141822,
+      "reachElbowBendDeg": 58.894640973913056,
+      "freeElbowBendDeg": -14.721663999999997
+    },
+    {
+      "t": 0.37,
+      "aim": 0.7220265623746085,
+      "screenViewingAngleDeg": 43.777948358451766,
+      "leadKneeBendDeg": -60.14081725505223,
+      "trailKneeBendDeg": -75.7611748379718,
+      "reachElbowBendDeg": 57.76590135652174,
+      "freeElbowBendDeg": -14.508832000000002
+    },
+    {
+      "t": 0.38,
+      "aim": 0.7214914021156532,
+      "screenViewingAngleDeg": 43.822248975810396,
+      "leadKneeBendDeg": -57.35488514893204,
+      "trailKneeBendDeg": -75.88421136103698,
+      "reachElbowBendDeg": 56.685229078260846,
+      "freeElbowBendDeg": -14.306368
+    },
+    {
+      "t": 0.39,
+      "aim": 0.7210194837832743,
+      "screenViewingAngleDeg": 43.86128482715104,
+      "leadKneeBendDeg": -54.66557882195194,
+      "trailKneeBendDeg": -76.00388898208159,
+      "reachElbowBendDeg": 55.65683728695652,
+      "freeElbowBendDeg": -14.115136
+    },
+    {
+      "t": 0.4,
+      "aim": 0.7206095996962472,
+      "screenViewingAngleDeg": 43.89516692455903,
+      "leadKneeBendDeg": -52.081777607508826,
+      "trailKneeBendDeg": -76.11986275257338,
+      "reachElbowBendDeg": 54.68493913043477,
+      "freeElbowBendDeg": -13.936
+    },
+    {
+      "t": 0.41,
+      "aim": 0.7202596266416161,
+      "screenViewingAngleDeg": 43.92408014545842,
+      "leadKneeBendDeg": -49.61236083900012,
+      "trailKneeBendDeg": -76.23178772398018,
+      "reachElbowBendDeg": 53.773747756521715,
+      "freeElbowBendDeg": -13.769824
+    },
+    {
+      "t": 0.42,
+      "aim": 0.71996657004618,
+      "screenViewingAngleDeg": 43.94827953203185,
+      "leadKneeBendDeg": -47.266207849822806,
+      "trailKneeBendDeg": -76.33931894776974,
+      "reachElbowBendDeg": 52.927476313043485,
+      "freeElbowBendDeg": -13.617472
+    },
+    {
+      "t": 0.43,
+      "aim": 0.7197266320089029,
+      "screenViewingAngleDeg": 43.96808471866517,
+      "leadKneeBendDeg": -45.05219797337419,
+      "trailKneeBendDeg": -76.44211147540985,
+      "reachElbowBendDeg": 52.1503379478261,
+      "freeElbowBendDeg": -13.479807999999997
+    },
+    {
+      "t": 0.44,
+      "aim": 0.7195353036862542,
+      "screenViewingAngleDeg": 43.983872432737044,
+      "leadKneeBendDeg": -42.97921054305145,
+      "trailKneeBendDeg": -76.53982035836829,
+      "reachElbowBendDeg": 51.446545808695674,
+      "freeElbowBendDeg": -13.357696000000002
+    },
+    {
+      "t": 0.45,
+      "aim": 0.7193874819562791,
+      "screenViewingAngleDeg": 43.996067055882044,
+      "leadKneeBendDeg": -41.05612489225172,
+      "trailKneeBendDeg": -76.63210064811285,
+      "reachElbowBendDeg": 50.82031304347825,
+      "freeElbowBendDeg": -13.251999999999999
+    },
+    {
+      "t": 0.46,
+      "aim": 0.7192776096522515,
+      "screenViewingAngleDeg": 44.00512928204122,
+      "leadKneeBendDeg": -39.291820354372206,
+      "trailKneeBendDeg": -76.71860739611131,
+      "reachElbowBendDeg": 50.275852800000024,
+      "freeElbowBendDeg": -13.163583999999998
+    },
+    {
+      "t": 0.47,
+      "aim": 0.719199837962619,
+      "screenViewingAngleDeg": 44.0115429647555,
+      "leadKneeBendDeg": -37.69517626281008,
+      "trailKneeBendDeg": -76.7989956538315,
+      "reachElbowBendDeg": 49.81737822608699,
+      "freeElbowBendDeg": -13.093312000000001
+    },
+    {
+      "t": 0.48,
+      "aim": 0.7191482088514488,
+      "screenViewingAngleDeg": 44.015800308548606,
+      "leadKneeBendDeg": -36.275071950962555,
+      "trailKneeBendDeg": -76.87292047274113,
+      "reachElbowBendDeg": 49.44910246956519,
+      "freeElbowBendDeg": -13.042048000000001
+    },
+    {
+      "t": 0.49,
+      "aim": 0.7191168545742141,
+      "screenViewingAngleDeg": 44.01838562689122,
+      "leadKneeBendDeg": -35.04038675222682,
+      "trailKneeBendDeg": -76.94003690430804,
+      "reachElbowBendDeg": 49.17523867826088,
+      "freeElbowBendDeg": -13.010655999999999
+    },
+    {
+      "t": 0.5,
+      "aim": 0.719100210558499,
+      "screenViewingAngleDeg": 44.01975796090688,
+      "leadKneeBendDeg": -34,
+      "trailKneeBendDeg": -77,
+      "reachElbowBendDeg": 49,
+      "freeElbowBendDeg": -13
+    },
+    {
+      "t": 0.51,
+      "aim": 0.7190925288807299,
+      "screenViewingAngleDeg": 44.020391319883664,
+      "leadKneeBendDeg": -33.063805247773175,
+      "trailKneeBendDeg": -77.02681109569195,
+      "reachElbowBendDeg": 48.87567332173916,
+      "freeElbowBendDeg": -13.060384
+    },
+    {
+      "t": 0.52,
+      "aim": 0.7190931883140734,
+      "screenViewingAngleDeg": 44.020336949490044,
+      "leadKneeBendDeg": -32.13606404903746,
+      "trailKneeBendDeg": -76.99626352725888,
+      "reachElbowBendDeg": 48.75179353043481,
+      "freeElbowBendDeg": -13.238272
+    },
+    {
+      "t": 0.53,
+      "aim": 0.7191047575662974,
+      "screenViewingAngleDeg": 44.01938305395101,
+      "leadKneeBendDeg": -31.217207737189938,
+      "trailKneeBendDeg": -76.91070034616851,
+      "reachElbowBendDeg": 48.62844577391303,
+      "freeElbowBendDeg": -13.528768
+    },
+    {
+      "t": 0.54,
+      "aim": 0.7191298967117213,
+      "screenViewingAngleDeg": 44.017310251519845,
+      "leadKneeBendDeg": -30.307667645627802,
+      "trailKneeBendDeg": -76.77246460388866,
+      "reachElbowBendDeg": 48.50571519999997,
+      "freeElbowBendDeg": -13.926976000000003
+    },
+    {
+      "t": 0.55,
+      "aim": 0.7191713327867999,
+      "screenViewingAngleDeg": 44.013893546059386,
+      "leadKneeBendDeg": -29.40787510774831,
+      "trailKneeBendDeg": -76.58389935188715,
+      "reachElbowBendDeg": 48.38368695652173,
+      "freeElbowBendDeg": -14.428
+    },
+    {
+      "t": 0.56,
+      "aim": 0.7192318353893095,
+      "screenViewingAngleDeg": 44.0089042880739,
+      "leadKneeBendDeg": -28.51826145694855,
+      "trailKneeBendDeg": -76.3473476416317,
+      "reachElbowBendDeg": 48.26244619130438,
+      "freeElbowBendDeg": -15.026944000000006
+    },
+    {
+      "t": 0.57,
+      "aim": 0.7193141919168474,
+      "screenViewingAngleDeg": 44.00211215548135,
+      "leadKneeBendDeg": -27.639258026625797,
+      "trailKneeBendDeg": -76.06515252459016,
+      "reachElbowBendDeg": 48.1420780521739,
+      "freeElbowBendDeg": -15.718911999999994
+    },
+    {
+      "t": 0.58,
+      "aim": 0.7194211821486902,
+      "screenViewingAngleDeg": 43.993287179243225,
+      "leadKneeBendDeg": -26.771296150177193,
+      "trailKneeBendDeg": -75.73965705223027,
+      "reachElbowBendDeg": 48.02266768695654,
+      "freeElbowBendDeg": -16.499007999999996
+    },
+    {
+      "t": 0.59,
+      "aim": 0.7195555519432043,
+      "screenViewingAngleDeg": 43.98220183385404,
+      "leadKneeBendDeg": -25.914807160999885,
+      "trailKneeBendDeg": -75.37320427601982,
+      "reachElbowBendDeg": 47.90430024347825,
+      "freeElbowBendDeg": -17.362335999999996
+    },
+    {
+      "t": 0.6,
+      "aim": 0.7197199858913685,
+      "screenViewingAngleDeg": 43.96863320759945,
+      "leadKneeBendDeg": -25.07022239249116,
+      "trailKneeBendDeg": -74.96813724742661,
+      "reachElbowBendDeg": 47.78706086956524,
+      "freeElbowBendDeg": -18.303999999999995
+    },
+    {
+      "t": 0.61,
+      "aim": 0.719917078835965,
+      "screenViewingAngleDeg": 43.9523652623774,
+      "leadKneeBendDeg": -24.237973178048065,
+      "trailKneeBendDeg": -74.52679901791842,
+      "reachElbowBendDeg": 47.6710347130435,
+      "freeElbowBendDeg": -19.319104
+    },
+    {
+      "t": 0.62,
+      "aim": 0.7201493062356652,
+      "screenViewingAngleDeg": 43.93319118772581,
+      "leadKneeBendDeg": -23.4184908510679,
+      "trailKneeBendDeg": -74.05153263896302,
+      "reachElbowBendDeg": 47.55630692173915,
+      "freeElbowBendDeg": -20.402752
+    },
+    {
+      "t": 0.63,
+      "aim": 0.7204189934235613,
+      "screenViewingAngleDeg": 43.91091584849639,
+      "leadKneeBendDeg": -22.612206744947827,
+      "trailKneeBendDeg": -73.54468116202821,
+      "reachElbowBendDeg": 47.44296264347824,
+      "freeElbowBendDeg": -21.550048000000004
+    },
+    {
+      "t": 0.64,
+      "aim": 0.7207282838802918,
+      "screenViewingAngleDeg": 43.88535832036496,
+      "leadKneeBendDeg": -21.819552193084945,
+      "trailKneeBendDeg": -73.00858763858179,
+      "reachElbowBendDeg": 47.33108702608695,
+      "freeElbowBendDeg": -22.756096
+    },
+    {
+      "t": 0.65,
+      "aim": 0.721079106712199,
+      "screenViewingAngleDeg": 43.85635450209591,
+      "leadKneeBendDeg": -21.04095852887656,
+      "trailKneeBendDeg": -72.44559512009148,
+      "reachElbowBendDeg": 47.22076521739129,
+      "freeElbowBendDeg": -24.016000000000005
+    },
+    {
+      "t": 0.66,
+      "aim": 0.7214731435940687,
+      "screenViewingAngleDeg": 43.82375978821879,
+      "leadKneeBendDeg": -20.27685708571974,
+      "trailKneeBendDeg": -71.85804665802516,
+      "reachElbowBendDeg": 47.11208236521736,
+      "freeElbowBendDeg": -25.324864000000005
+    },
+    {
+      "t": 0.67,
+      "aim": 0.721911795502758,
+      "screenViewingAngleDeg": 43.78745178059074,
+      "leadKneeBendDeg": -19.527679197011764,
+      "trailKneeBendDeg": -71.24828530385055,
+      "reachElbowBendDeg": 47.00512361739126,
+      "freeElbowBendDeg": -26.677792000000004
+    },
+    {
+      "t": 0.68,
+      "aim": 0.7223961496310639,
+      "screenViewingAngleDeg": 43.74733301228096,
+      "leadKneeBendDeg": -18.79385619614979,
+      "trailKneeBendDeg": -70.61865410903545,
+      "reachElbowBendDeg": 46.89997412173912,
+      "freeElbowBendDeg": -28.069888000000006
+    },
+    {
+      "t": 0.69,
+      "aim": 0.7229269469288561,
+      "screenViewingAngleDeg": 43.70333365242133,
+      "leadKneeBendDeg": -18.075819416531004,
+      "trailKneeBendDeg": -69.97149612504765,
+      "reachElbowBendDeg": 46.796719026086976,
+      "freeElbowBendDeg": -29.496255999999995
+    },
+    {
+      "t": 0.7,
+      "aim": 0.7235045507689757,
+      "screenViewingAngleDeg": 43.655414156230584,
+      "leadKneeBendDeg": -17.37400019155254,
+      "trailKneeBendDeg": -69.30915440335494,
+      "reachElbowBendDeg": 46.69544347826087,
+      "freeElbowBendDeg": -30.95199999999999
+    },
+    {
+      "t": 0.71,
+      "aim": 0.7241289172768095,
+      "screenViewingAngleDeg": 43.60356782046003,
+      "leadKneeBendDeg": -16.68882985461164,
+      "trailKneeBendDeg": -68.63397199542509,
+      "reachElbowBendDeg": 46.59623262608699,
+      "freeElbowBendDeg": -32.432224
+    },
+    {
+      "t": 0.72,
+      "aim": 0.7247995678927479,
+      "screenViewingAngleDeg": 43.547823201166665,
+      "leadKneeBendDeg": -16.020739739105437,
+      "trailKneeBendDeg": -67.94829195272588,
+      "reachElbowBendDeg": 46.49917161739131,
+      "freeElbowBendDeg": -33.93203199999999
+    },
+    {
+      "t": 0.73,
+      "aim": 0.7255155647540747,
+      "screenViewingAngleDeg": 43.48824634813038,
+      "leadKneeBendDeg": -15.370161178431175,
+      "trailKneeBendDeg": -67.25445732672512,
+      "reachElbowBendDeg": 46.4043456,
+      "freeElbowBendDeg": -35.446527999999994
+    },
+    {
+      "t": 0.74,
+      "aim": 0.7262754894854652,
+      "screenViewingAngleDeg": 43.42494280853687,
+      "leadKneeBendDeg": -14.737525505986014,
+      "trailKneeBendDeg": -66.55481116889058,
+      "reachElbowBendDeg": 46.31183972173915,
+      "freeElbowBendDeg": -36.970816
+    },
+    {
+      "t": 0.75,
+      "aim": 0.7270774259737685,
+      "screenViewingAngleDeg": 43.358059351875674,
+      "leadKneeBendDeg": -14.123264055167112,
+      "trailKneeBendDeg": -65.85169653069005,
+      "reachElbowBendDeg": 46.22173913043477,
+      "freeElbowBendDeg": -38.5
+    },
+    {
+      "t": 0.76,
+      "aim": 0.7279189476721193,
+      "screenViewingAngleDeg": 43.287785368468505,
+      "leadKneeBendDeg": -13.527808159371716,
+      "trailKneeBendDeg": -65.14745646359131,
+      "reachElbowBendDeg": 46.13412897391305,
+      "freeElbowBendDeg": -40.029184
+    },
+    {
+      "t": 0.77,
+      "aim": 0.7287971099302667,
+      "screenViewingAngleDeg": 43.21435389572995,
+      "leadKneeBendDeg": -12.951589151996927,
+      "trailKneeBendDeg": -64.44443401906213,
+      "reachElbowBendDeg": 46.0490944,
+      "freeElbowBendDeg": -41.553472000000006
+    },
+    {
+      "t": 0.78,
+      "aim": 0.7297084477825617,
+      "screenViewingAngleDeg": 43.13804222922413,
+      "leadKneeBendDeg": -12.39503836644002,
+      "trailKneeBendDeg": -63.744972248570335,
+      "reachElbowBendDeg": 45.96672055652175,
+      "freeElbowBendDeg": -43.06796800000001
+    },
+    {
+      "t": 0.79,
+      "aim": 0.7306489795434248,
+      "screenViewingAngleDeg": 43.05917207981798,
+      "leadKneeBendDeg": -11.858587136098066,
+      "trailKneeBendDeg": -63.05141420358367,
+      "reachElbowBendDeg": 45.88709259130434,
+      "freeElbowBendDeg": -44.56777600000001
+    },
+    {
+      "t": 0.8,
+      "aim": 0.7316142164641912,
+      "screenViewingAngleDeg": 42.978109243698654,
+      "leadKneeBendDeg": -11.342666794368341,
+      "trailKneeBendDeg": -62.366102935569955,
+      "reachElbowBendDeg": 45.81029565217392,
+      "freeElbowBendDeg": -46.04800000000001
+    },
+    {
+      "t": 0.81,
+      "aim": 0.7325991785978618,
+      "screenViewingAngleDeg": 42.895262758608695,
+      "leadKneeBendDeg": -10.847708674648004,
+      "trailKneeBendDeg": -61.69138149599694,
+      "reachElbowBendDeg": 45.73641488695651,
+      "freeElbowBendDeg": -47.50374400000001
+    },
+    {
+      "t": 0.82,
+      "aim": 0.7335984169031603,
+      "screenViewingAngleDeg": 42.81108352718132,
+      "leadKneeBendDeg": -10.374144110334242,
+      "trailKneeBendDeg": -61.02959293633244,
+      "reachElbowBendDeg": 45.66553544347826,
+      "freeElbowBendDeg": -48.930112
+    },
+    {
+      "t": 0.83,
+      "aim": 0.7346060415008233,
+      "screenViewingAngleDeg": 42.7260623965009,
+      "leadKneeBendDeg": -9.922404434824244,
+      "trailKneeBendDeg": -60.38308030804423,
+      "reachElbowBendDeg": 45.59774246956522,
+      "freeElbowBendDeg": -50.322207999999996
+    },
+    {
+      "t": 0.84,
+      "aim": 0.7356157558783716,
+      "screenViewingAngleDeg": 42.64072769166498,
+      "leadKneeBendDeg": -9.49292098151517,
+      "trailKneeBendDeg": -59.75418666260008,
+      "reachElbowBendDeg": 45.53312111304348,
+      "freeElbowBendDeg": -51.67513600000001
+    },
+    {
+      "t": 0.85,
+      "aim": 0.7366208967301688,
+      "screenViewingAngleDeg": 42.55564220984635,
+      "leadKneeBendDeg": -9.086125083804234,
+      "trailKneeBendDeg": -59.14525505146778,
+      "reachElbowBendDeg": 45.47175652173911,
+      "freeElbowBendDeg": -52.983999999999995
+    },
+    {
+      "t": 0.86,
+      "aim": 0.737614479023031,
+      "screenViewingAngleDeg": 42.47139968976067,
+      "leadKneeBendDeg": -8.702448075088569,
+      "trailKneeBendDeg": -58.55862852611513,
+      "reachElbowBendDeg": 45.41373384347827,
+      "freeElbowBendDeg": -54.243904000000015
+    },
+    {
+      "t": 0.87,
+      "aim": 0.7385892457994239,
+      "screenViewingAngleDeg": 42.38862077914373,
+      "leadKneeBendDeg": -8.342321288765447,
+      "trailKneeBendDeg": -57.99665013800991,
+      "reachElbowBendDeg": 45.35913822608697,
+      "freeElbowBendDeg": -55.449951999999996
+    },
+    {
+      "t": 0.88,
+      "aim": 0.7395377221753406,
+      "screenViewingAngleDeg": 42.30794852943866,
+      "leadKneeBendDeg": -8.006176058231972,
+      "trailKneeBendDeg": -57.461662938619895,
+      "reachElbowBendDeg": 45.30805481739131,
+      "freeElbowBendDeg": -56.597248
+    },
+    {
+      "t": 0.89,
+      "aim": 0.7404522729622925,
+      "screenViewingAngleDeg": 42.23004345203775,
+      "leadKneeBendDeg": -7.69444371688536,
+      "trailKneeBendDeg": -56.95600997941288,
+      "reachElbowBendDeg": 45.260568765217386,
+      "freeElbowBendDeg": -57.68089599999999
+    },
+    {
+      "t": 0.9,
+      "aim": 0.7413251633453712,
+      "screenViewingAngleDeg": 42.15557817381579,
+      "leadKneeBendDeg": -7.407555598122798,
+      "trailKneeBendDeg": -56.482034311856644,
+      "reachElbowBendDeg": 45.21676521739133,
+      "freeElbowBendDeg": -58.69600000000001
+    },
+    {
+      "t": 0.91,
+      "aim": 0.7421486220833902,
+      "screenViewingAngleDeg": 42.08523173113205,
+      "leadKneeBendDeg": -7.145943035341418,
+      "trailKneeBendDeg": -56.04207898741898,
+      "reachElbowBendDeg": 45.17672932173912,
+      "freeElbowBendDeg": -59.63766400000001
+    },
+    {
+      "t": 0.92,
+      "aim": 0.7429149067623078,
+      "screenViewingAngleDeg": 42.01968354087638,
+      "leadKneeBendDeg": -6.9100373619384925,
+      "trailKneeBendDeg": -55.638487057567666,
+      "reachElbowBendDeg": 45.14054622608697,
+      "freeElbowBendDeg": -60.50099200000001
+    },
+    {
+      "t": 0.93,
+      "aim": 0.7436163707272988,
+      "screenViewingAngleDeg": 41.95960708453535,
+      "leadKneeBendDeg": -6.700269911311153,
+      "trailKneeBendDeg": -55.273601573770485,
+      "reachElbowBendDeg": 45.108301078260865,
+      "freeElbowBendDeg": -61.281088
+    },
+    {
+      "t": 0.94,
+      "aim": 0.7442455314377178,
+      "screenViewingAngleDeg": 41.905663336860194,
+      "leadKneeBendDeg": -6.517072016856588,
+      "trailKneeBendDeg": -54.94976558749524,
+      "reachElbowBendDeg": 45.08007902608696,
+      "freeElbowBendDeg": -61.973056
+    },
+    {
+      "t": 0.95,
+      "aim": 0.7447951401267712,
+      "screenViewingAngleDeg": 41.85849396488192,
+      "leadKneeBendDeg": -6.360875011972041,
+      "trailKneeBendDeg": -54.66932215020968,
+      "reachElbowBendDeg": 45.055965217391304,
+      "freeElbowBendDeg": -62.57200000000002
+    },
+    {
+      "t": 0.96,
+      "aim": 0.7452582527959625,
+      "screenViewingAngleDeg": 41.81871431626411,
+      "leadKneeBendDeg": -6.232110230054587,
+      "trailKneeBendDeg": -54.43461431338162,
+      "reachElbowBendDeg": 45.036044799999985,
+      "freeElbowBendDeg": -63.073024000000004
+    },
+    {
+      "t": 0.97,
+      "aim": 0.7456283027237571,
+      "screenViewingAngleDeg": 41.78690620897326,
+      "leadKneeBendDeg": -6.131209004501471,
+      "trailKneeBendDeg": -54.24798512847884,
+      "reachElbowBendDeg": 45.020402921739134,
+      "freeElbowBendDeg": -63.471232
+    },
+    {
+      "t": 0.98,
+      "aim": 0.7458991748072891,
+      "screenViewingAngleDeg": 41.76361052778877,
+      "leadKneeBendDeg": -6.058602668709909,
+      "trailKneeBendDeg": -54.11177764696913,
+      "reachElbowBendDeg": 45.00912473043476,
+      "freeElbowBendDeg": -63.761727999999984
+    },
+    {
+      "t": 0.99,
+      "aim": 0.7460652821730976,
+      "screenViewingAngleDeg": 41.74931962817392,
+      "leadKneeBendDeg": -6.014722556077004,
+      "trailKneeBendDeg": -54.02833492032025,
+      "reachElbowBendDeg": 45.00229537391306,
+      "freeElbowBendDeg": -63.939616
+    },
+    {
+      "t": 1,
+      "aim": 0.7461216455745876,
+      "screenViewingAngleDeg": 41.74446954547412,
+      "leadKneeBendDeg": -6,
+      "trailKneeBendDeg": -54,
+      "reachElbowBendDeg": 45,
+      "freeElbowBendDeg": -64
+    }
+  ]
+}

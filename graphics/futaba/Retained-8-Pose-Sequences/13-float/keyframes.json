@@ -1,0 +1,197 @@
+{
+  "viewBox": [
+    0,
+    0,
+    640,
+    640
+  ],
+  "units": "SVG px",
+  "angles": "clockwise degrees from local +y for limbs; clockwise from vertical for torso/head",
+  "bones": {
+    "thigh": 118,
+    "shin": 112,
+    "upperArm": 87,
+    "forearm": 83,
+    "shoulderL": {
+      "x": -28,
+      "y": -115
+    },
+    "shoulderR": {
+      "x": 27,
+      "y": -113
+    },
+    "hipL": {
+      "x": -15,
+      "y": 0
+    },
+    "hipR": {
+      "x": 17,
+      "y": 3
+    },
+    "neck": {
+      "x": 0,
+      "y": -133
+    }
+  },
+  "locks": [
+    {
+      "id": "hair-01-crown",
+      "root": {
+        "x": 25,
+        "y": -77
+      },
+      "len": 123,
+      "off": -39,
+      "w": 10,
+      "bend": -25,
+      "curl": 72
+    },
+    {
+      "id": "hair-02-upper",
+      "root": {
+        "x": 37,
+        "y": -69
+      },
+      "len": 178,
+      "off": -25,
+      "w": 15,
+      "bend": -38,
+      "curl": 68
+    },
+    {
+      "id": "hair-03-main",
+      "root": {
+        "x": 44,
+        "y": -56
+      },
+      "len": 245,
+      "off": -9,
+      "w": 17,
+      "bend": -40,
+      "curl": 79
+    },
+    {
+      "id": "hair-04-middle",
+      "root": {
+        "x": 43,
+        "y": -44
+      },
+      "len": 249,
+      "off": 8,
+      "w": 18,
+      "bend": -29,
+      "curl": 85
+    },
+    {
+      "id": "hair-05-lower",
+      "root": {
+        "x": 42,
+        "y": -32
+      },
+      "len": 223,
+      "off": 24,
+      "w": 13,
+      "bend": -22,
+      "curl": 108
+    },
+    {
+      "id": "hair-06-under",
+      "root": {
+        "x": 29,
+        "y": -23
+      },
+      "len": 195,
+      "off": 40,
+      "w": 10,
+      "bend": -16,
+      "curl": 97
+    },
+    {
+      "id": "hair-07-front-lock",
+      "root": {
+        "x": -15,
+        "y": -27
+      },
+      "len": 114,
+      "off": 63,
+      "w": 8,
+      "bend": 19,
+      "curl": -55
+    }
+  ],
+  "keyframes": {
+    "A": {
+      "rootX": 286,
+      "rootY": 385,
+      "torso": 13,
+      "head": -14,
+      "leadThigh": 102,
+      "leadShin": -48,
+      "leadBoot": -52,
+      "trailThigh": 75,
+      "trailShin": 3,
+      "trailBoot": -10,
+      "reachUpper": 97,
+      "reachFore": 193,
+      "reachHand": 188,
+      "freeUpper": -23,
+      "freeFore": -45,
+      "freeHand": -48,
+      "hairFlow": 19,
+      "hairBend": -7,
+      "laptopOffsetX": -40,
+      "laptopOffsetY": -55,
+      "laptopDepth": 60,
+      "laptopYaw": 0
+    },
+    "B": {
+      "rootX": 262,
+      "rootY": 397,
+      "torso": 54,
+      "head": 22,
+      "leadThigh": 153,
+      "leadShin": 119,
+      "leadBoot": 139,
+      "trailThigh": 90,
+      "trailShin": 13,
+      "trailBoot": 4,
+      "reachUpper": 141,
+      "reachFore": 190,
+      "reachHand": 187,
+      "freeUpper": 27,
+      "freeFore": 14,
+      "freeHand": 8,
+      "hairFlow": 75,
+      "hairBend": 8,
+      "laptopOffsetX": -29,
+      "laptopOffsetY": -55,
+      "laptopDepth": 60,
+      "laptopYaw": 0
+    },
+    "C": {
+      "rootX": 270,
+      "rootY": 415,
+      "torso": 75,
+      "head": 5,
+      "leadThigh": 155,
+      "leadShin": 149,
+      "leadBoot": 151,
+      "trailThigh": 118,
+      "trailShin": 64,
+      "trailBoot": 65,
+      "reachUpper": 143,
+      "reachFore": 188,
+      "reachHand": 191,
+      "freeUpper": 11,
+      "freeFore": -53,
+      "freeHand": -31,
+      "hairFlow": 119,
+      "hairBend": -19,
+      "laptopOffsetX": -24,
+      "laptopOffsetY": -55,
+      "laptopDepth": 60,
+      "laptopYaw": 0
+    }
+  },
+  "interpolation": "monotone cubic Hermite with continuous velocity at B, zero at ends"
+}
