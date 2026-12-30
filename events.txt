@@ -1,14 +1,12 @@
-2027-02-22 O Week
+2027-02-22 to 2027-02-26 O Week
 2027-03-01 Semester 1
-2027-03-29 Mid-sem break
+2027-03-29 to 2027-04-02 Mid-sem break
 2027-05-28 Classes end
-2027-05-31 SWOTVAC
-2027-06-07 Exams
-2027-06-25 Exams end
-2027-07-19 O Week
+2027-05-31 to 2027-06-04 SWOTVAC
+2027-06-07 to 2027-06-25 Exams
+2027-07-19 to 2027-07-23 O Week
 2027-07-26 Semester 2
-2027-09-20 Mid-sem break
+2027-09-20 to 2027-09-24 Mid-sem break
 2027-10-22 Classes end
-2027-10-25 SWOTVAC
-2027-11-01 Exams
-2027-11-19 Exams end
+2027-10-25 to 2027-10-29 SWOTVAC
+2027-11-01 to 2027-11-19 Exams
