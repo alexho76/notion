@@ -1,5 +1,7 @@
 /* ===== shared helpers for every widget after the calendar ===== */
 /* how much of the drawing is really visible (in art units) */
+/* empty places in a scene where another version of the widgets can hang something (branch life). They draw nothing here */
+const LZ=k=>`<g class="lz lz${k}"/>`,DRESS={room:(k,h)=>h,on(){},dye(){}};
 let VX=[-900,2600,-600,1500];function view2(w,h,D){w=w||880;h=h||600;const k=Math.min(w/D.W,h/D.H)*(D.head?.9:.95),x=(w/k-D.W)/2,y=(h/k-D.H)/2;VX=[-x-30,D.W+x+30,-y-30,D.H+y+30]}
 const FLAT='<rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--i)"/>';
 /* ransom word that fits a width: ab() already shrinks to data-m */
@@ -14,7 +16,7 @@ const optRow=(k,l)=>`<div class="f opt"><span class="fl">${l}</span><div class="
 /* stop the nested zooms for people who ask for less motion */
 const calm=s=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)s.querySelectorAll('svg').forEach(x=>x.pauseAnimations&&x.pauseAnimations())};
 function wireV2(s,D,o,re,remount){
- calm(s);
+ calm(s);poke(s);
  /* nothing keeps focus after a mouse click; keyboard users keep theirs */
  s.addEventListener('click',e=>{const b=e.detail&&e.target.closest('.mini,.mi,.wk');if(b)b.blur()});
  /* rebuild when the box grows past what was drawn, or gets much smaller */
@@ -48,5 +50,10 @@ const NAP=(()=>{const A=new Set(),nap=s=>{const z=document.hidden||!!s._off;if(!
  document.addEventListener('visibilitychange',()=>A.forEach(s=>s.isConnected?nap(s):A.delete(s)));return s=>{A.add(s);io&&io.observe(s)}})();
 const alive=(el,fn)=>{const Z=el.closest('.s')||el;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let H=0,h=0,t=0,last=performance.now();el.addEventListener('mouseenter',()=>H=1);el.addEventListener('mouseleave',()=>H=0);
  const f=now=>{if(!el.isConnected)return;requestAnimationFrame(f);if(Z._zz){last=now;return}const d=Math.min(.05,(now-last)/1000);last=now;t+=d;h=H?Math.min(1,h+d/.4):Math.max(0,h-d/.4);fn(t,h*h*(3-2*h),d,H)};requestAnimationFrame(f)};
+/* small things in a scene that answer. pk(kind, drawing, origin): it swells a little under the pointer and does its trick on a click.
+   kinds: hop, spin, shake, swing (hangs from the top), squash. t:1 also switches it between two looks (class on). burst() throws a few stars out of it */
+const pk=(kind,h,o={})=>`<g class="egg p-${kind}${o.c?' '+o.c:''}"${o.t?' data-t="1"':''}${o.n?` aria-label="${o.n}"`:''}><g class="egi"${o.o?` style="transform-box:view-box;transform-origin:${o.o}"`:''}>${h}</g>${o.x||''}</g>`;
+const burst=(x,y,r=34,n=7,z=5)=>`<g transform="translate(${x} ${y})" pointer-events="none">${Array.from({length:n},(_,i)=>`<g class="brp" style="--a:${Math.round(i*360/n+11)}deg;--r:${-Math.round(r*(i%2?.7:1))}px"><polygon points="${star(0,0,i%3===2?4:5,z*(i%2?.8:1.15),z*.45)}" fill="${['var(--ch)','#fff','var(--oy,#ffd45e)'][i%3]}"/></g>`).join('')}</g>`;
+const poke=s=>s.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.egg');if(!g)return;if(g.dataset.t)g.classList.toggle('on');g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit');clearTimeout(g._ht);g._ht=setTimeout(()=>g.classList.remove('hit'),1300)});
 /* a blink every few seconds: 0 open, 1 shut */
 const blinker=()=>{let w=1.5,b=1;return d=>{w-=d;if(w<0){b=0;w=1.8+Math.random()*3.4}if(b<1)b=Math.min(1,b+d/.2);return b<1?Math.sin(Math.PI*b):0}};

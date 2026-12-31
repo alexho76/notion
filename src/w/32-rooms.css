@@ -18,3 +18,15 @@
 @keyframes pfs{from{transform:translateX(-260px)}to{transform:translateX(200px)}}
 @keyframes pwg{from{transform:scaleX(1)}to{transform:scaleX(.34)}}
 @keyframes pgw{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+/* the places are full of things that answer. txh txf: what happens when you come in. txm txp txq txs: what goes on by itself. txk txu txn txo: what a click does */
+.v2 .txh{transition:transform .8s cubic-bezier(.3,0,.15,1)}.v2:hover .txh{transform:var(--ht);transition-delay:var(--hd)}.v2 .txf{opacity:0;transition:opacity .35s}.v2:hover .txf{opacity:1;transition-delay:var(--hd)}
+.v2 .txp,.v2 .txk{opacity:0}.v2 .txo{opacity:0;pointer-events:none}.v2 .egg.on>.egi .txo{opacity:1}.v2 .egg.on>.egi .txn{opacity:0}.v2 .txu{transition:transform .34s cubic-bezier(.25,1.5,.4,1)}.v2 .egg.hit .txu{transform:var(--ut)}
+.v2 .txb{transform:scale(.2);transition:transform .5s cubic-bezier(.25,1.6,.4,1)}.v2:hover .txb{transform:none;transition-delay:var(--bd)}.v2 .p-bob:hover>.egi{transform:none}
+@media(prefers-reduced-motion:no-preference){.v2 .txm{animation:txm var(--mt) ease-in-out var(--mp) infinite alternate}.v2 .txp:not(.txq){animation:txp var(--pt) linear var(--pp) infinite}.v2:hover .txq{animation:txp var(--pt) linear var(--pp) infinite}
+.v2 .txs{animation:wsp var(--st) linear infinite}.v2 .txl{animation:txl 6s steps(1) var(--ld,0s) infinite}.v2 .txc{animation:txc 1.2s steps(1) calc(var(--n)*.3s - 1.2s) infinite}.v2 .egg.hit .txk{animation:txk 1.2s cubic-bezier(.3,0,.5,1)}.v2 .p-fly.hit>.egi{animation:txy 1.3s cubic-bezier(.3,0,.4,1)}}
+@keyframes txm{from{transform:translate(calc(var(--mx)*-1),calc(var(--my)*-1)) rotate(calc(var(--mr)*-1))}to{transform:translate(var(--mx),var(--my)) rotate(var(--mr))}}
+@keyframes txp{0%{opacity:0;transform:translate(var(--x0),var(--y0))}2%,60%{opacity:1}64%,100%{opacity:0;transform:translate(var(--x1),var(--y1))}}
+@keyframes txl{0%,100%{opacity:1}61%{opacity:.45}63%{opacity:1}66%{opacity:.5}68%{opacity:1}}
+@keyframes txc{0%{opacity:.25}50%{opacity:1}}
+@keyframes txk{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--kx),var(--ky)) rotate(var(--kr))}}
+@keyframes txy{0%{transform:none}45%{transform:translate(70px,-120px) rotate(-18deg)}55%{transform:translate(60px,-130px)}100%{transform:none}}

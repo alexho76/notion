@@ -25,3 +25,5 @@
 /* the dealer */
 .v2 .rdl{position:absolute;inset:0;transform:translateY(54px);transition:transform .45s cubic-bezier(.3,0,.2,1);pointer-events:none}.v2:hover .rdl,.v2.spn .rdl{transform:none}.v2.v2.dlt .rdl{transform:translateY(190px)}
 .v2 .rdm{position:absolute;inset:0;transform-origin:356px 230px}.v2 .mcv{position:absolute}
+/* click Morgana: he winks, with the star on that eye */
+.v2 .rws{position:absolute;left:276.8px;top:84.8px;height:auto;overflow:visible;pointer-events:none}.v2 .rwb{fill:transparent;pointer-events:all;cursor:pointer}

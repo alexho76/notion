@@ -35,3 +35,9 @@
 @keyframes hcr{0%,30%{transform:none}100%{transform:scale(1.32) rotate(4deg)}}
 /* ticks, today's tab and the time line. The red theme's pop colour is black, which vanishes on black */
 .s[data-w=header]{--htc:var(--YH);--htt:var(--YT)}.s[data-w=header][data-theme=red]{--htc:var(--i);--htt:#fff}
+/* the late school bag: it bounces along, the toast is always half a beat behind, the ears look out now and then */
+@media(prefers-reduced-motion:no-preference){.v2 .hbg{animation:hbgj 1.300s steps(16) infinite}.v2 .hto{animation:htoj 1.300s steps(16) .16s infinite}.v2 .hea{animation:heaj 6.500s steps(60) infinite}}
+@keyframes hbgj{0%,100%{transform:translateY(5px) rotate(2deg)}45%{transform:translateY(-10px) rotate(-5deg)}}
+@keyframes htoj{0%,100%{transform:translateY(12px) rotate(0)}45%{transform:translateY(-22px) rotate(9deg)}}
+@keyframes heaj{0%,44%,100%{transform:translateY(64px)}52%,86%{transform:none}69%{transform:translateY(7px)}}
+.v2 .hgst{fill:var(--YH)}.v2[data-theme=red] .hgst{fill:#fff}

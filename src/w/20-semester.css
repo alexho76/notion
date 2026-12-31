@@ -50,3 +50,5 @@
 @media(prefers-reduced-motion:no-preference){.v2 .mtp{animation:mtp 5.200s linear calc(var(--n)*.24s) infinite}.v2 .nrun{animation:nrun 13s linear infinite}.v2 .nrun.r2{animation-duration:17s;animation-delay:-6s}.v2 .nrun.r3{animation-duration:21s;animation-delay:-13s}}
 @keyframes mtp{0%{stroke-opacity:0}5%{stroke-opacity:.6}16%,100%{stroke-opacity:0}}
 @keyframes nrun{from{stroke-dashoffset:200}to{stroke-dashoffset:-2516}}
+/* you touch the bus itself, all of him and nothing around him */
+.v2 .mjp,.v2 .mjp svg,.v2 .mjp svg *,.v2 .mjp b{pointer-events:none}.v2 .mjp .mhb{pointer-events:all;cursor:pointer;fill:transparent;stroke:transparent;stroke-width:26}

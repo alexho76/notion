@@ -42,3 +42,5 @@
 .v2 .lbkb p{position:absolute;left:16px;top:20px;width:166px;height:46px;margin:0;display:flex;align-items:center;color:#fff;font:400 14.500px/1.22 "Archivo Black"}
 @media(prefers-reduced-motion:no-preference){.v2 .lbkw.on .lbkf i{animation:lbkf 1.5s ease-in-out infinite alternate}}
 @keyframes lbkf{from{transform:translateY(1px) rotate(-1.200deg)}to{transform:translateY(-2px) rotate(1.500deg)}}
+/* click Sojiro and he gets annoyed */
+.v2 .lbsj{pointer-events:auto;cursor:pointer}

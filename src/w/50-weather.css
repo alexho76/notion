@@ -80,6 +80,16 @@
 .v2 .hr.wet s{background:#5cb8ff;color:#0b0810}.v2 .wdr path{stroke:#5cb8ff}
 .s[data-w=weather]:not([data-nt='1']) .wsun{fill:#ffcb3d}.v2 .wfr .sbm{fill:#ffe08a}
 /* click Ann: the area over her, and the one star */
-.v2 .wanb{position:absolute;left:24px;top:62px;width:172px;height:150px;padding:0;border:0;background:none;cursor:pointer;z-index:4}.v2 .wans{position:absolute;left:4px;top:58px;width:92px;height:92px;overflow:visible;pointer-events:none;z-index:5}
-.v2 .wnw .wanb{left:0;top:-24px;width:100px;height:82px}.v2 .wnw .wans{left:-10px;top:-40px;width:56px;height:56px}
-.v2 .wsa .wanb{left:136px;top:66px;width:160px;height:150px}.v2 .wsa .wans{left:112px;top:40px;width:80px;height:80px}
+.v2 .wanb{position:absolute;left:24px;top:62px;width:172px;height:150px;padding:0;border:0;background:none;cursor:pointer;z-index:4}.v2 .wans{position:absolute;overflow:visible;pointer-events:none;z-index:5}
+.v2 .wnw .wanb{left:0;top:-24px;width:100px;height:82px}
+.v2 .wsa .wanb{left:136px;top:66px;width:160px;height:150px}
+/* the star sits on the eye she winks with: its box is her picture's box and grows with it */
+.v2 .wans{left:-22px;top:50px;width:252px;height:204px;transform-origin:35% 100%;transition:transform .7s cubic-bezier(.4,0,.12,1)}.v2:hover .wans{transform:translate(4px,2px) scale(1.12)}
+.v2 .wnw .wans{left:-14px;top:-32px;width:122px;height:98.8px}.v2:hover .wnw .wans{transform:scale(1.22)}
+.v2 .wsa .wans{left:86px;top:49px;width:250px;height:202.4px;transform-origin:50% 100%}.v2:hover .wsa .wans{transform:scale(1.12)}
+/* the big number and icon are now, this line is the whole day */
+.v2 .wnm{padding-right:69px;gap:6px}.v2 .wnm b{font-size:15.500px}.v2 .wnm span{font-size:15px}.v2 .wnm em{font:400 13px/1 'Archivo Black';background:var(--p);color:var(--c0);padding:4px 5px}.v2 .wpl{max-width:190px}
+/* a smaller button with a dot for each page */
+.v2 .mr.mini{font-size:15px;padding:0;overflow:visible}.mrd{position:absolute;left:0;right:0;top:29px;display:flex;justify-content:center;gap:7px;pointer-events:none}.mrd i{width:7px;height:7px;background:var(--w);opacity:.45;transform:rotate(45deg);transition:scale .3s cubic-bezier(.25,1.45,.4,1),opacity .3s}.mrd i.on{opacity:1;scale:1.35;background:var(--YB,var(--HOT));box-shadow:0 0 0 2px #0b0810}
+/* the icons are buttons: the weather happens when you click one. Now has its own next to the number */
+.v2 .wih{pointer-events:auto;cursor:pointer}.v2 .wih *{pointer-events:auto}.v2 .wnr{display:flex;align-items:center;gap:2px}.v2 .wnr .wih{position:static;margin:0 0 0 -3px;width:33px;height:33px}.v2 .hr .wnr b{font-size:24px}

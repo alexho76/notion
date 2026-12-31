@@ -1,0 +1,57 @@
+/* ===== LIFE: light, dust, clouds and stars behind everything. Only on the branch "life" ===== */
+.lf,.lf *,.lfv{pointer-events:none}.lfv{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* the theme keeps a colour in --n. Without this line it lands in the timing and the browser drops the whole animation */
+.lf{--n:0}
+.lfm,.lft,.lfb{opacity:var(--o,.6)}.lfc{opacity:0}.lfe{opacity:0;transition:opacity .7s}.s:hover .lfe{opacity:1}
+.lft{transform-box:fill-box;transform-origin:center}
+.s[data-nt='1'] .lf-d,.s:not([data-nt='1']) .lf-n{display:none}.s[data-day='1'] .lf-k,.s:not([data-day='1']) .lf-l{display:none}
+@media(prefers-reduced-motion:no-preference){
+.lfm{animation:lfm var(--d,9s) linear calc(var(--n,0)*-1s) infinite}
+.lft{animation:lft var(--d,4s) ease-in-out calc(var(--n,0)*-1s) infinite}
+.lfb{animation:lfb var(--d,6s) ease-in-out calc(var(--n,0)*-1s) infinite alternate}
+.lfd{animation:lfd var(--d,20s) ease-in-out calc(var(--n,0)*-1s) infinite alternate}
+.lfl{animation:lfl var(--d,60s) linear calc(var(--n,0)*-1s) infinite}
+.lfs{animation:lfs var(--d,12s) ease-in-out calc(var(--n,0)*-1s) infinite alternate}
+.lfz{animation:lfz var(--d,90s) linear infinite}
+.lfc{animation:lfc var(--d,23s) linear calc(var(--n,0)*-1s) infinite}
+}
+@keyframes lfm{0%{transform:translate(0,0);opacity:0}18%,70%{opacity:var(--o,.6)}100%{transform:translate(var(--x,0px),var(--y,-60px));opacity:0}}
+@keyframes lft{0%,100%{opacity:calc(var(--o,.9)*.15);transform:scale(.45)}50%{opacity:var(--o,.9);transform:scale(1)}}
+@keyframes lfb{from{opacity:var(--a,.4)}to{opacity:var(--o,.9)}}
+@keyframes lfd{from{transform:translate(0,0)}to{transform:translate(var(--x,40px),var(--y,0px))}}
+@keyframes lfl{from{transform:translate(0,0)}to{transform:translate(var(--x,-800px),0)}}
+@keyframes lfs{from{transform:rotate(calc(var(--r,6deg)*-1))}to{transform:rotate(var(--r,6deg))}}
+@keyframes lfz{to{transform:rotate(360deg)}}
+@keyframes lfc{0%{opacity:0;transform:translate(var(--x0),var(--y0))}1%{opacity:1}6%{opacity:1}9%,100%{opacity:0;transform:translate(var(--x1),var(--y1))}}
+/* steam: a soft wisp that rises, grows and thins out */
+.lfk{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+/* a firework, far away, now and then */
+.lfx{opacity:0;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.lfk{animation:lfk var(--d,7s) ease-out calc(var(--n,0)*-1s) infinite}.lfx{animation:lfx var(--d,17s) cubic-bezier(.1,.7,.3,1) calc(var(--n,0)*-1s) infinite}}
+@keyframes lfk{0%{opacity:0;transform:translate(0,0) scale(.35,.3)}25%{opacity:var(--o,.7)}100%{opacity:0;transform:translate(var(--x,8px),var(--y,-26px)) scale(1.25,1.15)}}
+@keyframes lfx{0%{opacity:0;transform:scale(.05)}.6%{opacity:1}7%{opacity:.95;transform:scale(1)}13%,100%{opacity:0;transform:scale(1.08) translateY(9px)}}
+/* flat clouds make way for the painted ones */
+.s[data-w=clock][data-face=shibuya] .pcd{display:none}
+.lfo{opacity:0;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.lfo{animation:lfo var(--d,5s) cubic-bezier(.6,.05,.9,.5) calc(var(--n,0)*-1s) infinite}}
+@keyframes lfo{0%{opacity:0;transform:translate(0,0) scale(.12)}20%{opacity:var(--o,.8)}85%{opacity:var(--o,.8)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.7)}}
+/* weather: one painted sky for each kind of day */
+.lw{display:none}.s:not([data-nt='1']):has(.wf-sun) .lw-sun,.s:not([data-nt='1']):has(.wf-part) .lw-part,.s:not([data-nt='1']):has(.wf-cloud,.wf-fog,.wf-snow) .lw-cloud,.s:has(.wf-rain,.wf-storm) .lw-rain,.s:has(.wf-storm) .lw-storm,.s[data-nt='1']:not(:has(.wf-rain,.wf-storm)) .lw-night,.s[data-nt='1']:has(.wf-cloud,.wf-fog,.wf-snow,.wf-part) .lw-nc,.s:has(.wf-fog) .lw-fog,.s[data-w=weather]:not([data-k=wet]):not([data-nt='1']) .lw-glow{display:block}
+.s[data-w=weather] :is(.wc1,.wc2),.s[data-w=weather] .cdr{display:none}.s[data-w=weather][data-nt='1'] .wsun{display:none}
+.lfq{opacity:0}
+@media(prefers-reduced-motion:no-preference){.lfq{animation:lfq var(--d,9s) linear calc(var(--n,0)*-1s) infinite}}
+@keyframes lfq{0%,88%{opacity:0}89%{opacity:1}90%{opacity:.15}91.500%{opacity:.95}96%,100%{opacity:0}}
+/* units: the panel behind her is the night sky she reads */
+.v2 .upn i[data-lf]{background:var(--rk) var(--lbg,none) 800px 1600px/2000px 1100px no-repeat}
+.s:not([data-day='1']) .mapl5{opacity:.3}
+.lfaway{transition:opacity .35s}.s:hover .lfaway{opacity:0}
+/* the map at night: street lamps and headlights */
+.mapl1 path{fill:none;stroke-linecap:round;stroke-linejoin:round}.mapl2{stroke:var(--ly);stroke-width:15;opacity:.13}.mapl3{stroke:var(--ly);stroke-width:4.500;stroke-dasharray:0 19;opacity:.95}.mapl4{stroke:#fff;stroke-width:6}.mapl4.r{stroke:var(--lh)}
+@media(prefers-reduced-motion:no-preference){.mapl4{animation:mapl4 var(--d) linear calc(var(--n)*-1s) infinite}}
+@keyframes mapl4{from{stroke-dashoffset:7px}to{stroke-dashoffset:calc(var(--l)*-1)}}
+/* light that belongs to lit lamps, and light that belongs to the day */
+.lfh,.lfj{transition:opacity 1s}.s:not([data-lit='1']) .lfh,.s[data-lit='1'] .lfj{opacity:0}
+.lfu{opacity:0;transition:opacity 2s}.s[data-dk='1'] .lfu{opacity:1}
+.s[data-dk='1'] .lfw{opacity:.28}
+.lfpool{opacity:.8;transition:opacity .3s}.v2:hover .lfpool{opacity:1}.v2 .lfbm{opacity:.38!important}.v2:hover .lfbm{opacity:.55!important}
+.lfin{opacity:0;transition:opacity .5s}.v2:hover .lfin{opacity:1}.s:not([data-day='1']) .lfwn{fill:#ffdc9a}

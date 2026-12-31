@@ -2,10 +2,10 @@
 .v2 .mspin{transform-box:view-box;transform-origin:0 0}
 .v2 .mpp>*{fill:var(--YT);transform-box:fill-box;transform-origin:50% 50%;transition:scale .3s cubic-bezier(.25,1.6,.4,1),rotate .3s}.v2 .mpp .mbs{fill:var(--YH);stroke:#0b0810;stroke-width:9}.v2 .mpp .mpl,.v2 .mpp .mpa{scale:.8}.v2 .mrec:hover .mbs{scale:1.2;rotate:20deg}.v2 .mrec svg{position:absolute;left:0;top:0}.v2 .mfut{position:absolute;left:47px;top:51px;width:259px;pointer-events:none;aspect-ratio:1008/1064;transform-origin:50% 100%;transition:scale .7s cubic-bezier(.45,0,.12,1),translate .7s cubic-bezier(.45,0,.12,1)}.v2:hover .mfut{scale:1.1;translate:6px 4px}.v2 .mpa{display:none}.v2.ply .mpa{display:block}.v2.ply .mpl{display:none}
 .v2 .marm{position:absolute;left:196px;top:-8px;width:170px;height:170px;overflow:visible;z-index:3;transform-origin:85% 9%;transform:rotate(-26deg);transition:transform .5s cubic-bezier(.3,0,.2,1);pointer-events:none}.v2:hover .marm{transform:rotate(-14deg)}.v2.ply .marm{transform:rotate(0deg)}
-.v2 .mbox{position:absolute;left:366px;top:122px;width:466px;height:152px;background:#0b0810;outline:5px solid var(--w);box-shadow:0 0 0 11px var(--rk),17px 17px 0 6px color-mix(in srgb,var(--rk) 55%,var(--i));pointer-events:auto;z-index:4}.v2 .mbox iframe{display:block;border:0;border-radius:0!important}
+.v2 .mbox{position:absolute;left:394px;top:142px;transform:scale(.8);transform-origin:0 0;width:466px;height:152px;background:#0b0810;outline:5px solid var(--w);box-shadow:0 0 0 11px var(--rk),17px 17px 0 6px color-mix(in srgb,var(--rk) 55%,var(--i));pointer-events:auto;z-index:4}.v2 .mbox iframe{display:block;border:0;border-radius:0!important}
 .v2 .mhost:empty::after{content:'Loading Spotify';position:absolute;inset:0;display:grid;place-items:center;font:400 22px/1 'Archivo Black';color:#fff}
-.v2 .mpg{position:absolute;left:361px;top:277px;width:476px;height:9px;background:var(--rk);z-index:5}.v2 .mpg i{display:block;height:100%;width:var(--pg,0%);background:var(--YH)}
-.v2 .mttl{max-width:330px;overflow:hidden;text-overflow:ellipsis}
+.v2 .mpg{position:absolute;left:390px;top:267px;width:381px;height:9px;background:var(--rk);z-index:5}.v2 .mpg i{display:block;height:100%;width:var(--pg,0%);background:var(--YH)}
+.v2 .mttl{max-width:258px;overflow:hidden;text-overflow:ellipsis}
 @media(prefers-reduced-motion:no-preference){.v2.ply .mspin{animation:wsp 4s linear infinite}}
 /* the colour the sound turns her screens. In the red theme the pop colour is black, so they go red there */
 .s[data-w=music] .fr{--mtw:var(--YH);--mzc:var(--p);--mzi:var(--i)}.s[data-w=music][data-theme=red] .fr{--mtw:var(--i);--mzc:#fff;--mzi:color-mix(in srgb,var(--i) 38%,var(--rk))}
@@ -18,4 +18,6 @@
 .v2 .mzs.hot>g>g>rect:first-child{fill:var(--mhot)}.v2 .mzs.hot{--mzc:#fff;--mtw:#fff}
 
 /* her room: the calendar's own shapes and shades, a step darker so the screens stay in front */
-.mroom{--mrr:color-mix(in srgb,var(--k) 34%,var(--i))}.mroom .rb{fill:var(--mrr)}.mroom .rg{fill:color-mix(in srgb,var(--mrr) 88%,var(--rk))}.mroom .rr{fill:color-mix(in srgb,var(--mrr) 74%,var(--rk))}
+.mroom{--mrr:color-mix(in srgb,var(--k) 14%,var(--i))}.mroom .rb{fill:var(--mrr)}.mroom .rg{fill:color-mix(in srgb,var(--mrr) 84%,var(--rk))}.mroom .rr{fill:color-mix(in srgb,var(--mrr) 64%,var(--rk))}
+/* light mode: the room stays dark purple, so the title stays white, as in Units */
+.s[data-w=music][data-day='1'] .hd{--w:#fff;--k:var(--rk)}

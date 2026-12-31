@@ -26,7 +26,13 @@
 .s[data-w=menu] .set .sfut{display:none!important}
 /* the star stamps */
 .v2 .jsm{position:relative;flex:none;width:1.62em;height:1.62em;overflow:visible;transition:transform .3s cubic-bezier(.25,1.5,.4,1)}.v2 .jsm polygon{fill:var(--js1);transition:fill .2s}.v2 .jsm path{fill:#0b0810;transition:fill .2s}.v2 .mi.on .jsm{transform:scale(1.34) rotate(-10deg)}.v2 .mi.on .jsm polygon{fill:#0b0810}.v2 .mi.on .jsm path{fill:var(--jh1)}
-/* the comet. Its head sits at 104,196 and the tail runs up to the right, over the edge of the sky */
+/* the comet. Its head is drawn at 104,196 and flies from there */
 .v2 .jcm{position:absolute;left:104px;top:196px;width:0;height:0;pointer-events:none}.v2 .jcg{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}.v2 .jcg canvas{position:absolute;left:-150px;top:-470px;width:1700px;height:900px;will-change:opacity}.v2 .jcz{position:absolute;left:0;top:0;width:10px;height:10px;overflow:visible}
 /* white words with a dark edge, so they stay readable in front of all that light */
 .v2 .mi:not(.on) .mw{text-shadow:0 0 3px #03050f,0 0 3px #03050f,0 0 5px #03050f,0 1px 9px #03050f}.v2 .jtt b{text-shadow:0 0 4px #03050f,0 0 4px #03050f,0 0 14px #03050f}
+/* a piece of Orbit's sky behind everything, and the light the comet throws on it */
+.v2 .jgw{position:absolute;left:0;top:0;pointer-events:none;--oy:var(--js1);--ob:var(--j3);opacity:.9;transform-origin:240px 300px;transition:transform 1.4s cubic-bezier(.45,0,.12,1)}.v2:hover .jgw{transform:scale(1.12)}.s[data-w=menu].jgold .jgw{--oy:#ffd45e;--ob:#3f9bff;--c7:#bfe4ff;--c5:#2a6cff;--ch:#ff8ccf;--c1:#06123c}
+.v2 .jgs{position:absolute;left:-860px;top:-440px;width:2040px;height:1300px;-webkit-mask:linear-gradient(#000 62%,transparent 82%);mask:linear-gradient(#000 62%,transparent 82%)}.v2 .jgt{position:absolute;left:392px;top:118px;width:0;height:0;transform:rotate(-28deg) scale(1,.58)}.v2 .jgg{position:absolute;left:-330px;top:-330px;width:660px;height:660px;will-change:transform}
+@media(prefers-reduced-motion:no-preference){.v2 .jgg{animation:ogx 120s linear infinite}}
+.v2 .jcl{position:absolute;left:0;top:0;width:1000px;height:1000px;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(190,232,255,.5),rgba(90,170,255,.2) 45%,transparent);will-change:transform,opacity}
+.v2 .jos{pointer-events:auto;cursor:pointer}

@@ -1,4 +1,4 @@
-"""Click and type through the widgets like a person and check what happens. Prints PASS/FAIL lines."""
+"""Click and type through the widgets like a person and check what happens. Prints PASS/FAIL lines. With 1 or 2 behind it only that half, one after the other when the computer is busy."""
 import asyncio,os
 from playwright.async_api import async_playwright
 U='file:///'+os.path.abspath(os.path.join(os.path.dirname(__file__),'..','src','live_test.html')).replace('\\','/')
@@ -41,5 +41,5 @@ async def main():
     async def g(f):
       try:await f()
       except Exception as e:say(f.__name__,False,str(e)[:300])
-    await asyncio.gather(*map(g,(menu,sem,cd,size,sett,close,gal)));await b.close()
+    G=((menu,sem,cd),(size,sett,close,gal));k=os.sys.argv[1:];await asyncio.gather(*map(g,G[int(k[0])-1] if k else G[0]+G[1]));await b.close()
 asyncio.run(main())

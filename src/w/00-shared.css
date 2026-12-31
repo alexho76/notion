@@ -69,3 +69,20 @@
 .v2 .set.roomy .sfut{display:block}
 @media(prefers-reduced-motion:reduce){.fr .l,.fr .l *{animation:none!important}}
 .s.zzz,.s.zzz *,.s.zzz *::before,.s.zzz *::after{animation-play-state:paused!important}
+/* small things in a scene that answer (see pk in 00-shared.js) */
+.v2 .egg{pointer-events:auto;cursor:pointer}.v2 .egi{transform-box:fill-box;transform-origin:50% 50%;transition:transform .26s cubic-bezier(.25,1.6,.4,1)}.v2 .egg:hover>.egi{transform:scale(1.12)}
+.v2 .p-hop>.egi,.v2 .p-squash>.egi{transform-origin:50% 100%}.v2 .p-swing>.egi{transform-origin:50% 0}.v2 .p-swing:hover>.egi{transform:rotate(7deg) scale(1.04)}.v2 .p-shake:hover>.egi{transform:scale(1.05) rotate(-1.5deg)}
+.v2 .p-hop.hit>.egi{animation:pkhop .62s cubic-bezier(.3,0,.4,1)}.v2 .p-spin.hit>.egi{animation:pkspin .8s cubic-bezier(.2,.8,.3,1)}.v2 .p-shake.hit>.egi{animation:pkshake .5s linear}.v2 .p-swing.hit>.egi{animation:pkswing 1.2s ease-out}.v2 .p-squash.hit>.egi{animation:pksq .5s cubic-bezier(.3,0,.4,1)}
+.v2 .brp{opacity:0}.v2 .egg.hit .brp{animation:brp .75s cubic-bezier(.15,.7,.3,1)}
+@keyframes pkhop{0%{transform:scale(1.06,.9)}35%{transform:translateY(-26%) scale(.97,1.08) rotate(5deg)}66%{transform:translateY(0) scale(1.08,.88)}84%{transform:translateY(-6%)}100%{transform:none}}
+@keyframes pkspin{0%{transform:rotate(0) scale(1.12)}40%{transform:rotate(230deg) scale(1.42)}100%{transform:rotate(360deg) scale(1.12)}}
+@keyframes pkshake{0%,100%{transform:none}15%,55%{transform:translateX(-3.500%) rotate(-2.500deg)}35%,75%{transform:translateX(3.500%) rotate(2.500deg)}}
+@keyframes pkswing{0%{transform:rotate(0)}14%{transform:rotate(17deg)}36%{transform:rotate(-12deg)}58%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+@keyframes pksq{0%{transform:none}28%{transform:scale(1.12,.78)}60%{transform:scale(.94,1.1)}100%{transform:none}}
+@keyframes brp{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.2)}35%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a) + 24deg)) translateY(var(--r)) scale(1)}}
+/* calendar: some words had the colour of the wall in these themes. The accent does there what pink does in Sakura. The design itself is untouched */
+.s[data-w=calendar]:is([data-theme=mint],[data-theme=vapor],[data-theme=purple]) .fr{--CUR:var(--p);--CT:var(--YT);--HOT:var(--p);--HT:var(--YT)}.s[data-w=calendar]:is([data-theme=mint],[data-theme=vapor],[data-theme=purple]) .wn.bk{color:var(--p)}
+.s[data-w=calendar][data-theme=red] .cr.cn,.s[data-w=calendar][data-theme=red] .wn.bk{color:#fff}.s[data-w=calendar][data-theme=red][data-day='1'] .kd li b,.s[data-w=calendar][data-theme=red][data-day='1'] .kd li s{color:#ff6a5c}
+.s[data-w=calendar]:is([data-theme=mint],[data-theme=vapor],[data-theme=purple]) .cal .cd.td.on:not(.su):not(.zz){color:var(--YT)}.s[data-w=calendar][data-day='0']:is([data-theme=mint],[data-theme=vapor],[data-theme=purple]) .kh{background:var(--i)}
+/* light mode: pale signs on a pale plate */
+.v2[data-day='1'] .ctb:not(.on):not(:hover){background:var(--w)}.v2[data-day='1'] .nbar:not(.lf) em{color:var(--w)}

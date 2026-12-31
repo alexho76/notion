@@ -11,3 +11,6 @@
 .s[data-w=clock] .it{pointer-events:auto}
 .s[data-w=clock] .fr{--HOT:var(--YH);--HT:var(--YT)}
 .v2 .nxp{font-size:calc(16px*var(--fz,1));padding:7px 10px 8px;z-index:5}
+/* seven dots under the date: which day of the week it is */
+.v2 .wdw{display:flex;flex-direction:column;gap:.28em}.v2 .wdt{display:flex;justify-content:space-between;align-items:center;height:.36em}.v2 .wdt u{width:.3em;height:.3em;border-radius:50%;background:currentColor;opacity:.24}.v2 .wdt u.wdp{opacity:.8}.v2 .wdt u.wdn{opacity:1;background:var(--wdn,var(--ch));width:.95em;height:.36em;border-radius:0;transform:skewX(-18deg)}
+.s[data-theme=red] .tg .wdt u.wdn{background:var(--i)}.s[data-theme=red] .tg.dk .wdt u.n,.s[data-theme=red] .ph2 .wdt u.wdn{background:#fff}

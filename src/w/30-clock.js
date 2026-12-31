@@ -3,6 +3,8 @@ const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 /* .sil: rooftops and power lines behind the city face. Drop art in here: about 440 x 230 units */
 const SKYLINE=`<g class="sil" transform="translate(-10 -10) scale(.62)">${TOWN}</g>`;
 const dstr=()=>{const d=new Date(today());return WD[d.getUTCDay()]+' '+d.getUTCDate()+'/'+(d.getUTCMonth()+1)};
+/* the date with seven small dots under it, Monday to Sunday: gone by, today, still to come */
+const dday=()=>{const n=(new Date(today()).getUTCDay()+6)%7;return`<span class="wdw">${dstr()}<i class="wdt" aria-hidden="true">${[0,1,2,3,4,5,6].map(k=>`<u class="${k===n?'wdn':k<n?'wdp':''}"></u>`).join('')}</i></span>`};
 const kday=()=>KJ[new Date(today()).getUTCDay()];
 const ss=t=>':'+String(t.x).padStart(2,'0');
 /* part of the day on a plate; bigger words wrap */

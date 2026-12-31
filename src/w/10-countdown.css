@@ -33,3 +33,9 @@
 @keyframes ctk{0%{opacity:1}46%{opacity:0}58%{opacity:1}63%{opacity:0}67%{opacity:1}82%,100%{opacity:0}}
 .v2 .ctoff{fill:color-mix(in srgb,var(--cb) 58%,#0b0810)}
 @media(prefers-reduced-motion:no-preference){.v2 .ctoff{animation:ctk 9s steps(1) calc(var(--n)*-1.07s) infinite}}
+/* the flat sky */
+.v2 .csn{fill:color-mix(in srgb,var(--ck) 62%,var(--cb))}.v2 .cmp{fill:color-mix(in srgb,var(--ck) 36%,var(--cb))}.v2 .cc1{fill:color-mix(in srgb,var(--ck) 15%,var(--cb))}.v2 .cc2{fill:color-mix(in srgb,var(--ck) 30%,var(--cb))}
+.v2 .crs{display:none;fill:color-mix(in srgb,#ffcb3d 62%,var(--cb));transform-origin:182px 78px}
+.v2[data-day='1'] .csn,.v2[data-day='1'] .cmp{display:none}.v2[data-day='1'] .crs{display:block}.v2[data-day='1'] .cmo{fill:#ffcb3d}.v2[data-day='1'] .cc1{fill:color-mix(in srgb,#fff 55%,var(--cb))}.v2[data-day='1'] .cc2{fill:#fff}
+@media(prefers-reduced-motion:no-preference){.v2 .cc1{animation:ccl 75s ease-in-out infinite alternate}.v2 .cc2{animation:ccl 48s ease-in-out -11s infinite alternate-reverse}.v2 .crs{animation:crs 90s linear infinite}.v2 .csn path{animation:csn 5.4s ease-in-out infinite}.v2 .cs1{animation-delay:-1.8s!important}.v2 .cs2{animation-delay:-3.6s!important}}
+@keyframes ccl{from{transform:translateX(-46px)}to{transform:translateX(46px)}}@keyframes crs{to{transform:rotate(360deg)}}@keyframes csn{0%,100%{opacity:1}50%{opacity:.25}}
