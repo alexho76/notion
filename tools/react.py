@@ -3,7 +3,7 @@ import asyncio,os
 from playwright.async_api import async_playwright
 H=os.path.dirname(os.path.abspath(__file__));U='file:///'+os.path.join(H,'..','src','live_test.html').replace('\\','/')
 Q=['countdown&today=2027-03-17','semester&today=2027-03-17','menu','weather','map','music','roulette','units','header&h=courses','header&h=goals']+['clock&face='+f for f in 'moment cafe station shibuya city orbit blade'.split()]
-P=".hd,.tg,.it,.wk,.mi,.mini,.qpad,.qnm,.cdots,.fday,.note,.bkm,.mds,.dun,.dstub,.ex,.bill,.mtm"
+P=".hd,.tg,.it,.wk:not(.now),.mjp,.mi,.mini,.qpad,.qnm,.cdots,.fday,.note,.bkm,.mds,.dun,.dstub,.ex,.bill,.mtm"
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--allow-file-access-from-files']);sem=asyncio.Semaphore(4)

@@ -1,0 +1,11 @@
+/* CLOCK */
+.v2 .xjk,.v2 .xck,.v2 .xsk,.v2 .xhb,.v2 .xsg,.v2 .xas,.v2 .xuf,.v2 .xbt{pointer-events:auto;cursor:pointer}.v2 .xsk{fill:transparent}
+.v2 .xas,.v2 .xuf,.v2 .xsg{transition:scale .22s cubic-bezier(.25,1.6,.4,1)}.v2 .xsg{transform-box:fill-box;transform-origin:50% 0;}.v2 .xsg:hover{scale:1.14}.v2 .xas:hover,.v2 .xuf:hover{scale:1.02}.v2 .xb2{transition:scale .22s}
+.s.hacked .cnr .win,.s.hacked .cnr .shtw,.s.hacked .cwv,.s.hacked .xsg,.hacked .cnr .win,.hacked .cnr .cwv,.hacked .xsg{opacity:0!important;animation:none!important}
+.v2 .xpp,.v2 .ctnl{display:none}.s[data-rush='1'] .xpp{display:block}.xbn,.s:is([data-ph=dusk],[data-ph=eve],[data-ph=deep]) .xbd{display:none}.s:is([data-ph=dusk],[data-ph=eve],[data-ph=deep]) :is(.xbn,.ctnl){display:block}
+.s:is([data-ph=morn],[data-ph=noon]) .cbm{display:none}
+.v2 .cnr,.v2 .cbm{transition:none}
+.v2 .xmt{display:none}.s[data-ph=morn] .xmt{display:block}
+/* after eleven the street goes to bed: no glow between the houses, only her screen, the bar and the moon */
+.s[data-ph=deep] :is([data-lf=cte],[data-lf=cth]){display:none}.s[data-ph=deep] .cfar{filter:brightness(.62)}.s[data-ph=deep] .cmd{filter:brightness(.55)}
+.s{--xh:var(--ch)}.s[data-theme=red]{--xh:#ff4338}

@@ -7,10 +7,12 @@
 .v2 .bill{position:absolute;left:248px;top:10px;width:178px;background:var(--k);outline:4px solid var(--w);transform:rotate(-2deg);transform-origin:50% 100%;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1),transform .34s cubic-bezier(.25,1.45,.4,1)}.v2:hover .bill{transform:rotate(3deg) scale(1.04)}.v2 .bill:hover{scale:1.05;rotate:2deg}
 .v2 .bill .ls{margin-left:6px}.v2 .bpt{position:relative;z-index:3;background:var(--w);color:var(--k);height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;white-space:nowrap;font:400 16px/1 'Archivo Black'}.v2 .bpt b{font-weight:400}.v2 .bpt b.lng{font-size:12.5px;letter-spacing:-.02em}.v2 .bpt b.lng+span{font-size:15px}.v2 .bpt span{font:400 17px/1 DotGothic16}
 /* panels */
-.v2 .mtm{position:absolute;left:18px;top:50px;background:var(--k);padding:0 9px 0 5px;box-shadow:-4px -4px 0 var(--w);transform:rotate(-3deg);z-index:0;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1)}.v2 .mtm:hover{scale:1.1;rotate:4deg}
+.v2 .mtm{position:absolute;left:18px;top:55px;background:var(--k);padding:0 9px 0 5px;box-shadow:-4px -4px 0 var(--w);transform:rotate(-3deg);z-index:0;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1)}.v2 .mtm:hover{scale:1.1;rotate:4deg}
 .s[data-w=clock] .it{pointer-events:auto}
 .s[data-w=clock] .fr{--HOT:var(--YH);--HT:var(--YT)}
 .v2 .nxp{font-size:calc(16px*var(--fz,1));padding:7px 10px 8px;z-index:5}
 /* seven dots under the date: which day of the week it is */
 .v2 .wdw{display:flex;flex-direction:column;gap:.28em}.v2 .wdt{display:flex;justify-content:space-between;align-items:center;height:.36em}.v2 .wdt u{width:.3em;height:.3em;border-radius:50%;background:currentColor;opacity:.24}.v2 .wdt u.wdp{opacity:.8}.v2 .wdt u.wdn{opacity:1;background:var(--wdn,var(--ch));width:.95em;height:.36em;border-radius:0;transform:skewX(-18deg)}
+.v2 .wdt .wdg{width:1.02em;height:.82em;fill:currentColor;stroke:none;overflow:visible;opacity:.42}.v2 .wdt .wdg.wdp{opacity:.8}.v2 .wdt .wdg.wdn{opacity:1;fill:var(--wdn,var(--ch))}.v2 .wdt:has(.wdg){height:.8em;gap:.06em}.s[data-theme=red] .tg .wdt .wdg.wdn{fill:var(--i)}.s[data-theme=red] .tg.dk .wdt .wdg.wdn{fill:#fff}
+@media(prefers-reduced-motion:no-preference){.v2 .wdg.wdn>*{animation:wdgb 1.1s steps(1) infinite}.v2 .wdg.wdn>.wdk{animation:wdgs 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}}@keyframes wdgb{50%{opacity:.25}}@keyframes wdgs{from{transform:rotate(-9deg) scale(1)}to{transform:rotate(9deg) scale(1.14)}}
 .s[data-theme=red] .tg .wdt u.wdn{background:var(--i)}.s[data-theme=red] .tg.dk .wdt u.n,.s[data-theme=red] .ph2 .wdt u.wdn{background:#fff}

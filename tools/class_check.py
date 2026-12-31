@@ -3,7 +3,7 @@
 import re,glob,os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','w'))
 css={};js={}
-FAM={'places':'clock','rooms':'clock','dials':'clock','scenes':'clock'}  # one widget written in four files
+FAM={'places':'clock','rooms':'clock','dials':'clock','scenes':'clock','city':'clock','cutplace':'cutin'}  # one widget written in four files
 for f in sorted(glob.glob('*.css')):
     k=FAM.get(f[3:-4],f[3:-4])
     if f[:2]=='00':continue

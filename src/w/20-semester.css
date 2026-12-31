@@ -39,7 +39,7 @@
 @keyframes mtz{to{transform:scale(1.5)}}
 @keyframes mbus{from{transform:translateY(0)}to{transform:translateY(-3px) rotate(-1.2deg)}}
 /* parked between semesters: dozing on the line before week 1 or after week 12 */
-.v2 .nxb{top:249px;translate:-50% 0;font-size:16px;rotate:-2deg;white-space:nowrap;pointer-events:none;z-index:3}.v2 .trn.prk svg{transform-origin:50% 100%}
+.v2 .nxb{position:absolute;left:24px;top:164px;display:flex;align-items:stretch;rotate:-1.5deg;white-space:nowrap;pointer-events:none;z-index:3;font:400 17px/1 'Archivo Black';box-shadow:0 0 0 3px var(--rk),0 0 0 6px #fff}.v2 .nxb>*{padding:6px 9px 7px;font-style:normal;font-weight:400;background:#0b0810;color:#fff}.v2 .nxb i{background:var(--YH);color:var(--YT)}.v2 .nxb em{background:#fff;color:#0b0810}.v2 .trn.prk svg{transform-origin:50% 100%}
 @media(prefers-reduced-motion:no-preference){.v2 .trn.prk svg{animation:mnap 1.8s ease-in-out infinite alternate}.v2:hover .trn.prk svg{animation:mbus .16s linear infinite alternate}}
 @keyframes mnap{from{transform:scale(1.02,.97)}to{transform:scale(.99,1.03)}}
 /* the bus is a button: click it and it jumps */
@@ -52,3 +52,5 @@
 @keyframes nrun{from{stroke-dashoffset:200}to{stroke-dashoffset:-2516}}
 /* you touch the bus itself, all of him and nothing around him */
 .v2 .mjp,.v2 .mjp svg,.v2 .mjp svg *,.v2 .mjp b{pointer-events:none}.v2 .mjp .mhb{pointer-events:all;cursor:pointer;fill:transparent;stroke:transparent;stroke-width:26}
+/* before week 1 the bus waits where the tag would start */
+.v2 .trn.pr0~.nxb{left:152px}

@@ -93,3 +93,5 @@
 .v2 .mr.mini{font-size:15px;padding:0;overflow:visible}.mrd{position:absolute;left:0;right:0;top:29px;display:flex;justify-content:center;gap:7px;pointer-events:none}.mrd i{width:7px;height:7px;background:var(--w);opacity:.45;transform:rotate(45deg);transition:scale .3s cubic-bezier(.25,1.45,.4,1),opacity .3s}.mrd i.on{opacity:1;scale:1.35;background:var(--YB,var(--HOT));box-shadow:0 0 0 2px #0b0810}
 /* the icons are buttons: the weather happens when you click one. Now has its own next to the number */
 .v2 .wih{pointer-events:auto;cursor:pointer}.v2 .wih *{pointer-events:auto}.v2 .wnr{display:flex;align-items:center;gap:2px}.v2 .wnr .wih{position:static;margin:0 0 0 -3px;width:33px;height:33px}.v2 .hr .wnr b{font-size:24px}
+/* the rooftops answer at once */
+.v2 .hr{transition:transform .3s cubic-bezier(.25,1.2,.4,1),scale .13s cubic-bezier(.25,1.6,.4,1),background .1s;transition-delay:0s}.v2 .hr :is(b,s,span,.wih){transition-duration:.13s}.v2 .hr:hover{scale:1.07 1.13}

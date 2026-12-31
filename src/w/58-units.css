@@ -11,7 +11,7 @@
 
 .v2 .usm{width:73px;height:34px;font-size:16px;rotate:-2deg}.s[data-w=units] .usm.usm:not([aria-pressed=true]){background:var(--k);color:var(--w);border-color:var(--w);box-shadow:none}
 /* Chihaya */
-.v2 .chs.chs{position:absolute;left:0;top:0;width:1000px;height:450px;overflow:visible;pointer-events:none}.v2 .cho{fill:#0b0810;stroke:#fff;stroke-width:26;stroke-linejoin:miter;stroke-miterlimit:3}.v2 .chk{fill:#0b0810;stroke:#0b0810;stroke-width:4}.v2 .chf{fill:#fff}.v2 .chh{fill:color-mix(in srgb,var(--p) 78%,#fff)}.v2 .chd{fill:color-mix(in srgb,var(--i) 62%,#0b0810)}.v2 .chi{fill:var(--i)}
+.v2 .chs.chs{position:absolute;left:0;top:0;width:1000px;height:450px;overflow:visible;pointer-events:none}.v2 .chg{pointer-events:auto;cursor:pointer}.v2 .cspi path{fill:none;stroke:color-mix(in srgb,var(--i) 80%,#ff2f9a);stroke-width:13;stroke-linecap:round}.v2 .cspi ellipse{fill:#fff}.v2 .cho{fill:#0b0810;stroke:#fff;stroke-width:26;stroke-linejoin:miter;stroke-miterlimit:3}.v2 .chk{fill:#0b0810;stroke:#0b0810;stroke-width:4}.v2 .chf{fill:#fff}.v2 .chh{fill:color-mix(in srgb,var(--p) 78%,#fff)}.v2 .chd{fill:color-mix(in srgb,var(--i) 62%,#0b0810)}.v2 .chi{fill:var(--i)}
 .v2 .chw{position:absolute;left:334px;top:-162px;width:696px;height:696px;overflow:visible;fill:color-mix(in srgb,var(--i) 72%,#0b0810)}.v2 .chw circle{stroke:color-mix(in srgb,var(--i) 72%,#0b0810)}.v2 .cws{transition:fill .35s}.v2 .cws.dim{fill:var(--i)}.v2 .cws.lit{fill:color-mix(in srgb,var(--p) 55%,#fff)}
 /* the street, in three shades */
 .s[data-w=units]{--u1:color-mix(in srgb,var(--i) 50%,var(--rk));--u2:color-mix(in srgb,var(--i) 74%,var(--rk));--u3:var(--i)}
@@ -38,3 +38,5 @@
 .s[data-w=units] .set.wide{column-gap:clamp(12px,6%,64px)}
 /* the title keeps its night colours by day: her corner stays dark, so black letters were hard to read */
 .s[data-w=units][data-day='1'] .hd{--w:#fff;--k:var(--rk)}
+/* somebody from the cast on every strip, standing behind the Moodle tag. The one you point at leans out */
+.v2 .ufc{position:absolute;right:26px;bottom:0;height:98%;width:auto;pointer-events:none;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.25,1.5,.4,1)}.v2 .urow.sel .ufc{transform:scale(1.14) translateY(3%)}

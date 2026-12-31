@@ -55,3 +55,35 @@
 .s[data-dk='1'] .lfw{opacity:.28}
 .lfpool{opacity:.8;transition:opacity .3s}.v2:hover .lfpool{opacity:1}.v2 .lfbm{opacity:.38!important}.v2:hover .lfbm{opacity:.55!important}
 .lfin{opacity:0;transition:opacity .5s}.v2:hover .lfin{opacity:1}.s:not([data-day='1']) .lfwn{fill:#ffdc9a}
+/* the hours: d day, u sunrise and sunset, n night */
+.hq{display:none}.s[data-hr=d] .hqd,.s[data-hr=u] .hqu,.s[data-hr=n] .hqn{display:block}.s[data-hr=d] .hqx{display:none}
+/* the lanterns of the sushi bar: hardly lit by day, warm at sunset, the only light at night */
+.s[data-face=blade] .bln .lf{transition:opacity 2s}.s[data-face=blade][data-hr=d] .bln .lf{opacity:.22}.s[data-face=blade][data-hr=u] .bln .lf{opacity:.8}.s[data-face=blade][data-hr=d] [data-lf=blw]{opacity:.25!important;animation:none!important}
+.s[data-w=weather][data-hr=u]:not([data-k=wet]) .wsun{fill:#ff8a4d}.s[data-w=weather][data-k=wet] .hqu{display:none}
+/* at night the beams through the clouds are moonlight */
+.s[data-w=weather][data-nt='1'] .wfr .sbm{fill:#cdd6ff;opacity:.12}
+/* what the sunset covers is not painted at all, so the sunset itself is there sooner */
+.s[data-w=countdown][data-hr=u] :is([data-lf=cdn],[data-lf=cds],[data-lf=cdd],[data-lf=cdc],[data-lf=cdm],[data-lf=cdu],.lft,.lfc),.s[data-face=shibuya][data-hr=u] :is([data-lf=sbs],[data-lf=sbd],[data-lf=sbu],[data-lf=sbe]),.s[data-w=weather][data-hr=u] :is([data-lf=wxa],[data-lf=wxb],[data-lf=wxc]){display:none}
+.s[data-w=countdown][data-hr=u] .cmo{fill:#ffcf6e}.s[data-w=countdown][data-hr=u] .cmp{display:none}.s[data-w=countdown][data-hr=u] .cb0{fill:#ff9a62}
+/* streaks that shoot out of the tunnel while you hover */
+.lfr{opacity:0}@media(prefers-reduced-motion:no-preference){.v2:hover .lfr{animation:lfr var(--d,.8s) cubic-bezier(.6,0,1,.7) calc(var(--n,0)*-1s) infinite}}
+@keyframes lfr{0%{opacity:0;transform:translateX(0) scale(.2,.5)}25%{opacity:.95}100%{opacity:.8;transform:translateX(760px) scale(2.6,2.6)}}
+/* the headlights of the cat bus: on when it drives or when you hover, off when it naps */
+.s[data-w=semester] .trn::before{content:'';position:absolute;left:92px;top:-44px;width:270px;height:140px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,236,150,.85),rgba(255,226,130,.32) 40%,transparent);clip-path:polygon(0 47%,100% 0,100% 100%,0 60%);opacity:.5;transition:opacity .35s}
+.s[data-w=semester] .trn:is(.prk,.br)::before{opacity:0}.v2:hover .trn::before,.s[data-w=semester]:hover .trn:is(.prk,.br)::before{opacity:.9}
+.s[data-w=semester][data-day='1'] .trn::before{background:linear-gradient(90deg,rgba(255,196,40,.95),rgba(255,206,70,.4) 40%,transparent)}
+/* red theme at night: black letters get a white paper edge, or they sink into the dark tunnel */
+.s[data-w=semester][data-theme=red]:not([data-day='1']) .hd>.ls{filter:drop-shadow(2.500px 0 0 #fff) drop-shadow(-2.500px 0 0 #fff) drop-shadow(0 2.500px 0 #fff) drop-shadow(0 -2.500px 0 #fff)}
+.mswv{transform:translateY(-152px)}.s[data-wd='1'] .mswv{transform:translateY(-124px);opacity:.8}
+/* the campus wakes up when you come close: brighter lamps at night, and by day the clouds make way */
+.mapl2,.mapl3,.mapl5{transition:opacity .6s,stroke-width .6s}.mapl5{opacity:1}.v2:hover .mapl2{opacity:.17;stroke-width:19}.v2:hover .mapl3{stroke-width:6.500;opacity:1}.v2:hover .mapl4{stroke-width:9}.v2:hover .mapl5{opacity:.25!important}
+/* the billboard city: houses stand in the light by day and only turn black at night */
+.s[data-face=city]:not([data-nt='1']) .cnr path[fill="var(--c0)"]{fill:color-mix(in srgb,var(--c2) 72%,var(--c0))}
+.s[data-face=city]:not([data-nt='1']):not([data-dk='1']) .cnr path[fill="var(--c0)"]{fill:var(--c2)}
+.s[data-face=city]:not([data-nt='1']) .cnr rect[class=win]{fill:var(--c4);opacity:.75}
+/* the lit windows count the minutes: keep them the brightest, warm at sunset */
+.s[data-face=city]:not([data-nt='1']):not([data-dk='1']) .cnr rect[class="win on"]{fill:var(--c8)}.s[data-face=city][data-dk='1']:not([data-nt='1']) .cnr rect[class="win on"]{fill:#ffd08a}
+/* weather: clouds take the strength out of the sun, and rain at night falls out of a dark sky */
+.s[data-w=weather]:has(.wf-cloud,.wf-fog,.wf-snow) :is(.wsun,.lw-glow){opacity:.3}.wxnk{fill:var(--c0);opacity:0}.s[data-w=weather][data-k=wet][data-nt='1'] .wxnk{opacity:.58}
+/* Station in a tunnel: no daylight in the carriage */
+.s[data-tun='1'] .sti .hq{visibility:hidden}

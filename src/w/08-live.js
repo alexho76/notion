@@ -8,7 +8,7 @@ const BEND={
  ann(x,y,t,h,m,k){const r=1.235,a=.016*Math.sin(t*.9)-.05*h+.03*m[0]*h,W=sm(1,.62,y),L=lean(x,y,.66,.95,a,W,r),g=(.7+.6*h)*k;
   /* the tail behind her floats, its tip most and last; the curls in front swing from under the chin */
   const u=sm(.42,.04,x)*sm(.86,.7,y),v=sm(.68,1,y)*sm(.62,.3,x),e=sm(.72,.88,x)*sm(.4,.6,y)*sm(.9,.72,y);
-  const J=m[2]||0,Q=(m[3]||0)*W;L[0]+=(x-.62)*J*.42*(1-y*.5)+Q*.09*Math.sin(y*5);L[1]+=(1-y)*J*.34;
+  const J=m[2]||0;L[0]+=(x-.62)*J*.12*(1-y*.5);L[1]+=(1-y)*J*.34;
   return[L[0]+g*(u*.016*Math.sin(t*1.5-(.42-x)*7)+v*.03*Math.sin(t*1.25-y*5)+e*.007*Math.sin(t*1.1)),L[1]+g*(u*.04*Math.sin(t*1.7-(.42-x)*9)+v*.012*Math.sin(t*1.6-x*8)+e*.007*Math.sin(t*1.3))+.004*Math.sin(t*1.8)*W]}};
 /* Futaba in flat chunks, from the same clean two-tone portrait as Music (INK.f1): hair, skin, headphones and jacket each get one colour. e shuts the eyes */
 const FCH={hp:'M262 284Q300 262 338 300 366 350 352 388 332 424 302 428 292 474 252 480 188 474 188 420 192 394 226 388 220 330 262 284Z',
@@ -39,13 +39,13 @@ const LIVE=(()=>{let gl,P,B,I,cnt,uS,C;const N=30,M=26,T={},img={},A=new Float32
   html:(n,c='',s='')=>`<canvas class="lp ${c}" data-p="${n}" style="aspect-ratio:${PICS[n].w}/${PICS[n].h};${s}" aria-hidden="true"></canvas>`,
   draw(cv,t,h,m=[0,0],k=1){if(!cv)return;const n=cv.dataset.p;let i=load(n,cv);if(!i){requestAnimationFrame(()=>cv.isConnected&&LIVE.draw(cv,t,h,m,k));return}if(!i.ok&&cv.li&&cv.li.ok)i=cv.li,cv.K=cv.lk;else{cv.li=i;cv.lk=cv.K}if(!i.ok){if(!cv.w8){cv.w8=1;i.decode().then(()=>{cv.w8=0;LIVE.draw(cv,t,h,m,k)}).catch(()=>{})}return}
    /* the size on screen is looked up now and then, not on every frame */
-   if(!(cv.n=(cv.n||0)-1>0?cv.n-1:0)){cv.n=40;const r=cv.getBoundingClientRect(),z=Math.min(1.5,devicePixelRatio||1)*1.1,w=Math.min(PICS[n].w*1.25,Math.max(40,r.width*z))|0;if(!cv.pw||Math.abs(cv.pw-w)>w*.12){cv.pw=w;cv.width=w;cv.height=w*PICS[n].h/PICS[n].w|0}}
+   if(!(cv.n=(cv.n||0)-1>0?cv.n-1:0)){cv.n=40;const r=cv.getBoundingClientRect(),z=Math.min(1.5,devicePixelRatio||1)*1.1,w=Math.min(PICS[n].w*1.25,Math.max(40,r.width*z))|0;if(!cv.pw||Math.abs(cv.pw-w)>w*.12){cv.pw=w;cv.width=w;cv.height=w*PICS[n].h/PICS[n].w|0}/* it was hidden until now: look again at once, or it stays blurred */if(r.width<41)cv.n=3}
    if(gl===undefined)boot();const x=cv.x2||(cv.x2=cv.getContext('2d')),w=cv.width,H=cv.height;if(!gl){x.clearRect(0,0,w,H);x.drawImage(i,0,0,w,H);return}
    if(C.width<w)C.width=w;if(C.height<H)C.height=H;gl.viewport(0,C.height-H,w,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);tex(cv.K,i);/* a dot is about four and a half pixels wide on screen, however big the picture */gl.uniform3f(uS,n==='ann'?5.4*Math.min(1.5,devicePixelRatio||1)*1.1*Math.max(.62,Math.min(1.5,w/360)):0,w,H);
    const f=BEND[n];let q=0;for(let b=0;b<=M;b++)for(let a=0;a<=N;a++){const X=a/N,Y=b/M,d=f(X,Y,t,h,m,k);A[q++]=X+d[0];A[q++]=Y+d[1];A[q++]=X;A[q++]=Y}
    gl.bufferSubData(gl.ARRAY_BUFFER,0,A);gl.drawElements(gl.TRIANGLES,cnt,gl.UNSIGNED_SHORT,0);x.clearRect(0,0,w,H);x.drawImage(C,0,0,w,H,0,0,w,H)}}})();
 /* where the pointer is inside a widget, from -1 to 1, smoothed so nothing jumps */
 const eyeing=el=>{const m=[0,0],g=[0,0];el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();g[0]=(e.clientX-r.left)/r.width*2-1;g[1]=(e.clientY-r.top)/r.height*2-1});el.addEventListener('mouseleave',()=>{g[0]=g[1]=0});return d=>{const k=1-Math.exp(-d*5);m[0]+=(g[0]-m[0])*k;m[1]+=(g[1]-m[1])*k;return m}};
-/* CLICK A CHARACTER: one star comes up and is gone again, in just over half a second. The same star everywhere */
-const onestar=(x,y,r,c="var(--c8)")=>`<g class="ost" transform="scale(0)"><g transform="translate(${x} ${y})"><polygon points="${star(0,0,5,r,r*.44)}" fill="${c}" stroke="#0b0810" stroke-width="${(r*.2).toFixed(1)}" stroke-linejoin="round" paint-order="stroke"/></g></g>`;
-const ostar=(g,u,x,y,r)=>{if(!g)return;const o=1-Math.pow(1-Math.max(0,Math.min(1,u/.55)),3),z=u>0&&u<.58?Math.min(1,u/.09)*(1+.3*Math.max(0,1-u/.2)):0;g.setAttribute('transform',`translate(${x} ${y}) rotate(${(-24+o*46).toFixed(1)}) scale(${z.toFixed(3)}) translate(${-x} ${-y})`);g.style.opacity=u<.24?1:Math.max(0,1-(u-.24)/.32).toFixed(2)};
+/* CLICK A CHARACTER: one bright star, right on the eye. It is there at once, big, and shrinks away in a third of a second. It never fades. The same star everywhere */
+const onestar=(x,y,r,c="var(--c8)")=>`<g class="ost" transform="scale(0)"><g transform="translate(${x} ${y})"><polygon points="${star(0,0,4,r*1.75,r*.3,30)}" fill="#fff"/><polygon points="${star(0,0,5,r,r*.44)}" fill="${c}" stroke="#0b0810" stroke-width="${(r*.2).toFixed(1)}" stroke-linejoin="round" paint-order="stroke"/><polygon points="${star(0,0,5,r*.62,r*.28)}" fill="#fff"/></g></g>`;
+const ostar=(g,u,x,y,r)=>{if(!g)return;const o=Math.max(0,Math.min(1,u/.36)),z=u>0&&u<.36?1.75*(1-o*o*(1.6-.6*o)):0;if(!z&&g._z===0)return;g._z=z;g.setAttribute('transform',`translate(${x} ${y}) rotate(${(-30+o*70).toFixed(1)}) scale(${z.toFixed(3)}) translate(${-x} ${-y})`)};

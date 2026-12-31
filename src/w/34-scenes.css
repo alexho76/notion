@@ -23,7 +23,7 @@
 @keyframes ltl{from{transform:translateY(-4px)}to{transform:translateY(46px)}}
 /* red theme: the pop colour is black there, which swallows straps, phone, sushi and signs. Use the light red instead */
 .s[data-w=clock][data-theme=red][data-face=cafe],.s[data-w=clock][data-theme=red][data-face=blade]{--ch:var(--c7)}.s[data-theme=red] .lbpt .n path{fill:#fff;stroke:#fff}.s[data-theme=red][data-face=city] .cne path{fill:var(--c7)}
-.v2 .lbt,.v2 .lbph{cursor:pointer;pointer-events:auto;outline:0}
+.v2 .lbt,.v2 .lbph,.v2 .lbdy{cursor:pointer;pointer-events:auto;outline:0}
 /* shibuya: the time reacts like everything else, and the walk light is green, always */
 .v2 .ph1{pointer-events:auto;cursor:default;transition:scale .3s cubic-bezier(.25,1.25,.4,1),rotate .3s cubic-bezier(.25,1.25,.4,1)}.v2 .ph1:hover{scale:1.09;rotate:3deg}.v2 .shl{pointer-events:auto}.v2 .shl:hover{scale:1.14;rotate:3deg}.v2 .shl b{color:var(--ok)}
 /* station: the board hangs from two rods, a flat dark panel full of small square lamps */
@@ -44,3 +44,7 @@
 @keyframes lbkf{from{transform:translateY(1px) rotate(-1.200deg)}to{transform:translateY(-2px) rotate(1.500deg)}}
 /* click Sojiro and he gets annoyed */
 .v2 .lbsj{pointer-events:auto;cursor:pointer}
+.v2 .strh{display:none}.s[data-strh='1'] .strh{display:block}.s[data-stpg='0'] .stpg{display:none}
+/* Shibuya while time stands still: the few people close to you go cold too */
+.s[data-cold='1'] .shw path{fill:#1b3a86!important}.s[data-cold='1'] .shw .pl1,.s[data-cold='1'] .shw .pl2{fill:none!important;stroke:#1b3a86!important}
+.s[data-face=station].v2,.s[data-face=shibuya].v2{cursor:pointer}

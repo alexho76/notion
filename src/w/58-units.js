@@ -79,7 +79,9 @@ const chiLive=(el,st,re)=>{
  const q={t:0,br:0,th:0,lx:0,ly:0,sw:0,lean:0,arm:0,dip:0,blink:0};
  const draw=()=>{const h=z(E.h),Z=1+.15*h,tx=4*h+500*(1-Z),ty=450*(1-Z),g=el.querySelector('.chg');if(!g)return;
   g.setAttribute('transform',`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${Z.toFixed(4)}) translate(496 -2) scale(.2533)`);
-  const d={};g.querySelectorAll('path').forEach(x=>{const k=x.dataset.p;x.setAttribute('d',d[k]=d[k]||bent(k,q))});
+  const d={};g.querySelectorAll('path[data-p]').forEach(x=>{const k=x.dataset.p;x.setAttribute('d',d[k]=d[k]||bent(k,q))});
+  /* click her and she hypnotises you: a spiral turns in each eye */
+  {const s=g.querySelector('.cspi'),u=(performance.now()-(E.hy||-9e9))/1900,on=u<1;if(s&&(on||s._on)){s._on=on;s.style.display=on?'':'none';if(on){const k=Math.min(1,u*9,(1-u)*7);[...s.children].forEach((c,n)=>{const e=UEYE[n],p=bend(e[0],e[1],{...q,blink:0},0,1);c.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${(k*1.22).toFixed(3)})`);c.lastChild.setAttribute('transform',`rotate(${((n?1:-1)*u*1080).toFixed(1)})`)})}}}
   const tz=1+.12*h,tb=el.querySelector('.utb');if(tb)tb.style.transform=`scale(${tz.toFixed(4)})`;
   /* where her fingers are, and how they are turned */
   const A=bend(250,900,q,1),B=bend(235,1120,q,1),da=Math.atan2(A[0]-B[0],B[1]-A[1])-Math.atan2(15,220),ox=-53,oy=-316,gx=A[0]+ox*Math.cos(da)-oy*Math.sin(da),gy=A[1]+ox*Math.sin(da)+oy*Math.cos(da),HX=tx+Z*(496+.2533*gx),HY=ty+Z*(-2+.2533*gy);
@@ -103,7 +105,7 @@ const chiLive=(el,st,re)=>{
   E.nb-=dt;if(E.nb<0){E.bl=0;E.nb=1.8+Math.random()*3.6}if(E.bl<1)E.bl=Math.min(1,E.bl+dt/.2);
   Object.assign(q,{br:Math.sin(t*1.9)*am,th,lx:E.lx,ly:E.ly,sw:E.sw,lean:(Math.sin(t*.55)*.0065+E.lx*.004)*am,arm:Math.sin(t*1.1+1)*.018*am,dip:E.dip,blink:E.bl<1?Math.pow(Math.sin(Math.PI*E.bl),.6):0})};
  const scene=()=>{[['.usf',4],['.usl',12],['.usn',26]].forEach(([c,n])=>el.querySelectorAll(c).forEach(x=>x.style.translate=`${(-E.lx*n*E.h).toFixed(1)}px ${(-E.ly*n*.4*E.h).toFixed(1)}px`))};
- const frame=now=>{if(!el.isConnected)return;requestAnimationFrame(frame);if(el._zz){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);draw();wheel(dt);if(E.h>0)scene()};
+ const frame=now=>{if(!el.isConnected)return;requestAnimationFrame(frame);if(el._zz){last=now;return}const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;step(dt);draw();wheel(dt);if(E.h>0)scene()};
  st.still=()=>{pose();E.p=E.p.map((_,k)=>k===st.sel?1:0);draw()};st.calm=calm;st.gust=v=>{E.sv+=v};st.look=(x,y)=>{E.Lx=x;E.Ly=y};
  st.live=()=>{if(st.run)return;st.run=1;if(calm)st.still();else{pose();draw();requestAnimationFrame(frame)}}};
 /* small four-point stars that rise around her while you are here */
@@ -121,20 +123,21 @@ W.units={W:1000,H:450,seed:23,bg:'i',v2:1,flat:1,o:{list:''},f:[['list','Units',
   put('pw','<div class="upw"><i></i></div>');
   put('pn',`<div class="upn"><i></i><svg class="chw" viewBox="-260 -260 520 520">${CHW}</svg></div>`);
   put('sk',USP);
-  put('ch',sv('ugo','<g class="chg">'+[['cho','body'],['cho','arm'],['chk','body'],['chd','dress'],['chh','hair'],['chf','skin'],['chi','iris'],['chk','arm'],['chf','hand']].map(([c,k])=>`<path class="${c}" data-p="${k}"/>`).join('')+'</g>'));
+  put('ch',sv('ugo','<g class="chg">'+[['cho','body'],['cho','arm'],['chk','body'],['chd','dress'],['chh','hair'],['chf','skin'],['chi','iris'],['chk','arm'],['chf','hand']].map(([c,k])=>`<path class="${c}" data-p="${k}"/>`).join('')+'<g class="cspi" style="display:none">'+UEYE.map(([,,rx,ry])=>`<g><ellipse rx="${rx*.74}" ry="${ry*.7}"/><g class="csp1"><path d="${Array.from({length:46},(_,n)=>{const a=n*.36,R=2+n*1.02;return(n?'L':'M')+(Math.cos(a)*R).toFixed(1)+' '+(Math.sin(a)*R).toFixed(1)}).join('')}"/></g></g>`).join('')+'</g></g>'));
   put('tb',sv('utb','<polygon points="462,410 858,402 866,1500 442,1500" fill="var(--rk)"/><polygon points="458,406 862,398 863,406 458,414" fill="#fff"/>'));
   /* one real card per unit. The held one is in her hand and the rest lie face down on the table. They change semester half way through the spin */
   st.cg=st.cg==null||!G[st.cg]?st.g:st.cg;const c0=G.slice(0,st.cg).reduce((a,g)=>a+g.u.length,0);
   put('cd',G[st.cg].u.map((u,k)=>`<a class="ucd" data-k="${k}" ${at(u)} tabindex="-1" aria-hidden="true">${tarot(u,c0+k)}</a>`).join(''));st.live();if(st.calm)st.still();
   put('n',`<div class="hd" style="left:24px;top:14px">${word('UNITS',76,300,4,0,-3)}</div>`);
   const rh=Math.min(78,316/N);
-  put('ls',L.map((u,k)=>`<div class="urow" data-k="${k}" style="--n:${k};left:${20+k*4}px;top:${(120+k*rh).toFixed(0)}px;height:${(rh-12).toFixed(0)}px"><a class="uo" ${at(u)} aria-label="Open ${esc(u.c)} ${esc(u.n)}"><i>${ROM[k0+k]}</i><em><b style="font-size:${Math.min(27,rh*.4,252/(.68*Math.max(6,u.q.length))).toFixed(1)}px">${esc(u.q)}</b><span style="font-size:${Math.min(17,rh*.25).toFixed(1)}px">${esc(u.c)}</span></em></a>${more(u)}</div>`).join(''));
+  put('ls',L.map((u,k)=>`<div class="urow" data-k="${k}" style="--n:${k};left:${20+k*4}px;top:${(120+k*rh).toFixed(0)}px;height:${(rh-12).toFixed(0)}px"><a class="uo" ${at(u)} aria-label="Open ${esc(u.c)} ${esc(u.n)}"><i>${ROM[k0+k]}</i><em><b style="font-size:${Math.min(27,rh*.4,206/(.68*Math.max(6,u.q.length))).toFixed(1)}px">${esc(u.q)}</b><span style="font-size:${Math.min(17,rh*.25).toFixed(1)}px">${esc(u.c)}</span></em><img class="ufc" alt="" src="${UFACE[(k0+k)%UFACE.length][1]}"></a>${more(u)}</div>`).join(''));
   el.querySelectorAll('.urow').forEach((r,k)=>r.classList.toggle('sel',k===st.sel));
   el.querySelectorAll('.usm').forEach((b,k)=>{b.style.display=G.length>1&&G[k]?'':'none';if(G[k]){b.textContent='SEM '+(G[k].s||k+1);b.setAttribute('aria-pressed',k===st.g)}});
   if(st.vw!==undefined&&st.vw!==st.g)wave(el,'.urow',40);st.vw=st.g;return 6e5},
  on(el,o,st,re,ui){ui([0,1].map(k=>`<button class="mini usm" data-g="${k}" style="left:${326+k*78}px;top:${38-k*3}px">SEM ${k+1}</button>`).join(''));
   chiLive(el,st,re);
   const pick=k=>{if(k===st.sel||!st.L[k])return;st.sel=k;re()};
+  el.addEventListener('click',e=>{if(e.target.closest('.chg')){st.E.hy=performance.now();st.gust(420);if(st.calm){st.still();setTimeout(()=>st.still(),1950)}}});
   const at=e=>{const r=e.target.closest('.urow');if(r)pick(+r.dataset.k)};el.addEventListener('mouseover',at);el.addEventListener('focusin',at);
   el.addEventListener('mouseenter',()=>{st.E.H=1;st.gust(330);if(st.calm){st.E.h=1;st.still()}});el.addEventListener('mouseleave',()=>{st.E.H=0;st.gust(-240);if(st.calm){st.E.h=0;st.still()}});
   el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),c=v=>Math.max(-1,Math.min(1,v));st.look(c(((e.clientX-r.left)/r.width-.69)/.42),c(((e.clientY-r.top)/r.height-.34)/.5))});

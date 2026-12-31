@@ -4,7 +4,8 @@ const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 const SKYLINE=`<g class="sil" transform="translate(-10 -10) scale(.62)">${TOWN}</g>`;
 const dstr=()=>{const d=new Date(today());return WD[d.getUTCDay()]+' '+d.getUTCDate()+'/'+(d.getUTCMonth()+1)};
 /* the date with seven small dots under it, Monday to Sunday: gone by, today, still to come */
-const dday=()=>{const n=(new Date(today()).getUTCDay()+6)%7;return`<span class="wdw">${dstr()}<i class="wdt" aria-hidden="true">${[0,1,2,3,4,5,6].map(k=>`<u class="${k===n?'wdn':k<n?'wdp':''}"></u>`).join('')}</i></span>`};
+/* the seven days under the date. Give it a drawing function and every clock gets its own marks: 0 gone, 1 today, 2 still to come */
+const dday=mark=>{const n=(new Date(today()).getUTCDay()+6)%7;return`<span class="wdw">${dstr()}<i class="wdt" aria-hidden="true">${[0,1,2,3,4,5,6].map(k=>mark?`<svg class="wdg${k===n?' wdn':k<n?' wdp':''}" viewBox="0 0 20 16">${mark(k<n?0:k===n?1:2,k)}</svg>`:`<u class="${k===n?'wdn':k<n?'wdp':''}"></u>`).join('')}</i></span>`};
 const kday=()=>KJ[new Date(today()).getUTCDay()];
 const ss=t=>':'+String(t.x).padStart(2,'0');
 /* part of the day on a plate; bigger words wrap */

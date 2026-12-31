@@ -49,7 +49,7 @@ let uq=0;const uniq=s=>{const M={};s.querySelectorAll('svg [id]').forEach(e=>{co
 const NAP=(()=>{const A=new Set(),nap=s=>{const z=document.hidden||!!s._off;if(!!s._zz===z)return;s._zz=z;s.classList.toggle('zzz',z);if(!z&&s._wake)s._wake()},io=window.IntersectionObserver&&new IntersectionObserver(E=>E.forEach(e=>{e.target._off=!e.isIntersecting;nap(e.target)}));
  document.addEventListener('visibilitychange',()=>A.forEach(s=>s.isConnected?nap(s):A.delete(s)));return s=>{A.add(s);io&&io.observe(s)}})();
 const alive=(el,fn)=>{const Z=el.closest('.s')||el;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let H=0,h=0,t=0,last=performance.now();el.addEventListener('mouseenter',()=>H=1);el.addEventListener('mouseleave',()=>H=0);
- const f=now=>{if(!el.isConnected)return;requestAnimationFrame(f);if(Z._zz){last=now;return}const d=Math.min(.05,(now-last)/1000);last=now;t+=d;h=H?Math.min(1,h+d/.4):Math.max(0,h-d/.4);fn(t,h*h*(3-2*h),d,H)};requestAnimationFrame(f)};
+ const f=now=>{if(!el.isConnected)return;requestAnimationFrame(f);if(Z._zz){last=now;return}const d=Math.max(0,Math.min(.05,(now-last)/1000));last=now;t+=d;h=H?Math.min(1,h+d/.4):Math.max(0,h-d/.4);fn(t,h*h*(3-2*h),d,H)};requestAnimationFrame(f)};
 /* small things in a scene that answer. pk(kind, drawing, origin): it swells a little under the pointer and does its trick on a click.
    kinds: hop, spin, shake, swing (hangs from the top), squash. t:1 also switches it between two looks (class on). burst() throws a few stars out of it */
 const pk=(kind,h,o={})=>`<g class="egg p-${kind}${o.c?' '+o.c:''}"${o.t?' data-t="1"':''}${o.n?` aria-label="${o.n}"`:''}><g class="egi"${o.o?` style="transform-box:view-box;transform-origin:${o.o}"`:''}>${h}</g>${o.x||''}</g>`;

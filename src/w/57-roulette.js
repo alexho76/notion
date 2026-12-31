@@ -8,7 +8,7 @@ const RWC=[['var(--k)','var(--w)'],['var(--w)','var(--k)'],['var(--p)','var(--rk
 /* Morgana is one picture on one canvas, bent a little on every frame, so there can never be two of him. He breathes, his tail wags, his head keeps still: rocking it looked uncanny */
 PICS.mona={w:MONA.w+80,h:MONA.h+80,cols:['#fff'],svg:(c,e)=>`<g transform="translate(40 40)"><path d="${MONA.sil}" fill="#0b0810" stroke="#fff" stroke-width="28"/><image href="${MONA.src}" width="${MONA.w}" height="${MONA.h}"/>${e?`<path fill="#15191e" d="${e===2?'':'M58 162C40 164 24 150 28 128C34 98 54 72 78 70C90 70 90 92 84 112C78 138 72 160 58 162Z'}M200 162C174 162 164 140 168 114C174 84 206 64 238 66C266 68 270 92 262 118C254 146 228 162 200 162Z"/><path fill="none" stroke="#fff" stroke-width="7" d="${e===2?'':'M34 124Q54 142 80 116'}M178 122Q214 148 254 112"/>`:''}</g>`};
 BEND.mona=(x,y,t,h,m,k)=>{const s=Math.sin(t*(1.7+.5*h)),b=sm(1,.5,y),q=sm(.62,.95,x)*sm(.6,.72,y);
- return[q*(.03*Math.sin(t*2.1)+.02*k*Math.sin(t*5)),-.007*s*b+q*(.035*Math.sin(t*2.1+.7)+.03*(k-1)*Math.sin(t*6))]};
+ const w=1+2.6*h+1.6*(k-1);/* a deep breath: his chest fills and his shoulders go up */return[(x-.45)*.011*w*s*b+q*(.03*Math.sin(t*2.1)+.02*k*Math.sin(t*5)),-.0085*w*s*b+q*(.035*Math.sin(t*2.1+.7)+.03*(k-1)*Math.sin(t*6))]};
 W.roulette={W:440,H:290,seed:19,bg:'i',v2:1,flat:1,o:{list:''},f:[['list','Breaks','textarea']],ph:{list:'Tea | 10\nWalk | 15'},back:()=>'',
  /* the pool and darts bar the gang goes to in Kichijoji, in the same quiet flat shades as Futaba's room: wall, darts machines, bar, two tables, checked floor.
     At rest the lamps swing and one ball rolls. Hover: you step in, near things grow more than far ones, and the balls scatter */
@@ -41,9 +41,9 @@ W.roulette={W:440,H:290,seed:19,bg:'i',v2:1,flat:1,o:{list:''},f:[['list','Break
   put('tm',tm?`<div class="rtm it${run?' go':''}">${tm}</div>`:'');
   const[a,b]=el.querySelectorAll('.mini');a.textContent=x&&!st.sp?'AGAIN':'SPIN';a.classList.toggle('sm2',!!(x&&!st.sp));b.hidden=!(x&&!st.sp)||!!st.done;b.textContent=run?'STOP':'START';
   return 1e3},
- on(el,o,st,re,ui){const bk=blinker(),ey=eyeing(el);let sp=0,wn=9;el.addEventListener('click',e=>{if(e.target.closest('.rwb'))wn=0});const mv=(t,h,d)=>{wn+=d;ostar(el.querySelector('.rws .ost'),wn-.04,255,158,46);const c=el.querySelector('.mcv'),g=el.querySelector('.rdm');if(!c)return;sp+=((st.sp?1:0)-sp)*Math.min(1,d*5);
+ on(el,o,st,re,ui){const bk=blinker(),ey=eyeing(el);let sp=0,wn=9;el.addEventListener('click',e=>{if(e.target.closest('.rwb'))wn=0});const mv=(t,h,d)=>{wn+=d;ostar(el.querySelector('.rws .ost'),wn-.02,255,158,46);const c=el.querySelector('.mcv'),g=el.querySelector('.rdm');if(!c)return;sp+=((st.sp?1:0)-sp)*Math.min(1,d*5);
   /* while the wheel turns he leans in and sways with it. Slow: a fast shake made him look double */
-  {const b=bk(d);c.shut=wn<.55?2:b>.4?1:0}LIVE.draw(c,t,h,ey(d),1+sp);g.style.transform=`translate(${(10*h-9*sp).toFixed(2)}px,${(-4*h-5*sp*Math.abs(Math.sin(t*3.2))).toFixed(2)}px) rotate(${(-2*h-2.5*sp+2.2*sp*Math.sin(t*3.2)).toFixed(2)}deg)`};mv(0,0,0);alive(el,mv);
+  {const b=bk(d);c.shut=wn<.55?2:b>.4?1:0}LIVE.draw(c,t,h,ey(d),1+sp);g.style.transform=`translate(${(10*h-9*sp+6*sp*Math.sin(t*3.2)).toFixed(2)}px,${(-4*h-2.5*h*Math.sin(t*2.2)-13*sp*Math.abs(Math.sin(t*3.2))).toFixed(2)}px) rotate(${(-2*h-2.5*sp+3.6*sp*Math.sin(t*3.2)).toFixed(2)}deg)`};mv(0,0,0);alive(el,mv);
   ui('<button class="mini rgo" aria-label="Spin the wheel">SPIN</button><button class="mini dkb rst" hidden>START</button>');const[a,b]=el.querySelectorAll('.mini');
   const spin=()=>{if(st.sp)return;const N=st.L.length,A=360/N,pick=Math.floor(Math.random()*N),calmy=matchMedia('(prefers-reduced-motion:reduce)').matches,G=el.querySelector('.rsp'),from=st.a;
    /* the pointer is on the right, at 0 degrees. Land somewhere inside the wedge, never on a line */
@@ -51,5 +51,5 @@ W.roulette={W:440,H:290,seed:19,bg:'i',v2:1,flat:1,o:{list:''},f:[['list','Break
    const fin=()=>{st.a=to%360;st.sp=0;st.r=pick;el.classList.remove('spn');re();const w=el.querySelector('.rwg[data-k="'+pick+'"]');if(w)w.classList.add('win1');if(calmy)return;el.querySelector('.rcard').animate([{transform:'translate(-190px,40px) scale(.1) rotate(-70deg)'},{transform:'scale(1.08) rotate(3deg)',offset:.7},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,0,.2,1)'})};
    if(calmy)return fin();
    const T=3400,t0=performance.now(),pt=el.querySelector('.rpt');let last=0;const fr=n=>{if(!el.isConnected)return;const u=Math.min(1,(n-t0)/T),e=1-Math.pow(1-u,3.4),ang=from+(to-from)*e,G=el.querySelector('.rsp');if(!G)return;G.style.transform=`rotate(${ang}deg)`;const k=Math.floor(ang/A);if(k!==last){last=k;const q=el.querySelector('.rpt');q.style.transform=`rotate(${k%2?-15:-9}deg)`}else if(u>.7||k%2===0){const q=el.querySelector('.rpt');q.style.transform=''}u<1?requestAnimationFrame(fr):fin()};requestAnimationFrame(fr)};
-  a.onclick=spin;b.onclick=()=>{if(st.end)st.end=0;else st.end=Date.now()+st.L[st.r%st.L.length].m*6e4;re()};
+  a.onclick=spin;b.onclick=()=>{if(!st.end&&!st.L[st.r%st.L.length])return;if(st.end)st.end=0;else st.end=Date.now()+st.L[st.r%st.L.length].m*6e4;re()};
   el.addEventListener('click',e=>{if(e.target.closest('.rwh'))spin()});keys(el,e=>{if(/^e$/i.test(e.key))spin()})}};

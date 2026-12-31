@@ -2,11 +2,11 @@
 .v2 .ol1,.v2 .ol2,.v2 .ol3,.v2 .ogz,.v2 .odl,.v2 .ojz{position:absolute;inset:0;transform-origin:134px 145px;transition:transform .9s cubic-bezier(.4,0,.1,1);pointer-events:none}.v2 .ogx{transform-origin:134px 145px;will-change:transform}
 .v2:hover .ol1{transform:scale(1.2)}.v2:hover .ogz{transform:scale(1.5)}.v2:hover .ol2{transform:scale(1.65)}.v2:hover .ol3{transform:scale(2.4)}
 .v2 .ojz{transform-origin:440px 290px}.v2:hover .ojz{transform:scale(1.18) translate(4px,30px)}.v2 .oja{transform-origin:1306px 318px}
-.v2 .ohr{scale:.8;position:absolute;left:72px;top:83px;width:124px;height:124px;transform-origin:50% 50%}.v2 .ohr svg{position:absolute;inset:0;width:124px;height:124px;overflow:visible}.v2 .ohr .ab{left:19px;top:30px;width:86px;height:64px;display:flex;align-items:center;justify-content:center}
+.v2 .ohr{scale:.8;position:absolute;left:72px;top:83px;width:124px;height:124px;transform-origin:50% 50%}.v2 .ohr svg{position:absolute;inset:0;width:124px;height:124px;overflow:visible}.v2 .ohr .ab{transform-origin:50% 50%!important;left:19px;top:30px;width:86px;height:64px;display:flex;align-items:center;justify-content:center}
 .v2 .osh{position:absolute;left:0;top:0;width:120px;height:3px;background:linear-gradient(90deg,transparent,#fff);opacity:0}
 /* BLADES */
 .v2 .bmo,.v2 .bdl,.v2 .bwl,.v2 .bct{transition:transform .95s cubic-bezier(.45,0,.12,1)}.v2 .bwl{transform-origin:300px 170px}.v2:hover .bwl{transform:scale(1.12) translateY(4px)}.v2 .bct{transform-origin:330px 240px}.v2:hover .bct{transform:translate(-4px,2px) scale(1.18)}
-.v2 .bmo{transform-origin:330px 290px;transform:translate(14px,8px) scale(.9)}.v2:hover .bmo{transform:translate(0,15px) scale(1.02)}.v2 .bhd{pointer-events:auto;cursor:pointer;outline:0}.v2 .bdl{transform-origin:112px 118px}.v2:hover .bdl{transform:scale(1.03)}.v2 .bsu{cursor:pointer;pointer-events:auto}
+.v2 .bmo{transform-origin:330px 290px;transform:translate(27px,7px) scale(.82)}.v2:hover .bmo{transform:translate(20px,12px) scale(.91)}.v2 .bhd{pointer-events:auto;cursor:pointer;outline:0}.v2 .bdl{transform-origin:112px 118px}.v2:hover .bdl{transform:scale(1.03)}.v2 .bsu{cursor:pointer;pointer-events:auto}
 .v2 .bpp{font-size:18px;padding:7px 11px 8px;display:flex;gap:9px;align-items:center}.v2 .bpp span{font:400 18px/1 DotGothic16}
 /* CITY */
 /* a slow step towards the river. Everything stays in view, near things grow a little more than far ones */
@@ -32,7 +32,7 @@
 /* city: flat layers, a train you can click */
 .v2 .cmn{fill:color-mix(in srgb,var(--pky) 55%,#fff)}
 .v2 .ctn{pointer-events:auto;cursor:pointer;transition:scale .3s cubic-bezier(.25,1.25,.4,1);transform-origin:-120px 244px}.v2 .ctn:hover{scale:1.12}
-.v2 .ctwn{opacity:0;transition:opacity .16s linear calc(var(--n)*55ms)}.v2 .ctn.lit .ctwn{opacity:1}.v2 .ctn.lit .cthl{opacity:.3}
+.v2 .ctwn{opacity:0}.v2 .ctn.lit .ctwn{animation:ctwv .46s linear calc(var(--n)*70ms) both}.v2 .ctn.lit .cthl{animation:ctwh .9s linear both}@keyframes ctwv{0%,100%{opacity:0}18%,60%{opacity:1}}@keyframes ctwh{0%,100%{opacity:0}15%,60%{opacity:.4}}
 @media(prefers-reduced-motion:no-preference){}
 /* orbit extras */
 .v2 .ofl{transform:translate(var(--x),-900px)}.v2 .oplb{transform-origin:220px 60px}
@@ -56,8 +56,8 @@
 .v2 .ogt{position:absolute;left:134px;top:145px;width:0;height:0;transform:rotate(-24deg) scale(1,.64)}.v2 .ogx{position:absolute;left:-430px;top:-430px;width:860px;height:860px;transform-origin:50% 50%}
 .v2 .odl .hand polygon{stroke:var(--c0);stroke-width:5;paint-order:stroke}.v2 .odl .hand.hm polygon,.v2 .odl .hand.hh polygon{stroke:#fff;stroke-width:4;paint-order:normal}.v2 .odl{filter:drop-shadow(0 0 2.5px var(--c0))}
 .v2 .odl g[fill=none] circle{stroke:#fff}
-/* blades: every hour answers, and shows its plain number. The paw changes colour and bounces */
-.v2 .bnh{pointer-events:auto}.v2 .bni{transition:transform .22s cubic-bezier(.25,1.7,.4,1)}.v2 .bns,.v2 .bna{opacity:0}.v2 .bnh:hover .bni{transform:scale(1.16) rotate(-7deg)}.v2 .bnh:hover .bns,.v2 .bnh:hover .bna{opacity:1}.v2 .bnh:hover .bnk{opacity:0}.v2 .bdl .hand{pointer-events:none}
+/* blades: every hour answers, and its own kanji grows on a white star. The paw flashes and bounces */
+.v2 .bnh{pointer-events:auto}.v2 .bni{transition:transform .22s cubic-bezier(.25,1.7,.4,1)}.v2 .bns{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:transform .2s cubic-bezier(.25,1.7,.4,1)}.v2 .bnk{transition:fill .1s}.v2 .bnh:hover .bni{transform:scale(1.36) rotate(-7deg)}.v2 .bnh:hover .bns{transform:none}.v2 .bnh:hover .bnk{fill:var(--c0)}.v2 .bdl .hand{pointer-events:none}
 .v2 .bpw{pointer-events:auto;cursor:pointer}.v2 .bpi{transform-origin:112px 122px;transition:transform .25s cubic-bezier(.25,1.6,.4,1)}.v2 .bpi>g{transition:fill .18s}.v2 .bpi.pwc>g{fill:var(--pw)}.v2 .bpw:hover .bpi{transform:scale(1.08)}.v2 .bpi.hit{animation:bpi .5s cubic-bezier(.3,0,.3,1)}
 @keyframes bpi{0%{transform:scale(1.08)}22%{transform:scale(.8) rotate(-7deg)}50%{transform:scale(1.24) rotate(6deg)}74%{transform:scale(.97) rotate(-2deg)}100%{transform:scale(1.08)}}
 /* orbit: the label is one flat line, so it can never hang down over Jose's face */
@@ -68,3 +68,17 @@
 @media(prefers-reduced-motion:no-preference){.v2 .ol5>g{animation:chf 4.800s ease-in-out infinite alternate}.v2 .ol5>:nth-child(2n){animation-delay:-2.300s;animation-duration:6.100s}}
 @keyframes chf{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
 .v2 .cdus{opacity:0;transition:opacity 2s}.s[data-dus='1'] .cdus{opacity:1}
+/* orbit through the day: a colour behind the stars for every part of it. Only the opacity changes */
+.v2 .oti{position:absolute;left:-800px;top:-500px;width:2040px;height:1300px;opacity:0;transition:opacity 2.500s;pointer-events:none}
+.v2 .od1{background:radial-gradient(900px 620px at 1140px 770px,#ffd9a0,#ff9d8a 22%,#d0609e 48%,#6b3fb0 76%,transparent)}
+.v2 .od2{background:radial-gradient(1000px 760px at 1096px 620px,#b9e6ff,#5fb2fb 24%,#2f78e6 52%,#2649b8 82%,#2b3da0)}
+.v2 .od3{background:radial-gradient(980px 640px at 1130px 760px,#ffc65e,#ff7a45 24%,#d43a68 50%,#6a2390 78%,transparent)}
+.v2 .od4 i{position:absolute;left:520px;top:420px;width:900px;height:210px;border-radius:50%;background:linear-gradient(180deg,transparent,rgba(90,255,190,.85) 62%,rgba(160,120,255,.6) 84%,transparent);transform:rotate(-13deg);filter:blur(9px)}.v2 .od4 i+i{top:500px;left:700px;height:150px;transform:rotate(-21deg)}.v2 .od4 i+i+i{top:380px;left:760px;height:130px;transform:rotate(-6deg)}
+.s[data-oph=dawn] .od1,.s[data-oph=day] .od2,.s[data-oph=dusk] .od3,.s[data-oph=deep] .od4{opacity:1}
+.s[data-theme=red] .od1{filter:hue-rotate(-20deg) saturate(1.3)}.s[data-theme=red] .od2{background:radial-gradient(1000px 760px at 1096px 620px,#ffe3dc,#ff8f80 26%,#e8352f 56%,#a80f18 82%,#7d0a12)}.s[data-theme=red] .od4 i{background:linear-gradient(180deg,transparent,rgba(255,80,70,.5) 62%,rgba(255,170,120,.3) 84%,transparent)}
+.v2 .osky,.v2 .ogt{opacity:1;transition:transform 1.3s cubic-bezier(.4,0,.1,1),opacity 2.500s}.s[data-oph=day] .osky{opacity:.55}.s[data-oph=day] .ogt{opacity:.5}.s[data-oph=dawn] .ogt,.s[data-oph=dusk] .ogt{opacity:.72}
+.v2 .osun{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.v2 .osun i,.v2 .osun b{position:absolute;border-radius:50%;opacity:0;transition:opacity 2.500s}.v2 .osun b{left:-34px;top:-34px;width:68px;height:68px;background:radial-gradient(circle at 40% 36%,#fff,#fff3b8 46%,#ffd45e)}.v2 .osun i{left:-150px;top:-150px;width:300px;height:300px;background:radial-gradient(closest-side,rgba(255,240,180,.85),rgba(255,214,120,.32) 40%,transparent)}
+.s:is([data-oph=dawn],[data-oph=day],[data-oph=dusk]) .osun>*{opacity:1}.s[data-oph=dusk] .osun b{background:radial-gradient(circle at 40% 36%,#fff0b0,#ffb04a 50%,#ff6a3c)}
+.v2 .oflh{transform-box:fill-box;transform-origin:50% 60%;transform:scale(.45);transition:transform 1.500s cubic-bezier(.25,1.4,.4,1)}.s:is([data-oph=dawn],[data-oph=day],[data-oph=dusk]) .oflh{transform:none}
+@media(prefers-reduced-motion:no-preference){.v2 .od4 i{animation:oaur 9s ease-in-out infinite alternate}.v2 .od4 i+i{animation-duration:12s;animation-delay:-4s}.v2 .osun i{animation:osup 5s ease-in-out infinite alternate}}
+@keyframes oaur{from{translate:-60px 14px;opacity:.6}to{translate:70px -16px;opacity:1}}@keyframes osup{from{scale:.94}to{scale:1.1}}

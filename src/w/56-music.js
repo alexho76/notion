@@ -59,7 +59,7 @@ W.music={W:880,H:290,seed:27,bg:'k',v2:1,flat:1,o:{link:''},f:[['link','Spotify 
      else if(b.k===3){n.m.setAttribute('transform',`translate(${(w/2+Math.sin(u*.6)*14).toFixed(1)} ${(h/2+4+Math.sin(u*1.5)*5-near*8).toFixed(1)}) scale(.8)`);n.e.setAttribute('transform',`translate(${(px>-900?cl((px-b.x-b.w/2)/300+.5)*8-4:Math.sin(u*.4)*4).toFixed(1)} 0)`)}
      else if(b.k===4){const s=Math.floor(u*2)%16,e=s<8?s:16-s;n.m.setAttribute('transform',`translate(${(8+e*(w-82)/8).toFixed(1)} ${14+(s%2)*7})`)}
      else if(b.k===5)n.m.setAttribute('transform',`rotate(${(u*70%360).toFixed(1)})`);
-     else{const v=(u*.09)%1.15,p=Math.min(100,Math.floor(v*100));n.m.setAttribute('width',((w-32)*p/100).toFixed(1));const s=p<100?p+'%':'OK!';if(n.t.textContent!==s)n.t.textContent=s}});
+     else{const v=(u*.09)%1.15,p=Math.max(0,Math.min(100,Math.floor(v*100)));n.m.setAttribute('width',((w-32)*p/100).toFixed(1));const s=p<100?p+'%':'OK!';if(n.t.textContent!==s)n.t.textContent=s}});
     O.style.display=q>0?'':'none';
     if(q>0){FW.setAttribute('points',`-300,-1000 ${(front+110).toFixed(1)},-1000 ${(front-40).toFixed(1)},46 ${(front-190).toFixed(1)},1400 -300,1400`);let D='';const l=.25*z+.75*g;for(const y of MROW){const j=y/112;if(y<vy0-60||y>vy1+60)continue;for(let x=Math.max(330,vx0-60),a=1;x<Math.min(front+60,vx1+80);x+=9,a=0)D+=(a?'M':'L')+x.toFixed(0)+' '+(y+snd(x+j*170,bt,l)*.62*(1-.75*io((x-front+130)/170))).toFixed(1)}Q.forEach(p=>p.setAttribute('d',D))}
     const v=el.querySelector('.mzv');v&&v.setAttribute('visibility',vy1>306?'visible':'hidden');v&&v.setAttribute('transform',`translate(${(Math.sin(t*1.6)*2).toFixed(1)} ${(Math.sin(t*1.1)*2).toFixed(1)})`);

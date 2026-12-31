@@ -4,7 +4,7 @@
 .v2 .ci-p{visibility:hidden}.v2 .ci-k{fill:#0b0810;stroke:#0b0810;stroke-width:20;stroke-linejoin:miter;stroke-miterlimit:3}.v2 .ci-k2{stroke-width:9}.v2 .ci-kb{fill:#0b0810;stroke:#0b0810;stroke-width:24;stroke-linejoin:miter;stroke-miterlimit:3}
 .v2 .ci-look{transform:translate(var(--lx,0),var(--ly,0));transition:transform .15s ease-out}
 .v2 .ci-fl{opacity:0}.v2 .ci-f0{opacity:1}
-.v2 .cct{position:absolute;left:30px;top:122px;display:none;z-index:7;background:var(--rk);padding:0 14px 0 8px;box-shadow:-5px -5px 0 #fff,7px 8px 0 var(--i);transform:rotate(-4deg);--w:#fff;--k:#0b0810}.v2 .cct.ci-sm4{left:18px;top:180px}
+.v2 .cct{position:absolute;left:30px;top:122px;display:none;z-index:7;background:var(--rk);padding:0 14px 0 8px;box-shadow:-5px -5px 0 #fff,7px 8px 0 var(--cic,var(--i));transform:rotate(-4deg);--w:#fff;--k:#0b0810}.v2 .cct.ci-sm4{left:18px;top:180px}
 .v2.eyes .ci,.v2.eyex .ci,.v2.eyes .cct{display:block}
 .v2.eyes .ci-hold{visibility:visible}
 .v2.eyes .fr>svg,.v2.eyes .hd,.v2.eyes .tg{opacity:0}
@@ -28,3 +28,6 @@
 @media(prefers-reduced-motion:no-preference){.v2.eyes .ci-bob{animation:cibob 3.4s ease-in-out infinite alternate}.v2.eyes .ci-hold .ci-bg>*{animation:cibng .5s steps(2) infinite alternate}}
 @keyframes cibob{0%{transform:translate(-1.800px,-.8px) rotate(-.17deg)}50%{transform:translate(1.200px,1px) rotate(.12deg)}100%{transform:translate(2px,-1px) rotate(.25deg)}}
 @keyframes cibng{from{transform:translate(0,0)}to{transform:translate(2px,-4px)}}
+/* the places behind the eyes run past only while the tear is held open */
+@media(prefers-reduced-motion:no-preference){.v2.eyes .ci-hold .cbm1{animation:cbm1 var(--cd) linear infinite;will-change:transform}.v2.eyes .ci-hold .cbst{animation:cbst .9s linear infinite}}
+@keyframes cbm1{to{transform:translateX(var(--cp))}}@keyframes cbst{from{transform:scale(1)}to{transform:scale(1.69)}}

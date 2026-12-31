@@ -36,3 +36,4 @@
 @media(prefers-reduced-motion:no-preference){.v2 .jgg{animation:ogx 120s linear infinite}}
 .v2 .jcl{position:absolute;left:0;top:0;width:1000px;height:1000px;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(190,232,255,.5),rgba(90,170,255,.2) 45%,transparent);will-change:transform,opacity}
 .v2 .jos{pointer-events:auto;cursor:pointer}
+.v2 .jct{position:absolute;pointer-events:none}

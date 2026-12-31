@@ -39,3 +39,6 @@
 .v2[data-day='1'] .csn,.v2[data-day='1'] .cmp{display:none}.v2[data-day='1'] .crs{display:block}.v2[data-day='1'] .cmo{fill:#ffcb3d}.v2[data-day='1'] .cc1{fill:color-mix(in srgb,#fff 55%,var(--cb))}.v2[data-day='1'] .cc2{fill:#fff}
 @media(prefers-reduced-motion:no-preference){.v2 .cc1{animation:ccl 75s ease-in-out infinite alternate}.v2 .cc2{animation:ccl 48s ease-in-out -11s infinite alternate-reverse}.v2 .crs{animation:crs 90s linear infinite}.v2 .csn path{animation:csn 5.4s ease-in-out infinite}.v2 .cs1{animation-delay:-1.8s!important}.v2 .cs2{animation-delay:-3.6s!important}}
 @keyframes ccl{from{transform:translateX(-46px)}to{transform:translateX(46px)}}@keyframes crs{to{transform:rotate(360deg)}}@keyframes csn{0%,100%{opacity:1}50%{opacity:.25}}
+/* point at the number: the cards jump apart one after the other and light up */
+.v2 .cnum{pointer-events:auto}.v2 .cnum b{transition:translate .2s cubic-bezier(.25,1.7,.4,1) calc(var(--k)*35ms),rotate .2s cubic-bezier(.25,1.7,.4,1) calc(var(--k)*35ms),background .1s calc(var(--k)*35ms)}
+.v2:hover .cnum:hover{scale:1.26;rotate:-5deg}.v2 .cnum:hover b{translate:calc((var(--k) - (var(--n) - 1)/2)*7px) calc(-3px - var(--k)*3px);rotate:calc((var(--k) - (var(--n) - 1)/2)*7deg)}.v2 .cnum:hover .cfr b{background:var(--YH);color:var(--YT);-webkit-text-stroke-color:var(--YT)}.v2 .cnum:active{scale:1.14 1.02}
