@@ -1,0 +1,30 @@
+/* cut-in: every drawn step is a .ci-p, shown for --d ms starting at --t ms. .eyes plays the opening, .eyex the closing (.ci-x steps) */
+.v2 .ci{position:absolute;inset:0;pointer-events:none;display:none;z-index:6}
+.v2 .ci svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.v2 .ci-p{visibility:hidden}.v2 .ci-k{fill:#0b0810;stroke:#0b0810;stroke-width:20;stroke-linejoin:miter;stroke-miterlimit:3}.v2 .ci-k2{stroke-width:9}.v2 .ci-kb{fill:#0b0810;stroke:#0b0810;stroke-width:24;stroke-linejoin:miter;stroke-miterlimit:3}
+.v2 .ci-look{transform:translate(var(--lx,0),var(--ly,0));transition:transform .15s ease-out}
+.v2 .ci-fl{opacity:0}.v2 .ci-f0{opacity:1}
+.v2 .cct{position:absolute;left:30px;top:122px;display:none;z-index:7;background:var(--rk);padding:0 14px 0 8px;box-shadow:-5px -5px 0 #fff,7px 8px 0 var(--i);transform:rotate(-4deg);--w:#fff;--k:#0b0810}.v2 .cct.ci-sm4{left:18px;top:180px}
+.v2.eyes .ci,.v2.eyex .ci,.v2.eyes .cct{display:block}
+.v2.eyes .ci-hold{visibility:visible}
+.v2.eyes .fr>svg,.v2.eyes .hd,.v2.eyes .tg{opacity:0}
+.s.v2.eyes .cog{z-index:9}
+@media(prefers-reduced-motion:no-preference){
+.v2.eyes .ci-hold{visibility:hidden;animation:ciOn 1ms steps(1) var(--t) forwards}
+.v2.eyes .ci-p:not(.ci-hold):not(.ci-x){animation:ciPose var(--d) steps(1) var(--t)}
+.v2.eyex .ci-x{animation:ciPose var(--d) steps(1) var(--t)}
+.v2.eyes .fr>svg,.v2.eyes .hd,.v2.eyes .tg{animation:gone .1s steps(1) both}
+.v2.eyex .fr>svg,.v2.eyex .hd,.v2.eyex .tg{animation:back .17s steps(1) both}
+.v2.eyes .cct{animation:cct .13s cubic-bezier(.2,1.2,.4,1) .28s both}
+.v2 .ci-f0{--f:0}.v2 .ci-f1{--f:1}.v2 .ci-f2{--f:2}.v2 .ci-f3{--f:3}
+.v2.eyes .ci-fl{opacity:0;animation:flk .4s steps(1) calc(var(--f)*100ms - 400ms) infinite}}
+@keyframes ciOn{to{visibility:visible}}
+@keyframes ciPose{from{visibility:visible}to{visibility:visible}}
+@keyframes flk{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes gone{0%{opacity:1}100%{opacity:0}}@keyframes back{0%{opacity:0}100%{opacity:1}}
+@keyframes cct{from{transform:translateX(-900px) rotate(-9deg)}to{transform:rotate(-4deg)}}
+/* while the tear is open the eyes drift a little, every letter jumps when touched, and !! moves as one pair */
+.v2 .ci-hold .ci-bg{pointer-events:bounding-box;transition:transform .24s cubic-bezier(.25,1.8,.4,1)}.v2 .ci-hold .ci-bg:hover{transform:scale(1.16) rotate(9deg)}
+@media(prefers-reduced-motion:no-preference){.v2.eyes .ci-bob{animation:cibob 3.4s ease-in-out infinite alternate}.v2.eyes .ci-hold .ci-bg>*{animation:cibng .5s steps(2) infinite alternate}}
+@keyframes cibob{0%{transform:translate(-1.800px,-.8px) rotate(-.17deg)}50%{transform:translate(1.200px,1px) rotate(.12deg)}100%{transform:translate(2px,-1px) rotate(.25deg)}}
+@keyframes cibng{from{transform:translate(0,0)}to{transform:translate(2px,-4px)}}

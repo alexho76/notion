@@ -1,0 +1,44 @@
+.v2 .shl{position:absolute;left:204px;top:8px;width:46px;height:66px;z-index:5;rotate:-4deg;background:var(--c0);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.v2 .shl svg{width:22px;height:36px}.v2 .shl b{font:400 20px/1 'Archivo Black'}
+@media(prefers-reduced-motion:no-preference){.v2 .stp{animation:stp 1.7s ease-in-out calc(var(--n)*-.21s) infinite alternate}}
+@keyframes stp{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+/* the question panel: bold outlined sans for the question, heavy slanted figures, plain comment underneath */
+.v2 .pq1{font:700 34px/1 Heros,Arial,sans-serif;box-shadow:0 0 0 4px var(--c0)}.v2 .pq2{left:25px;top:7px;font:700 15px/1 Heros,Arial,sans-serif;letter-spacing:-.03em;-webkit-text-stroke:4px var(--c0);paint-order:stroke;rotate:-1deg}.v2 .pq2 i{font-size:17px}
+.v2 .pyes{font:italic 700 15px/1 'Heros Cn','Arial Narrow',sans-serif;-webkit-text-stroke:4px var(--c0);paint-order:stroke}.v2 .ppc{left:136px;top:22px;font:italic 700 29px/1 Heros,Arial,sans-serif;letter-spacing:-.07em;-webkit-text-stroke:5px var(--c0);paint-order:stroke;rotate:-3deg}
+/* station: a real hanging sign, on two rods from the ceiling, with a platform number */
+.v2 .stbd{margin-top:19px}
+@media(prefers-reduced-motion:no-preference){.v2 .stlp{animation:ctk 2.600s steps(1) calc(var(--n)*-.7s) infinite}}
+.v2 .stbd::before{display:none}
+/* shibuya: screens and windows */
+@media(prefers-reduced-motion:no-preference){.v2 .shtw{animation:twk 7s steps(1) calc(var(--n)*-1.13s) infinite}.v2 .shad{animation:shad 14s cubic-bezier(.5,0,.1,1) infinite}.v2 .sheq{animation:sheq .5s ease-in-out calc(var(--n)*-.37s) infinite alternate}.v2 .sheye{animation:sheye 3.300s steps(1) infinite}.v2 .shwt{animation:cwt 3.7s ease-in-out calc(var(--n)*-.8s) infinite alternate}}
+@keyframes shad{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-76px)}50%,70%{transform:translateY(-152px)}75%,95%{transform:translateY(-228px)}100%{transform:translateY(-304px)}}
+@keyframes sheq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes sheye{0%{opacity:1}88%{opacity:0}92%{opacity:1}96%{opacity:0}100%{opacity:1}}
+@keyframes twk{0%{visibility:visible}46%{visibility:hidden}58%{visibility:visible}63%{visibility:hidden}67%{visibility:visible}82%,100%{visibility:hidden}}
+.v2 .shtr{fill:var(--c4)}.v2[data-nt='1'] .shtr,[data-nt='1'] .shtr{fill:var(--c2)}
+/* leblanc: part of the day and date on one ticket, so they can never cut into each other */
+.v2 .lbpt{position:absolute;right:16px;top:226px;background:#fff;color:var(--c0);padding:7px 12px 6px;display:grid;grid-template-columns:auto auto;column-gap:9px;row-gap:5px;align-items:center;justify-content:end;rotate:-2deg;white-space:nowrap;transition:scale .3s cubic-bezier(.25,1.25,.4,1)}.v2 .lbpt:hover{scale:1.08}.v2 .lbpt b{font:400 19px/1 'Archivo Black'}.v2 .lbpt em{font:400 19px/1 DotGothic16}.v2 .lbpt span{grid-column:1/3;background:var(--c0);color:#fff;font:400 14px/1 'Archivo Black';padding:4px 7px;margin:0 -6px 0 -6px;display:flex;align-items:center;justify-content:space-between;gap:9px}/* a stamp card: one cup for each day of the week, stamped once it has gone by, pink today */.v2 .lbpt em{justify-self:end}.v2 .lbpt i{display:flex;gap:2px}.v2 .lbpt svg{width:11px;height:10px;display:block;overflow:visible}.v2 .lbpt path{fill:none;stroke:var(--c5);stroke-width:1.600}.v2 .lbpt .d path{fill:var(--c7);stroke:var(--c7)}.v2 .lbpt .n path{fill:var(--ch);stroke:var(--ch)}.v2 .lbpt .n{animation:lbst 1.6s ease-in-out infinite alternate}@keyframes lbst{from{transform:translateY(1px) rotate(-7deg)}to{transform:translateY(-1.500px) rotate(8deg)}}
+.v2 .lbz{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.25,1.25,.4,1);pointer-events:auto}.v2 .lbz:hover{transform:translateY(-3px) rotate(-3deg)}.v2 .lbdr:hover{transform:none}.v2 .lbpn{transform-origin:50% 0}.v2 .pgl2{fill:var(--c5)}.v2 .lbbl{transform-box:fill-box;transform-origin:50% 0;animation:lbbl 2.4s ease-in-out infinite alternate}.v2 .lbdr:hover .lbbl{animation-duration:.16s}@keyframes lbbl{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@media(prefers-reduced-motion:no-preference){.v2 .ltl{animation:ltl 2.300s linear infinite}}
+
+@keyframes ltl{from{transform:translateY(-4px)}to{transform:translateY(46px)}}
+/* red theme: the pop colour is black there, which swallows straps, phone, sushi and signs. Use the light red instead */
+.s[data-w=clock][data-theme=red][data-face=cafe],.s[data-w=clock][data-theme=red][data-face=blade]{--ch:var(--c7)}.s[data-theme=red] .lbpt .n path{fill:#fff;stroke:#fff}.s[data-theme=red][data-face=city] .cne path{fill:var(--c7)}
+.v2 .lbt,.v2 .lbph{cursor:pointer;pointer-events:auto;outline:0}
+/* shibuya: the time reacts like everything else, and the walk light is green, always */
+.v2 .ph1{pointer-events:auto;cursor:default;transition:scale .3s cubic-bezier(.25,1.25,.4,1),rotate .3s cubic-bezier(.25,1.25,.4,1)}.v2 .ph1:hover{scale:1.09;rotate:3deg}.v2 .shl{pointer-events:auto}.v2 .shl:hover{scale:1.14;rotate:3deg}.v2 .shl b{color:var(--ok)}
+/* station: the board hangs from two rods, a flat dark panel full of small square lamps */
+.v2 .stled{position:absolute;left:12px;top:24px;width:416px;height:76px;box-sizing:border-box;background:#0a0711;outline:4px solid #fff;padding:1px 2px;rotate:-1deg;z-index:4}.v2 .stled:hover{scale:1.04;rotate:.6deg}.v2 .stled svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:no-preference){.v2 .stvl{animation:ctk 1.8s steps(1) infinite}}
+.v2 .stsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.v2 .stled{--led:var(--ch)}.s[data-theme=red] .stled{--led:color-mix(in srgb,var(--i) 82%,#fff)}
+/* LEBLANC: Kawakami answers the phone */
+.v2 .lbkw{position:absolute;left:104px;top:26px;width:326px;height:112px;z-index:6;pointer-events:none;opacity:0;transform:translate(60px,70px) scale(.3) rotate(8deg);transform-origin:92% 100%;transition:transform .2s cubic-bezier(.5,0,.8,.4),opacity .12s .06s}
+.v2 .lbkw.on{opacity:1;pointer-events:auto;cursor:pointer;transform:none;transition:transform .34s cubic-bezier(.2,1.5,.4,1),opacity .06s}
+.v2 .lbkf{position:absolute;right:0;top:0;width:112px;height:112px;background:#fff;clip-path:polygon(4% 9%,97% 0,100% 92%,0 100%)}.v2 .lbkf::before{content:"";position:absolute;inset:5px;background:var(--ch);clip-path:polygon(4% 9%,97% 0,100% 92%,0 100%)}
+.s[data-theme=red] .lbkf::before{background:var(--c4)}
+.v2 .lbkf i{position:absolute;left:4px;top:8px;width:106px;height:102.500px;-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%;background:#fff}.v2 .lbkf i+i{background:var(--c1)}
+.v2 .lbkb{position:absolute;left:0;top:18px;width:222px;height:80px}.v2 .lbkb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}
+.v2 .lbkb b{position:absolute;left:112px;top:-9px;padding:3px 9px 4px;background:#fff;color:#0b0810;font:400 12px/1 "Archivo Black";rotate:-3deg}
+.v2 .lbkb p{position:absolute;left:16px;top:20px;width:166px;height:46px;margin:0;display:flex;align-items:center;color:#fff;font:400 14.500px/1.22 "Archivo Black"}
+@media(prefers-reduced-motion:no-preference){.v2 .lbkw.on .lbkf i{animation:lbkf 1.5s ease-in-out infinite alternate}}
+@keyframes lbkf{from{transform:translateY(1px) rotate(-1.200deg)}to{transform:translateY(-2px) rotate(1.500deg)}}

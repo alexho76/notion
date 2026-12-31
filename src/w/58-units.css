@@ -1,0 +1,40 @@
+.v2 .uo{color:inherit;text-decoration:none;cursor:pointer;outline:0;pointer-events:auto}
+.v2 .urow{position:absolute;width:426px;display:flex;align-items:center;transition:translate .22s cubic-bezier(.25,1.45,.4,1),scale .22s cubic-bezier(.25,1.45,.4,1),rotate .22s;transform-origin:0 50%;rotate:-1.5deg;pointer-events:none}
+.v2 .urow .uo{position:relative;overflow:hidden;flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:12px;padding:0 26px 0 10px;background:var(--w);color:var(--k);clip-path:polygon(0 6%,100% 0,96% 100%,1.5% 94%);white-space:nowrap}
+.v2 .urow i{flex:none;width:44px;text-align:center;font:400 24px/1 'Archivo Black';font-style:normal;opacity:.55}.v2 .urow em{font-style:normal;display:flex;flex-direction:column;gap:3px;min-width:0}.v2 .urow b{font-family:'Archivo Black';font-weight:400;line-height:1}.v2 .urow span{font-family:Arsenal,sans-serif;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.v2 .urow.sel{scale:1.03;translate:8px 0;rotate:-3deg;z-index:5}.v2 .urow.sel .uo{background:var(--ush);color:var(--ust)}.v2 .urow.sel i{opacity:1}
+.v2 .ulk{flex:none;pointer-events:auto;font:400 13px/1 'Archivo Black';color:#fff;background:#0b0810;border:2px solid #fff;padding:7px 9px;text-decoration:none;margin-left:-20px;rotate:3deg;z-index:2;transition:scale .2s cubic-bezier(.25,1.45,.4,1),rotate .2s}.v2 .ulk:hover,.v2 .ulk:focus-visible{scale:1.25;rotate:-4deg;background:var(--i);z-index:6;outline:0}
+/* a card with two sides. It lies face down on the table and turns over on its way to her hand */
+.v2 .ucd{position:absolute;left:0;top:0;width:140px;height:212px;pointer-events:none;text-decoration:none;transform-style:preserve-3d;outline:0}.v2 .ucd.mv{will-change:transform}.v2 .ucd.held{pointer-events:auto;cursor:pointer}
+.v2 .tar{position:absolute;inset:0;backface-visibility:hidden}.v2 .tbk{transform:rotateY(180deg)}.v2 .tar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.v2 .tar text{font:400 32px 'Archivo Black';fill:#fff}.v2 .tar1{transform-origin:100px 142px}
+.v2 .tac{position:absolute;left:-6%;right:-6%;top:79%;text-align:center;font:400 23px/1 'Archivo Black';background:var(--ush);color:var(--ust);padding:6px 0 7px;rotate:-4deg;clip-path:polygon(0 8%,100% 0,98% 100%,2% 94%)}
+
+.v2 .usm{width:73px;height:34px;font-size:16px;rotate:-2deg}.s[data-w=units] .usm.usm:not([aria-pressed=true]){background:var(--k);color:var(--w);border-color:var(--w);box-shadow:none}
+/* Chihaya */
+.v2 .chs.chs{position:absolute;left:0;top:0;width:1000px;height:450px;overflow:visible;pointer-events:none}.v2 .cho{fill:#0b0810;stroke:#fff;stroke-width:26;stroke-linejoin:miter;stroke-miterlimit:3}.v2 .chk{fill:#0b0810;stroke:#0b0810;stroke-width:4}.v2 .chf{fill:#fff}.v2 .chh{fill:color-mix(in srgb,var(--p) 78%,#fff)}.v2 .chd{fill:color-mix(in srgb,var(--i) 62%,#0b0810)}.v2 .chi{fill:var(--i)}
+.v2 .chw{position:absolute;left:334px;top:-162px;width:696px;height:696px;overflow:visible;fill:color-mix(in srgb,var(--i) 72%,#0b0810)}.v2 .chw circle{stroke:color-mix(in srgb,var(--i) 72%,#0b0810)}.v2 .cws{transition:fill .35s}.v2 .cws.dim{fill:var(--i)}.v2 .cws.lit{fill:color-mix(in srgb,var(--p) 55%,#fff)}
+/* the street, in three shades */
+.s[data-w=units]{--u1:color-mix(in srgb,var(--i) 50%,var(--rk));--u2:color-mix(in srgb,var(--i) 74%,var(--rk));--u3:var(--i)}
+.v2 .us1{fill:var(--u1)}.v2 .us2{fill:var(--u2)}.v2 .us3{fill:var(--u3)}.v2 .ul1,.v2 .ul2,.v2 .ul3{fill:none;stroke:var(--u1)}.v2 .ul2{stroke:var(--u2)}.v2 .ul3{stroke:var(--u3)}.v2 .chs text{font-family:'Yu Gothic','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;font-weight:900}
+/* swipe: the wheel panel goes first and the white sheet follows, then the same in reverse. Same easing as the calendar */
+.v2 .upn,.v2 .upw{position:absolute;inset:0;pointer-events:none;clip-path:polygon(780px -2000px,6000px -2000px,6000px 2450px,226px 2450px);transition:transform .55s cubic-bezier(.6,0,.2,1)}.v2 .upw{transition-duration:.42s}
+.v2 .upn i,.v2 .upw i{position:absolute;left:-1000px;top:-2000px;width:7000px;height:4450px;background:#fff}.v2 .upn i{background:var(--rk)}.v2 .upn{clip-path:polygon(802px -2000px,6000px -2000px,6000px 2450px,248px 2450px)}
+.v2:hover .upn,.v2:hover .upw{transform:translateX(calc(1000px + var(--ex,0px) + var(--ey,0px)))}.v2:hover .upn{transition-duration:.42s}.v2:hover .upw{transition-duration:.6s}
+.v2 .utb{transform-origin:480px 450px}
+/* headlights pass along the wall */
+.v2 .ucar{position:absolute;inset:0;pointer-events:none}.v2 .ucar i{position:absolute;left:-2400px;top:-1200px;width:300px;height:1552px;background:var(--u3);opacity:.34;clip-path:polygon(46% 0,100% 0,54% 100%,0 100%)}
+.v2 .usg{transform-origin:872px 40px!important}
+.v2 .usk{position:absolute;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);background:#fff;scale:0;pointer-events:none}.v2 .usk:nth-child(3n){background:var(--p)}
+.v2 .usf,.v2 .usm2,.v2 .usn{transform-origin:560px 330px;transition:scale .6s cubic-bezier(.6,0,.2,1)}.v2:hover .usf{scale:1.05}.v2:hover .usm2{scale:1.14}.v2:hover .usn{scale:1.22}
+@media(prefers-reduced-motion:no-preference){.v2 .ubl circle{animation:ubl .9s steps(1) calc(var(--n)*-.3s) infinite paused}
+.v2:hover .ubl circle{animation-play-state:running}
+.v2 .held .tar1{animation:tarr 14s linear infinite}}
+@media(prefers-reduced-motion:no-preference){.v2:hover .ucar i{animation:ucar 5.2s linear .5s infinite}.v2:hover .usk{animation:usk 2.4s ease-in-out calc(var(--n)*-.41s) infinite}}
+@keyframes ucar{0%{transform:none}38%,100%{transform:translateX(5400px)}}
+@keyframes usk{0%{scale:0;translate:0 24px;rotate:0deg}45%{scale:1}100%{scale:0;translate:0 -58px;rotate:90deg}}
+@keyframes ubl{0%{fill:var(--u1)}34%{fill:var(--w)}67%{fill:var(--u1)}}
+@keyframes tarr{to{transform:rotate(360deg)}}
+/* the gap between the settings columns shrinks with the widget, or the title runs off a small embed */
+.s[data-w=units] .set.wide{column-gap:clamp(12px,6%,64px)}
+/* the title keeps its night colours by day: her corner stays dark, so black letters were hard to read */
+.s[data-w=units][data-day='1'] .hd{--w:#fff;--k:var(--rk)}

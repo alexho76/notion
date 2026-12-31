@@ -1,0 +1,27 @@
+.v2 .rwh{position:absolute;left:-46px;top:-6px;width:302px;height:302px;cursor:pointer;pointer-events:auto;transition:transform .36s cubic-bezier(.25,1.35,.4,1)}.v2:hover .rwh{transform:scale(1.07) rotate(-5deg)}.v2.spn .rwh{transform:scale(1.12)!important}
+.v2 .rwh svg{width:100%;height:100%;overflow:visible}.v2 .rwh text{font-family:'Archivo Black';letter-spacing:.01em}
+.v2 .rhub{transition:transform .4s cubic-bezier(.25,1.45,.4,1)}.v2:hover .rhub{transform:rotate(45deg) scale(1.12)}
+.v2 .rwg.win1 polygon{fill:var(--YH);stroke:#fff;stroke-width:6;paint-order:stroke}.v2 .rwg.win1 text{fill:var(--YT)}
+.v2 .rpt{position:absolute;left:244px;top:128px;width:46px;height:34px;overflow:visible;transform-origin:90% 50%;z-index:5;transition:translate .3s cubic-bezier(.25,1.45,.4,1)}.v2:hover .rpt{translate:5px 0}
+.v2 .rgo{left:288px;top:234px;width:136px;height:48px;font-size:31px;rotate:-3deg}.v2 .rgo.sm2{left:300px;top:236px;width:124px;height:40px;font-size:22px;rotate:-2deg}.v2.spn .rgo{opacity:0;pointer-events:none}.v2 .rst{left:182px;top:238px;width:106px;height:38px;rotate:2deg}.v2 .rst[hidden]{display:none}
+.v2 .rcard{position:absolute;inset:0;z-index:6;pointer-events:none}.v2 .rcard svg{position:absolute;inset:0;width:440px;height:290px;overflow:visible}
+.v2 .rcw{position:absolute;left:196px;top:32px;width:220px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;rotate:-5deg}.v2 .rcw .ab{transform-origin:50% 50%!important;flex:none}
+.v2 .rtm{position:absolute;left:298px;top:176px;z-index:7;background:var(--k);color:var(--w);border:4px solid var(--w);outline:4px solid var(--k);padding:5px 14px 7px;font:400 28px/1 'Archivo Black';rotate:3deg;white-space:nowrap;font-variant-numeric:tabular-nums}.v2 .rtm.go{font-size:36px;background:var(--i);color:#fff}
+@media(prefers-reduced-motion:no-preference){.v2 .rwh svg{animation:fa2 3.4s ease-in-out infinite alternate}.v2.spn .rwh svg{animation:none}}
+/* marquee bulbs round the wheel: they chase while it spins */
+.v2 .rbl{fill:#fff;stroke:#0b0810;stroke-width:3}
+@media(prefers-reduced-motion:no-preference){.v2 .rbl{animation:rbl 1.6s steps(1) calc(var(--n)*-.4s) infinite}.v2.spn .rbl{animation-duration:.32s;animation-delay:calc(var(--n)*-.08s)}}
+@keyframes rbl{0%{fill:var(--YH)}25%,100%{fill:#fff}}
+/* the pool bar: one colour in six close shades, from the wall to the lights */
+.s[data-w=roulette]{--rq:color-mix(in srgb,var(--i) 88%,var(--rk))}
+.rq1{fill:color-mix(in srgb,var(--rq) 90%,var(--rk))}.rq2{fill:var(--rq)}.rq3{fill:color-mix(in srgb,var(--rq) 78%,var(--k))}.rq4{fill:color-mix(in srgb,var(--rq) 58%,var(--k))}.rq5{fill:color-mix(in srgb,var(--rq) 66%,var(--p))}.rq6{fill:color-mix(in srgb,var(--rq) 30%,var(--p))}
+.rfar,.rmid,.rnear{transition:transform 1.1s cubic-bezier(.4,0,.12,1);transform-origin:240px 120px}.v2:is(:hover,.spn) .rfar{transform:scale(1.07)}.v2:is(:hover,.spn) .rmid{transform:scale(1.14)}.v2:is(:hover,.spn) .rnear{transform:scale(1.2) translate(4px,-2px)}
+.rbh{transition:transform 1.5s cubic-bezier(.1,.7,.2,1) .15s}.v2:is(:hover,.spn) .rbh{transform:translate(var(--x),var(--y))}
+@media(prefers-reduced-motion:no-preference){.rlm{animation:rlm 4.6s ease-in-out calc(var(--n)*-1.300s) infinite alternate}.rb1{animation:rb1 9s ease-in-out infinite}.rdt{animation:rdt 3.400s steps(1) calc(var(--n)*-.9s) infinite}.rpgi{animation:rpg 5s ease-in-out infinite alternate;transform-origin:222px 8px}}
+@keyframes rlm{from{transform:rotate(-1.100deg)}to{transform:rotate(1.100deg)}}
+@keyframes rb1{0%,100%{transform:none}45%,55%{transform:translate(-70px,12px)}}
+@keyframes rdt{0%{opacity:1}60%{opacity:.25}78%{opacity:1}84%{opacity:.25}}
+@keyframes rpg{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+/* the dealer */
+.v2 .rdl{position:absolute;inset:0;transform:translateY(54px);transition:transform .45s cubic-bezier(.3,0,.2,1);pointer-events:none}.v2:hover .rdl,.v2.spn .rdl{transform:none}.v2.v2.dlt .rdl{transform:translateY(190px)}
+.v2 .rdm{position:absolute;inset:0;transform-origin:356px 230px}.v2 .mcv{position:absolute}

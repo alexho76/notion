@@ -1,0 +1,58 @@
+/* ORBIT: layers at different depths. Nothing that shows the time ever turns on hover */
+.v2 .ol1,.v2 .ol2,.v2 .ol3,.v2 .ogz,.v2 .odl,.v2 .ojz{position:absolute;inset:0;transform-origin:134px 145px;transition:transform .9s cubic-bezier(.4,0,.1,1);pointer-events:none}.v2 .ogx{transform-origin:134px 145px;will-change:transform}
+.v2:hover .ol1{transform:scale(1.2)}.v2:hover .ogz{transform:scale(1.5)}.v2:hover .ol2{transform:scale(1.65)}.v2:hover .ol3{transform:scale(2.4)}
+.v2 .ojz{transform-origin:440px 290px}.v2:hover .ojz{transform:scale(1.18) translate(4px,30px)}.v2 .oja{transform-origin:1306px 318px}
+.v2 .ohr{scale:.8;position:absolute;left:72px;top:83px;width:124px;height:124px;transform-origin:50% 50%}.v2 .ohr svg{position:absolute;inset:0;width:124px;height:124px;overflow:visible}.v2 .ohr .ab{left:19px;top:30px;width:86px;height:64px;display:flex;align-items:center;justify-content:center}
+.v2 .osh{position:absolute;left:0;top:0;width:120px;height:3px;background:linear-gradient(90deg,transparent,#fff);opacity:0}
+/* BLADES */
+.v2 .bmo,.v2 .bdl,.v2 .bwl,.v2 .bct{transition:transform .95s cubic-bezier(.45,0,.12,1)}.v2 .bwl{transform-origin:300px 170px}.v2:hover .bwl{transform:scale(1.12) translateY(4px)}.v2 .bct{transform-origin:330px 240px}.v2:hover .bct{transform:translate(-4px,2px) scale(1.18)}
+.v2 .bmo{transform-origin:330px 290px;transform:translate(14px,8px) scale(.9)}.v2:hover .bmo{transform:translate(0,6px) scale(1.02)}.v2 .bhd{pointer-events:auto;cursor:pointer;outline:0}.v2 .bdl{transform-origin:112px 118px}.v2:hover .bdl{transform:scale(1.03)}.v2 .bsu{cursor:pointer;pointer-events:auto}
+.v2 .bpp{font-size:18px;padding:7px 11px 8px;display:flex;gap:9px;align-items:center}.v2 .bpp span{font:400 18px/1 DotGothic16}
+/* CITY */
+/* a slow step towards the river. Everything stays in view, near things grow a little more than far ones */
+.v2 .csc,.v2 .cfar,.v2 .cmd,.v2 .cnr{transition:transform 1.1s cubic-bezier(.4,0,.12,1);transform-origin:215px 250px}.v2:hover .cfar{transform:scale(1.04)}.v2:hover .cmd{transform:scale(1.08)}.v2:hover .cnr{transform:scale(1.13)}.v2:hover .csc{transform:translate(12px,0) scale(1.12)}
+@media(prefers-reduced-motion:no-preference){
+.v2 .ogx{animation:ogx 150s linear infinite}.v2 .otw{animation:otw 2.6s ease-in-out calc(var(--n)*-.7s) infinite alternate}.v2 .ohr{animation:ohr 5s ease-in-out infinite alternate}.v2 .oja{animation:oja 2.1s ease-in-out infinite alternate}
+.v2 .osh{animation:osh 9s linear 2s infinite}.v2 .os2{animation-delay:6.500s}.v2:hover .osh{animation-duration:3.200s}
+.v2 .bln{animation:bln 4.6s ease-in-out calc(var(--n)*-1.1s) infinite alternate}.v2 .btg{animation:btg 5.4s ease-in-out calc(var(--n)*-.7s) infinite alternate}
+.v2 .cbn{animation:cbn 7s linear infinite}.v2 .cpf{animation:cpf 3.600s ease-in-out calc(var(--n)*-.9s) infinite alternate;transform-origin:40px 30px}.v2 .csl{animation:csl 4.200s linear infinite}}
+@keyframes ogx{to{transform:rotate(-360deg)}}
+
+@keyframes otw{from{opacity:.25}to{opacity:1}}
+@keyframes ohr{from{transform:rotate(-3deg) scale(.985)}to{transform:rotate(3.500deg) scale(1.02)}}
+@keyframes oja{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+@keyframes osh{0%{opacity:0;transform:translate(520px,-60px) rotate(152deg)}1%{opacity:1}9%{opacity:1}11%,100%{opacity:0;transform:translate(60px,184px) rotate(152deg)}}
+@keyframes bln{from{transform:rotate(-2.400deg)}to{transform:rotate(2.400deg)}}
+@keyframes btg{from{transform:rotate(-1.200deg)}to{transform:rotate(1.200deg)}}
+@keyframes cbn{to{transform:translateY(-136px)}}
+@keyframes cpf{from{transform:scale(.94)}to{transform:scale(1.08) translateY(-4px)}}
+@keyframes csl{from{transform:translateY(-20px)}to{transform:translateY(230px)}}
+@media(prefers-reduced-motion:no-preference){.v2 .cne{animation:cne 5.300s steps(1) calc(var(--n)*-1.900s) infinite}}
+@keyframes cne{0%,100%{opacity:1}71%{opacity:.25}73%{opacity:1}75%{opacity:.25}78%{opacity:1}}
+/* city: flat layers, a train you can click */
+.v2 .cmn{fill:color-mix(in srgb,var(--pky) 55%,#fff)}
+.v2 .ctn{pointer-events:auto;cursor:pointer;transition:scale .3s cubic-bezier(.25,1.25,.4,1);transform-origin:-120px 244px}.v2 .ctn:hover{scale:1.12}
+.v2 .ctwn{opacity:0;transition:opacity .16s linear calc(var(--n)*55ms)}.v2 .ctn.lit .ctwn{opacity:1}.v2 .ctn.lit .cthl{opacity:.3}
+@media(prefers-reduced-motion:no-preference){}
+/* orbit extras */
+.v2 .ofl{transform:translate(var(--x),-900px)}.v2 .oplb{transform-origin:220px 60px}
+@media(prefers-reduced-motion:no-preference){.v2 .ofl{animation:ofl var(--d) linear calc(var(--n)*-1s) infinite}.v2 .oplb{animation:oplb 11s ease-in-out infinite alternate}}
+@keyframes ofl{from{transform:translate(var(--x),-260px) rotate(0)}to{transform:translate(calc(var(--x) - 190px),560px) rotate(300deg)}}
+@keyframes oplb{from{transform:translate(-4px,3px) rotate(-1deg)}to{transform:translate(5px,-4px) rotate(1.500deg)}}
+/* the time and its label sit in one row with a gap, so they never touch, however wide the time is */
+.v2 .brow{position:absolute;left:10px;top:221px;display:flex;align-items:center;gap:15px;white-space:nowrap}
+.v2 .brow .tg:hover,.v2 .brow .tg.hka:hover{scale:1.07!important}
+/* orbit: the blue and yellow of Jose's shop. The far planets drift slowest of all */
+.s[data-w=clock][data-face=orbit]{--ob:#3f9bff;--oy:#ffd45e}.s[data-w=clock][data-theme=red][data-face=orbit]{--ob:#ff5a4a}
+.v2 .ol0{position:absolute;inset:0;transform-origin:134px 145px;transition:transform 1.3s cubic-bezier(.4,0,.1,1);pointer-events:none}.v2:hover .ol0{transform:scale(1.12)}
+/* red theme: her code was red on red */
+.s[data-theme=red] .cbn{fill:color-mix(in srgb,var(--p) 45%,#fff)}
+.v2{--bhc:#ff5fa8}.s[data-theme=red] .bhr{--bhc:#ff3b30}
+.v2 .cfw{pointer-events:auto;cursor:pointer}
+/* the row's empty space must not block the sushi under it */
+.v2 .brow{pointer-events:none}.v2 .brow .tg{pointer-events:auto}
+/* orbit: the painted galaxy lies tilted, and turns in its own plane. Dark edges keep the hands readable in front of all that light */
+.v2 .osky{position:absolute;left:-800px;top:-500px;width:2040px;height:1300px;pointer-events:none;transform-origin:940px 645px;transition:transform 1.3s cubic-bezier(.4,0,.1,1)}.v2:hover .osky{transform:scale(1.1)}
+.v2 .ogt{position:absolute;left:134px;top:145px;width:0;height:0;transform:rotate(-24deg) scale(1,.64)}.v2 .ogx{position:absolute;left:-430px;top:-430px;width:860px;height:860px;transform-origin:50% 50%}
+.v2 .odl .hand polygon{stroke:var(--c0);stroke-width:5;paint-order:stroke}.v2 .odl .hand.hm polygon,.v2 .odl .hand.hh polygon{stroke:#fff;stroke-width:4;paint-order:normal}.v2 .odl{filter:drop-shadow(0 0 2.5px var(--c0))}
+.v2 .odl g[fill=none] circle{stroke:#fff}

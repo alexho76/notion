@@ -1,0 +1,21 @@
+.v2 .mrec{all:unset;position:absolute;left:-30px;top:-22px;width:334px;height:334px;cursor:pointer;pointer-events:auto;transition:transform .34s cubic-bezier(.25,1.35,.4,1);z-index:2}.v2 .mrec svg{width:100%;height:100%;overflow:visible}.v2:hover .mrec{transform:translate(6px,-2px) scale(1.05)}
+.v2 .mspin{transform-box:view-box;transform-origin:0 0}
+.v2 .mpp>*{fill:var(--YT);transform-box:fill-box;transform-origin:50% 50%;transition:scale .3s cubic-bezier(.25,1.6,.4,1),rotate .3s}.v2 .mpp .mbs{fill:var(--YH);stroke:#0b0810;stroke-width:9}.v2 .mpp .mpl,.v2 .mpp .mpa{scale:.8}.v2 .mrec:hover .mbs{scale:1.2;rotate:20deg}.v2 .mrec svg{position:absolute;left:0;top:0}.v2 .mfut{position:absolute;left:47px;top:51px;width:259px;pointer-events:none;aspect-ratio:1008/1064;transform-origin:50% 100%;transition:scale .7s cubic-bezier(.45,0,.12,1),translate .7s cubic-bezier(.45,0,.12,1)}.v2:hover .mfut{scale:1.1;translate:6px 4px}.v2 .mpa{display:none}.v2.ply .mpa{display:block}.v2.ply .mpl{display:none}
+.v2 .marm{position:absolute;left:196px;top:-8px;width:170px;height:170px;overflow:visible;z-index:3;transform-origin:85% 9%;transform:rotate(-26deg);transition:transform .5s cubic-bezier(.3,0,.2,1);pointer-events:none}.v2:hover .marm{transform:rotate(-14deg)}.v2.ply .marm{transform:rotate(0deg)}
+.v2 .mbox{position:absolute;left:366px;top:122px;width:466px;height:152px;background:#0b0810;outline:5px solid var(--w);box-shadow:0 0 0 11px var(--rk),17px 17px 0 6px color-mix(in srgb,var(--rk) 55%,var(--i));pointer-events:auto;z-index:4}.v2 .mbox iframe{display:block;border:0;border-radius:0!important}
+.v2 .mhost:empty::after{content:'Loading Spotify';position:absolute;inset:0;display:grid;place-items:center;font:400 22px/1 'Archivo Black';color:#fff}
+.v2 .mpg{position:absolute;left:361px;top:277px;width:476px;height:9px;background:var(--rk);z-index:5}.v2 .mpg i{display:block;height:100%;width:var(--pg,0%);background:var(--YH)}
+.v2 .mttl{max-width:330px;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:no-preference){.v2.ply .mspin{animation:wsp 4s linear infinite}}
+/* the colour the sound turns her screens. In the red theme the pop colour is black, so they go red there */
+.s[data-w=music] .fr{--mtw:var(--YH);--mzc:var(--p);--mzi:var(--i)}.s[data-w=music][data-theme=red] .fr{--mtw:var(--i);--mzc:#fff;--mzi:color-mix(in srgb,var(--i) 38%,var(--rk))}
+.s[data-w=music][data-theme=red] .v2 .mpp .mbs,.v2 .s[data-theme=red] .mpp .mbs,.s.v2[data-theme=red] .mpp .mbs{fill:var(--i);stroke:#fff}
+/* in a tall box her coat carries on down to the edge, so she is never cut off at the waist */
+.v2 .mfut::before,.v2 .mfut::after{content:'';position:absolute;left:-60%;top:98.4%;width:220%;height:900px;background:#fff;clip-path:polygon(34.0% 0%,72.5% 0%,75.5% 3%,80.0% 16%,87.3% 100%,16.4% 100%,24.5% 16%,30.0% 3%);z-index:-1}
+.v2 .mfut::after{z-index:1;top:94.500%;background:#0b0810;clip-path:polygon(36.4% 0%,69.5% 0%,71.1% 1.2%,74.1% 3.6%,78.4% 16.6%,85.7% 100%,18.0% 100%,26.1% 16.6%,31.6% 3.6%)}
+/* every screen stays purple. Only the one under the pointer turns pink (red in the red theme) */
+.s[data-w=music] .fr{--mtw:color-mix(in srgb,var(--p) 62%,var(--i));--mhot:var(--YH)}.s[data-w=music][data-theme=red] .fr{--mtw:color-mix(in srgb,var(--i) 66%,var(--rk));--mhot:var(--i)}
+.v2 .mzs.hot>g>g>rect:first-child{fill:var(--mhot)}.v2 .mzs.hot{--mzc:#fff;--mtw:#fff}
+
+/* her room: the calendar's own shapes and shades, a step darker so the screens stay in front */
+.mroom{--mrr:color-mix(in srgb,var(--k) 34%,var(--i))}.mroom .rb{fill:var(--mrr)}.mroom .rg{fill:color-mix(in srgb,var(--mrr) 88%,var(--rk))}.mroom .rr{fill:color-mix(in srgb,var(--mrr) 74%,var(--rk))}

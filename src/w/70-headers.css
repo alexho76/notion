@@ -1,0 +1,37 @@
+.v2 .hic{transform-box:fill-box;transform-origin:50% 50%;transition:transform .32s cubic-bezier(.25,1.6,.4,1)}.v2:hover .hic{transform:scale(1.12) rotate(-8deg)}
+/* the .exe pop-up: three more copies wait behind the first and spill out one after another */
+.v2 .xw{transition:transform .22s cubic-bezier(.3,0,.2,1)}.v2:hover .xw{transition:transform .26s cubic-bezier(.25,1.45,.4,1)}
+.v2:hover .x0{transform:translate(-34px,-16px)}.v2:hover .x1{transform:translate(-4px,4px);transition-delay:.05s}.v2:hover .x2{transform:translate(26px,24px);transition-delay:.11s}.v2:hover .x3{transform:translate(56px,44px);transition-delay:.17s}
+.s[data-w=header] .fr .tg{box-shadow:5px 5px 0 var(--k)}
+/* ticking over at rest: stepped, a few pictures a second */
+.v2 .hsp,.v2 .hgc{transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference){
+.v2 .hic .ic>g{animation:hbob 2.6s ease-in-out infinite alternate}.v2 .sh{animation:hspk .9s steps(4) infinite alternate}.v2 .dt{animation:hdot 2.4s steps(8) infinite}.v2 .dt2{animation:hbar 1.8s steps(1) infinite}
+.v2 .hsp{animation:hstr 3s steps(9) calc(var(--n)*-1.3s) infinite}.v2 .hch{animation:hchv 1.2s steps(1) calc(var(--n)*.15s - 1.2s) infinite}
+.v2 .hgl{animation:hled 1.7s steps(1) calc(var(--n)*-.31s) infinite}.v2 .hgr{animation:hrak 3.2s steps(6) calc(var(--n)*-.8s) infinite alternate}.v2 .hgp{animation:hpkt 1.5s steps(12) infinite}
+.v2 .hgm{animation:hmsg 6s cubic-bezier(.2,1.5,.4,1) calc(var(--n)*.45s - 6s) infinite}.v2 .hgt{animation:htyp 1.2s steps(1) calc(var(--n)*.2s) infinite}.v2 .hgc{animation:haim 5s steps(30) infinite}
+.s[data-w=header].v2 .hd .ls>*{animation:hlet 9s steps(4) infinite}.s[data-w=header].v2 .hd .ls>:nth-child(3n+1){animation-delay:-2.200s}.s[data-w=header].v2 .hd .ls>:nth-child(3n+2){animation-delay:-5.300s}.s[data-w=header].v2 .hd .ls>:nth-child(4n){animation-delay:-7.700s}
+.v2.eyes .fr>svg *,.v2.eyes .hd .ls>*{animation-play-state:paused!important}}
+@keyframes hbob{from{translate:0 -1px}to{translate:.5px 1.200px}}
+@keyframes hspk{from{translate:-7px 0}to{translate:9px 0}}
+@keyframes hdot{0%{translate:0 0}50%{translate:14px 0}100%{translate:0 0}}
+@keyframes hbar{0%{translate:0 0}20%{translate:5px 0}40%{translate:-3px 0}60%{translate:7px 0}80%{translate:2px 0}}
+@keyframes hstr{0%{transform:scale(.2)}35%{transform:scale(1.15) rotate(20deg)}70%{transform:scale(.7)}100%{transform:scale(.2)}}
+@keyframes hchv{0%{opacity:1}50%,100%{opacity:.45}}
+@keyframes hled{0%{visibility:visible}38%{visibility:hidden}52%{visibility:visible}81%{visibility:hidden}}
+@keyframes hrak{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+@keyframes hpkt{0%{transform:translate(0,0)}30%{transform:translate(24px,0)}75%{transform:translate(24px,116px)}100%{transform:translate(68px,116px)}}
+@keyframes hmsg{0%{transform:scale(0) rotate(-12deg)}6%,92%{transform:none}97%,100%{transform:scale(0) rotate(8deg)}}
+@keyframes htyp{0%{translate:0 -6px}33%,100%{translate:0 0}}
+@keyframes haim{0%{transform:rotate(0) scale(1.1)}22%{transform:rotate(24deg) scale(.92)}40%{transform:rotate(-14deg) scale(1.06)}62%{transform:rotate(0) scale(.88)}100%{transform:rotate(0) scale(1.1)}}
+@keyframes hlet{0%{translate:0 0}2%{translate:0 -7px}5%,100%{translate:0 0}}
+/* in the cut-in every letter jumps when touched */
+.v2 .cct .ls>*{pointer-events:auto!important;animation:none!important;cursor:default;transition:translate .2s cubic-bezier(.25,1.9,.4,1),scale .2s cubic-bezier(.25,1.9,.4,1),rotate .2s cubic-bezier(.25,1.9,.4,1)}.v2 .cct .ls>:hover{translate:0 -10px;scale:1.32;rotate:-9deg;z-index:3}.v2 .cct .ls>:nth-child(even):hover{rotate:10deg}
+/* ticks on the to-do pop-up, classes falling into the week, the line for now */
+.v2 .htk{opacity:1}
+@media(prefers-reduced-motion:no-preference){.v2 .htk{animation:htk 8s steps(1) calc(var(--n)*1.100s) infinite}.v2 .hpg{animation:hpg 5s steps(22) infinite alternate;transform-origin:0 0}.v2 .hcr{animation:hcr 3.6s steps(14) infinite alternate;transform-origin:87px 189px}}
+@keyframes htk{0%{opacity:0}14%,82%{opacity:1}83%,100%{opacity:0}}
+@keyframes hpg{from{transform:rotate(-1.400deg)}to{transform:rotate(1.800deg)}}
+@keyframes hcr{0%,30%{transform:none}100%{transform:scale(1.32) rotate(4deg)}}
+/* ticks, today's tab and the time line. The red theme's pop colour is black, which vanishes on black */
+.s[data-w=header]{--htc:var(--YH);--htt:var(--YT)}.s[data-w=header][data-theme=red]{--htc:var(--i);--htt:#fff}

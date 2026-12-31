@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel=stylesheet href="node_modules/@fontsource/anton/400.css"><link rel=stylesheet href="node_modules/@fontsource/archivo-black/400.css"><link rel=stylesheet href="node_modules/@fontsource/special-elite/400.css"><link rel=stylesheet href="node_modules/@fontsource/dela-gothic-one/400.css"><link rel=stylesheet href="node_modules/@fontsource/dotgothic16/400.css"><link rel=stylesheet href="node_modules/@fontsource/rubik-mono-one/400.css"><link rel=stylesheet href="node_modules/@fontsource/space-mono/400.css"><link rel=stylesheet href="node_modules/@fontsource/space-mono/700.css">
+<style>
+:root{--k:#0b0b14;--i:#3d38e0;--d:#17146b;--p:#a9adff;--w:#f2f3ff}
+*{box-sizing:border-box;margin:0}body{background:#191919;color:var(--w);padding:36px;width:1500px;font-family:"DotGothic16"}
+.h{position:relative;height:240px;overflow:hidden}.h.wide{width:1400px}.h.nar{width:760px}
+.h>svg{position:absolute;inset:0;width:100%;height:100%}
+.ls{position:absolute;display:flex;align-items:center;transform-origin:0 50%;white-space:nowrap}
+.l{display:inline-flex;align-items:center;justify-content:center;line-height:1;margin-right:-3px;position:relative}
+.gap{width:26px}
+.jp{position:absolute;font-family:"DotGothic16";letter-spacing:.14em;white-space:nowrap}
+.set{display:grid;grid-template-columns:repeat(2,auto);gap:14px;justify-content:start}
+.set .wide{grid-column:span 2}
+.wd{display:flex;gap:26px;margin-top:26px}
+.w{position:relative;width:440px;height:290px;overflow:hidden}.w>svg{position:absolute;inset:0}
+.w .n{position:absolute;display:flex;align-items:center}
+</style></head><body><div class="set" id="S"></div><div class="wd" id="W"></div>
+<script>
+let sd=1;const R=(a=0,b=1)=>{sd=(sd*16807)%2147483647;return a+(b-a)*(sd/2147483647)};
+const F={A:['Anton',1.12,0],B:['Archivo Black',1,0],T:['Special Elite',1.22,6],D:['Dela Gothic One',.94,0],M:['Rubik Mono One',.88,0],P:['DotGothic16',1.2,0]};
+// letter recipe: font, look, rotation, size
+const LOOK={w:['none','#f2f3ff'],W:['#f2f3ff','#0b0b14'],i:['#3d38e0','#f2f3ff'],p:['#a9adff','#17146b'],o:['none','transparent'],n:['none','#a9adff']};
+function letters(txt,rec,px){return [...txt].map((c,j)=>{
+ if(c===' ')return'<span class=gap></span>';
+ const[f,lk,rot,sz]=rec[j]||['A','w',0,1],[fam,k,dy]=F[f],[bg,fg]=LOOK[lk],s=px*k*sz,tile=bg!=='none';
+ const q=()=>R(0,9).toFixed(1),clip=tile?`clip-path:polygon(${q()}% ${q()}%,${100-q()}% ${q()}%,${100-q()}% ${100-q()}%,${q()}% ${100-q()}%);padding:${px*.13}px ${px*.12}px ${px*.1}px;margin:0 2px`:'padding:0 2px';
+ return`<span class=l style="font:400 ${s}px '${fam}';color:${fg};background:${bg};transform:rotate(${rot}deg) translateY(${dy}px);${clip};${lk==='o'?'-webkit-text-stroke:3px #f2f3ff':''};z-index:${tile?2:1}">${c}</span>`}).join('')}
+function shards(x,y,n,a0,a1,L0,L1,id){let s=`<defs><linearGradient id="${id}a" x1="0" x2="1"><stop offset="0" stop-color="#3d38e0"/><stop offset=".45" stop-color="#a9adff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#6f6cff"/></linearGradient><linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="#17146b"/><stop offset=".6" stop-color="#3d38e0"/><stop offset="1" stop-color="#a9adff"/></linearGradient></defs>`;
+ for(let k=0;k<n;k++){const a=R(a0,a1)*Math.PI/180,L=R(L0,L1),w=R(3,15),m=R(.3,.6),X=x+R(-30,30),Y=y+R(-26,26),c=Math.cos(a),t=Math.sin(a),g=(u,v)=>`${(X+u*c-v*t).toFixed(1)},${(Y+u*t+v*c).toFixed(1)}`;
+  s+=`<polygon points="${g(0,0)} ${g(L*m,-w)} ${g(L,0)} ${g(L*m*.9,w*.5)}" fill="url(#${id}${k%3?'a':'b'})"/>`;
+  if(k%3)s+=`<polygon points="${g(L*.06,0)} ${g(L*m,-w*.2)} ${g(L*.95,0)} ${g(L*m*.9,w*.5)}" fill="#17146b" opacity=".75"/>`}
+ return s}
+const dots=(x,y,c,r,st,col)=>{let s='';for(let a=0;a<c;a++)for(let b=0;b<r;b++){const z=st*.42*(1-a/c);s+=`<circle cx="${x+a*st+(b%2)*st/2}" cy="${y+b*st*.86}" r="${z.toFixed(1)}" fill="${col}"/>`}return s};
+const bars=(x,y,h,n)=>{let s='',q=x;for(let k=0;k<n;k++){const w=[2,5,3,8,2,4][k%6];s+=`<rect x="${q}" y="${y}" width="${w}" height="${h}" fill="#f2f3ff"/>`;q+=w+[3,3,6,2,4][k%5]}return s};
+const win=(x,y,w,h,t)=>`<g transform="translate(${x} ${y}) skewX(-9)"><rect x="6" y="6" width="${w}" height="${h}" fill="#0b0b14"/><rect width="${w}" height="${h}" fill="#dfe1f5" stroke="#0b0b14" stroke-width="2"/><rect x="3" y="3" width="${w-6}" height="17" fill="#3d38e0"/><rect x="${w-19}" y="5" width="13" height="13" fill="#dfe1f5"/><path d="M${w-16} 8l7 7m0-7l-7 7" stroke="#0b0b14" stroke-width="2"/><text x="8" y="16" font-family="DotGothic16" font-size="13" fill="#fff">${t}</text>`;
+const IC={
+ todo:'<path d="M20 4l62 60-28 3 17 36-17 8-17-36-20 20z"/>',
+ course:'<path d="M58 14L2 40l56 26 56-26zM24 58v28q34 24 68 0V58L58 74zM106 44v40l-7 16h16l-5-16V42z"/>',
+ db:'<path d="M12 22q46-26 92 0v18q-46 26-92 0zM12 52q46 26 92 0v18q-46 26-92 0zM12 82q46 26 92 0v18q-46 26-92 0z"/>',
+ bell:'<path d="M58 4l10 10q26 8 28 44l14 26H6l14-26q2-36 28-44zM42 90h32l-16 20z"/>',
+ clock:'<path fill-rule="evenodd" d="M58 2l14 12 20-4 4 20 16 14-10 18 6 20-20 6-10 18-20-6-20 6-10-18-20-6 6-20L4 44l16-14 4-20 20 4zM53 26v34l24 16 6-9-19-13V26z"/>',
+ star:'<path d="M58 2l13 36 41-8-28 30 24 40-42-14-26 28-2-42L2 54l38-10z"/>'};
+const sil=(k,x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke-linejoin="miter"><g stroke="#3d38e0" stroke-width="20" fill="#3d38e0" transform="translate(5 5)">${IC[k]}</g><g stroke="#f2f3ff" stroke-width="13" fill="#f2f3ff">${IC[k]}</g><g fill="#0b0b14">${IC[k]}</g></g>`;
+const slab=(w,j)=>`${30},${74+j} ${w*.34},${44} ${w*.36},${58} ${w},${30+j} ${w-24},${104} ${w+26},${98} ${w-34},${190-j} ${w*.55},${198} ${w*.53},${186} ${52},${212} ${70},${150} ${22},${158}`;
+let id=0;
+function header(o){sd=o.seed;const W=o.wide?1400:760,sw=o.sw,g='g'+id++;
+ const d=document.createElement('div');d.className='h '+(o.wide?'wide':'nar');d.id=o.id;
+ const hud=o.wide?`<path d="M${sw+60} 206H1300l14-14h70M${sw+130} 40h180l10 10h190" stroke="#a9adff" stroke-width="2" fill="none"/>${dots(1130,128,16,7,13,'#a9adff')}${bars(1250,28,26,17)}${win(o.wx||1010,56,190,78,o.file)}<text x="14" y="45" font-family="DotGothic16" font-size="22" fill="#0b0b14">${o.msg}</text><rect x="${190-66}" y="54" width="54" height="16" fill="none" stroke="#0b0b14" stroke-width="2"/><text x="${190-49}" y="67" font-family="DotGothic16" font-size="13" fill="#0b0b14">OK</text></g>`:`${dots(620,176,9,4,12,'#a9adff')}`;
+ d.innerHTML=`<svg viewBox="0 0 ${W} 240">${shards(o.sx||sw*.55,120,o.wide?34:22,o.wide?-9:-17,o.wide?9:17,W*.25,o.wide?W*.62:W*.55,g)}${shards(110,120,9,150,215,60,150,g+'z')}<polygon points="${slab(sw,0)}" fill="#3d38e0" transform="translate(12 13)"/><polygon points="${slab(sw,0)}" fill="#f2f3ff" transform="translate(-5 -5)"/><polygon points="${slab(sw,0)}" fill="#0b0b14"/>${hud}${sil(o.ic,o.wide?26:14,62,o.wide?1.08:.98,-9)}</svg><div class=ls style="left:${o.wide?172:146}px;top:58px;height:134px" data-w="${sw-(o.wide?215:176)}">${letters(o.t,o.r,o.wide?104:90)}</div><div class=jp style="left:${o.jx}px;top:${o.jy||196}px;font-size:26px;color:#0b0b14;background:#f2f3ff;padding:2px 12px 4px;transform:rotate(-2deg)">${o.jp}</div>`;
+ S.append(d);return d}
+const HS=[
+{id:'todo',wide:1,seed:77,sw:840,t:'TO-Do LiST',r:[['A','W',-5,1.05],['M','w',4,1],['B','n',0,.8],['T','i',5,1.1],['D','w',-6,.8],,['A','w',3,1.15],['P','p',-6,1.1],['B','w',4,1],['T','W',6,1.12]],jp:'やること',jx:590,ic:'todo',file:'todo.exe',msg:'まだ終わらない'},
+{id:'courses',wide:1,seed:4242,sw:800,t:'COuRSES',r:[['D','w',-6,1.1],['A','i',5,1.1],['B','w',-3,1],['T','W',6,1.12],['A','w',-4,1.15],['M','p',4,.95],['B','w',7,1.08]],jp:'履修科目',jx:560,ic:'course',file:'courses.exe',msg:'第1学期 開始'},
+{id:'schedule',wide:1,seed:909,sw:860,t:'SCHEDuLE',r:[['A','w',5,1.12],['T','p',-5,1.15],['B','w',3,1],['M','W',-5,.92],['A','w',4,1.12],['P','w',-4,1.15],['D','i',5,1],['B','w',-5,1.05]],jp:'時間割',jx:640,ic:'clock',file:'time.exe',msg:'遅刻しますか?'},
+{id:'database',seed:31,sw:650,t:'DATaBASE',r:[['B','i',-5,1],['A','w',4,1.15],['T','W',-4,1.15],['D','w',5,.9],['M','w',-4,.9],['A','p',5,1.05],['B','w',-6,1.05],['A','w',4,1.15]],jp:'データベース',jx:410,ic:'db'},
+{id:'reminders',seed:555,sw:650,t:'ReMiNDERS',r:[['A','w',-5,1.15],['T','p',5,1.1],['B','w',-3,1],['A','W',6,1],['D','w',-4,.95],['A','w',3,1.12],['M','i',-6,.88],['T','w',4,1.15],['B','w',7,1.05]],jp:'忘れるな',jx:450,ic:'bell'},
+{id:'goals',seed:1212,sw:560,t:'GOaLS',r:[['D','w',-6,1.05],['A','p',5,1.1],['T','w',-4,1.25],['B','i',4,1],['A','w',7,1.15]],jp:'目標',jx:420,ic:'star'}];
+function face(o){sd=o.seed;const g='w'+id++,d=document.createElement('div');d.className='w';d.id=o.id;
+ d.innerHTML=`<svg viewBox="0 0 440 290"><rect width="440" height="290" fill="${o.bg}"/>${o.back}${shards(o.x,o.y,26,o.a,o.b,180,430,g)}<polygon points="${o.poly}" fill="#f2f3ff" transform="translate(-5 -6)"/><polygon points="${o.poly}" fill="#0b0b14"/>${o.fg}</svg><div class=n style="left:${o.nx}px;top:${o.ny}px;height:150px">${letters(o.t,o.r,o.px)}</div>`;W.append(d)}
+const grid=c=>{let s='';for(let k=0;k<12;k++)s+=`<path d="M${k*44-60} 290L${k*30+60} 0M0 ${k*28}L440 ${k*28-46}" stroke="${c}" stroke-width="1"/>`;return s};
+const T=(x,y,z,c,t,f='DotGothic16',e='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" font-family="${f}" ${e}>${t}</text>`;
+face({id:'clock',seed:88,bg:'#17146b',back:grid('#3d38e0'),x:330,y:60,a:120,b:235,poly:'14,92 210,70 216,84 428,58 408,130 440,126 404,214 240,222 236,210 34,236 48,170 6,178',nx:46,ny:78,t:'6:09',px:104,r:[['A','w',-5,1.12],['B','n',0,.8],['D','i',4,.78],['T','W',-5,1.05]],
+ fg:T(16,40,30,'#f2f3ff','火曜日')+T(16,60,15,'#a9adff','TUESDAY')+`<rect x="290" y="240" width="134" height="32" fill="#f2f3ff" transform="rotate(-2 350 256)"/>`+T(302,264,22,'#0b0b14','12月29日')+bars(18,250,22,16)});
+face({id:'countdown',seed:12,bg:'#a9adff',back:dots(0,8,20,8,18,'#7d7ff0'),x:70,y:250,a:-75,b:5,poly:'20,84 190,62 196,78 372,50 356,112 392,108 350,222 180,214 176,226 40,238 54,160 10,166',nx:52,ny:72,t:'55',px:112,r:[['A','w',-6,1.1],['D','i',6,.86]],
+ fg:T(238,142,36,'#f2f3ff','DAYS','Archivo Black')+T(240,176,22,'#a9adff','あと55日')+`<g transform="rotate(-3 300 260)"><rect x="206" y="236" width="222" height="38" fill="#0b0b14"/><rect x="200" y="231" width="222" height="38" fill="#f2f3ff"/></g>`+T(216,264,25,'#0b0b14','until O WEEK','Archivo Black','transform="rotate(-3 300 260)" textLength="190" lengthAdjust="spacingAndGlyphs"')});
+face({id:'weather',seed:640,bg:'#dfe1f5',back:grid('#c5c9f5'),x:350,y:130,a:100,b:260,poly:'16,84 180,66 186,80 330,62 314,124 344,120 306,216 34,232 46,164 8,170',nx:50,ny:74,t:'23°',px:106,r:[['T','w',-5,1.1],['A','i',5,1.02],['B','n',0,.8]],
+ fg:'<g transform="translate(306 82) rotate(4)"><path d="M62 2l8 14 16-6-2 17 17 5-13 11 9 15-17 1-3 17-13-11-14 10-3-17-17-1 9-15-13-11 17-5-2-17 16 6z" fill="#3d38e0" stroke="#f2f3ff" stroke-width="6"/><path d="M8 92L-6 74l12-16 14 1 6-21 26-5 14 18 20-3 13 20-9 24z" fill="#0b0b14" stroke="#f2f3ff" stroke-width="7"/></g>'+'<rect x="4" y="4" width="432" height="30" fill="#3d38e0"/>'+T(14,26,19,'#fff','天気.exe')+'<rect x="404" y="8" width="24" height="22" fill="#dfe1f5"/><path d="M410 13l12 12m0-12l-12 12" stroke="#0b0b14" stroke-width="3"/>'+`<polygon points="0,240 440,232 440,290 0,290" fill="#f2f3ff"/><polygon points="0,240 440,232 440,236 0,244" fill="#0b0b14"/>`+T(16,266,20,'#0b0b14','CLAYTON','Archivo Black')+T(16,284,15,'#17146b','14-26°  雨10%')+T(208,273,21,'#17146b','水31° 木22° 金24°')});
+document.fonts.ready.then(async()=>{HS.forEach(header);await document.fonts.ready;await new Promise(r=>setTimeout(r,600));document.querySelectorAll('.ls').forEach(e=>{const k=Math.min(1.12,+e.dataset.w/e.scrollWidth);e.style.transform=`rotate(-2deg) scale(${k})`});document.body.dataset.ok=1});
+</script></body></html>

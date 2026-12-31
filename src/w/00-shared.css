@@ -1,0 +1,71 @@
+/* ===== shared layer for every widget after the calendar (class v2) ===== */
+.lst{display:contents}
+.v2 .fr>svg{overflow:visible}
+/* letters never move one by one: a heading is one item */
+.v2:not([data-w=header]) .fr .l{pointer-events:none!important;translate:none!important;scale:none!important;rotate:none!important}
+.v2 .fr .ab,.v2 .fr .tg{pointer-events:auto}
+.v2 .hd,.v2 .tg,.v2 .it{cursor:default;pointer-events:auto;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1),translate .3s cubic-bezier(.25,1.25,.4,1)}
+.v2 .hd{position:absolute;display:flex;flex-direction:column;align-items:flex-start;transform-origin:20% 60%}
+.v2 .hd:hover{scale:1.07;rotate:3deg}
+.v2 .hd .ls{flex:none;white-space:nowrap;transform-origin:0 50%}
+.v2 .tg{position:absolute;white-space:nowrap;font:400 20px/1 'Archivo Black';background:var(--w);color:var(--k);padding:6px 12px 7px;box-shadow:5px 5px 0 var(--k);z-index:3}
+.v2 .tg.dk{background:var(--k);color:var(--w);box-shadow:5px 5px 0 color-mix(in srgb,var(--i) 45%,#000)}
+.v2 .tg.jp{font:400 22px/1 DotGothic16;letter-spacing:.06em}
+.v2 .tg:hover{scale:1.22;rotate:-7deg;z-index:6}
+/* the pink clickable plate, same as TODAY on the calendar */
+.v2 .mini:not(.ghost){background:var(--YB,var(--HOT));color:var(--YC,var(--HT));z-index:7}
+.v2 .mini:hover,.v2 .mini:not(.ghost):hover{scale:1.2;rotate:-5deg}
+.v2 .stage{position:absolute;inset:0;pointer-events:none}
+/* silhouettes: three tones close to the flat segment */
+.v2 .z1{fill:color-mix(in srgb,var(--rk) 14%,var(--fl))}.v2 .z2{fill:color-mix(in srgb,var(--rk) 27%,var(--fl))}.v2 .z3{fill:color-mix(in srgb,var(--rk) 42%,var(--fl))}.v2 .zl{fill:color-mix(in srgb,var(--lt) 26%,var(--fl))}
+.v2 .t1{stroke:color-mix(in srgb,var(--rk) 27%,var(--fl));fill:none}
+/* idle life: slow sines on separate layers. Uses translate/rotate so hover transforms still work */
+@media(prefers-reduced-motion:reduce){.v2 .cog svg{animation:none!important}}
+@media(prefers-reduced-motion:no-preference){
+.v2 .fa1{animation:fa1 3.1s ease-in-out infinite alternate}.v2 .fa2{animation:fa2 2.3s ease-in-out infinite alternate}.v2 .fa3{animation:fa3 4.1s ease-in-out infinite alternate}
+}
+.v2 .fa1,.v2 .fa2,.v2 .fa3,.v2 .cx{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes fa1{from{translate:-4px -5px;rotate:-1.2deg}to{translate:5px 5px;rotate:1.4deg}}
+@keyframes fa2{from{translate:3px -4px;rotate:1deg}to{translate:-4px 4px;rotate:-1deg}}
+@keyframes fa3{from{translate:-9px 3px}to{translate:9px -4px}}
+/* hover box on any row or cell */
+.v2 .hb{position:relative;z-index:0;cursor:default;pointer-events:auto;transition:scale .3s cubic-bezier(.25,1.25,.4,1),rotate .3s cubic-bezier(.25,1.25,.4,1),color .1s}
+.v2 .hb::before{content:'';position:absolute;inset:-3px -5px;background:#fff;z-index:-1;opacity:0;clip-path:polygon(var(--c0,0 0),var(--c1,100% 0),var(--c2,100% 100%),var(--c3,0 100%));transition:clip-path .15s linear}
+.v2 .hb:hover{color:#0b0b0b;scale:1.1;rotate:-3deg;z-index:5}.v2 .hb:hover::before{opacity:1}
+/* settings: option picker for any list, text boxes on the same dark plate as the buttons, fit to any size */
+.v2 .set{padding:0 clamp(40px,13%,300px) 0 clamp(34px,8%,120px);gap:8px}
+.v2 .set>*:not(.shat){zoom:var(--sz,1)}
+.v2 .set .lst{display:flex;flex-direction:column;align-items:flex-end;gap:8px;align-self:flex-end}
+.v2 .set .lst .gap{height:4px}
+.v2 .set .sh2{margin-bottom:12px}.v2 .set .copy{margin-top:0}
+.v2 .set.wide{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto auto;align-content:center;justify-content:end;column-gap:64px;row-gap:12px;justify-items:end}
+.v2 .set.wide .sh2{grid-area:1/1}.v2 .set.wide .ths{grid-area:2/1}.v2 .set.wide .copy{grid-area:3/1;align-self:start;justify-self:end}.v2 .set.wide .lst{grid-area:1/2/4/3;align-self:center}.v2 .set.wide>.gap{display:none}.v2 .set.wide .msg{grid-area:4/1/5/3}
+.v2 .set .f textarea,.v2 .set .f input[type=text]{box-sizing:border-box;flex:0 0 300px!important;background:#0b0b0b!important;color:#fff!important;border:3px solid #fff!important;padding:9px 14px;font:400 16px/1.35 'Special Elite',monospace;clip-path:polygon(0 3%,2% 0,98% 1.5%,100% 0,99% 97%,100% 100%,2% 98.5%,0 100%);transform:rotate(-1deg)}
+.v2 .set .f input[type=text]{height:46px;font-size:19px}
+.v2 .set .f:hover textarea,.v2 .set .f:hover input[type=text],.v2 .set .f textarea:focus,.v2 .set .f input[type=text]:focus{border-color:#fff!important}
+.v2 .set .f.ta{flex-wrap:nowrap;align-items:flex-start}.v2 .set .f textarea{scrollbar-width:thin;scrollbar-color:#fff #0b0b0b;white-space:pre;overflow:auto}
+.v2 .set .msg{align-self:flex-end;max-width:420px;text-align:right;font:400 15px 'Special Elite',monospace}
+.pko .pv{white-space:nowrap}
+/* Persona scroll bar: thin slanted white bar, only when the rows do not fit */
+.v2 .set .lst.sc2{flex:none;display:block;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:6px 44px 6px 40px;margin-right:-44px}.v2 .set .lst.sc2::-webkit-scrollbar{display:none}.v2 .set .lst.sc2>.f{justify-content:flex-end;margin-bottom:8px}
+.psb{position:absolute;width:12px;border:2px solid #fff;background:#0b0b0b;transform:rotate(4deg);z-index:3;cursor:pointer;touch-action:none;zoom:1!important}.psb i{position:absolute;left:0;right:0;background:#fff;clip-path:polygon(0 3%,100% 0,100% 97%,0 100%)}.psb:hover{scale:1.12;rotate:2deg}.psb[hidden]{display:none}
+.v2 .set.slim .sh2{display:none}.v2 .set.slim .ths{align-self:end}
+.v2 .set.tiny .sh2 small{display:none}.v2 .set.tiny .sh2{padding-right:26px}
+.v2 .cog{zoom:var(--cs,1)}
+.v2 .set .f:not(.ta){flex-wrap:nowrap}.v2 .set .f{white-space:nowrap}
+/* "you are here" colour that is visible in all five themes */
+.v2 .fr{--fl:var(--sky,var(--i));--CUR:var(--YH);--CT:var(--YT);--Wx:var(--w);--Kx:var(--k)}
+/* inverted layer: black and white swapped inside it */
+.v2 .inv{--w:var(--Kx);--k:var(--Wx)}
+.v2 .set .sh2{white-space:nowrap}
+.s.v2,.s.v2 .bx,.s.v2 .st{overflow:clip}
+.v2 .set[hidden]{display:none!important}
+/* small pieces that also answer the mouse */
+.v2 .cdots,.v2 .mds,.v2 .qnm{pointer-events:auto;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1),transform .34s cubic-bezier(.25,1.5,.4,1)}
+.v2 .ab.it:hover{scale:1.08;rotate:3deg}.v2 .cdots:hover{scale:1.35;rotate:4deg}.v2 .mds.mds:hover{scale:1.06;rotate:3deg}.v2 .qnm:hover{scale:1.12;rotate:3deg}
+.v2 .qpad{transition:transform .36s cubic-bezier(.25,1.45,.4,1),scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1)}.v2 .qpad:hover{scale:1.025;rotate:-1.5deg}
+.v2 .cdots,.v2 .mds{transform-origin:0 50%}
+.v2 .set .sfut{position:absolute;left:5%;bottom:0;height:62%;zoom:1!important;overflow:visible;pointer-events:none;display:none}
+.v2 .set.roomy .sfut{display:block}
+@media(prefers-reduced-motion:reduce){.fr .l,.fr .l *{animation:none!important}}
+.s.zzz,.s.zzz *,.s.zzz *::before,.s.zzz *::after{animation-play-state:paused!important}

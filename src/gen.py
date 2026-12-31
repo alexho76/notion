@@ -1,7 +1,10 @@
-src=open('/home/claude/covers/notion-widgets/index.html').read()
+import os,glob
+HERE=os.path.dirname(os.path.abspath(__file__))
+os.chdir(HERE)
+src=open('legacy_widgets_source.html',encoding='utf-8').read()
 def cut(a,b): i=src.index(a); return src[i:src.index(b,i)]
 dates=cut('/* Monash 2027','const QUOTES').replace("{name:'Semester 2',start","{name:'Semester 2',oweek:'2027-07-19',start"); quotes=cut('const QUOTES','/* seeded'); place=cut('async function findPlace','function mount')
-B=open('board.html').read()
+B=open('board.html',encoding='utf-8').read()
 ic=B[B.index('const IC={'):B.index('const sil=')]
 def tok(s):
     for a,b in {'#0b0b14':'var(--k)','#f2f3ff':'var(--w)','#a9adff':'var(--p)','#3d38e0':'var(--i)','#17146b':'var(--d)','#dfe1f5':'var(--q)','#6f6cff':'var(--n)','#7d7ff0':'var(--m)'}.items(): s=s.replace(a,b)
@@ -11,7 +14,7 @@ dots=B[B.index('const dots='):B.index('const bars=')]
 html=r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uni widgets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Anton&family=Archivo+Black&family=Dela+Gothic+One&family=DotGothic16&family=Rubik+Mono+One&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Anton&family=Archivo+Black&family=Arsenal:wght@700&family=Dela+Gothic+One&family=DotGothic16&family=Rubik+Mono+One&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--page:#191919;--ok:#3ed598;--warn:#ffc02e;--bad:#ff6a3d}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
@@ -82,8 +85,9 @@ button,input{font:inherit;color:inherit}
 
 .cog{position:absolute;top:6px;right:8px;width:38px;height:38px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:9;transition:scale .15s cubic-bezier(.2,1.6,.4,1)}
 .cog svg{width:30px;height:30px;overflow:visible;filter:drop-shadow(2px 0 0 #0b0b0b) drop-shadow(-2px 0 0 #0b0b0b) drop-shadow(0 2px 0 #0b0b0b) drop-shadow(0 -2px 0 #0b0b0b) drop-shadow(2px 2px 0 #0b0b0b) drop-shadow(-2px -2px 0 #0b0b0b)}
-.cog[aria-expanded=false] svg{animation:cgr 7s steps(28) infinite}
-.cog:hover{scale:1.3}.cog:hover svg{animation:cgr .9s steps(10) infinite}
+.hka:hover::after,.hkb:hover::before{content:'';position:absolute;inset:var(--hk);z-index:-1;pointer-events:auto}
+.cog[aria-expanded=false] svg{animation:cgr 7s linear infinite}
+.cog:hover{scale:1.3}.cog:hover svg{animation:cgr .9s linear infinite}
 @keyframes cgr{to{rotate:360deg}}
 @media(hover:hover){.solo .cog{opacity:0}.solo:hover .cog,.solo .cog:focus-visible,.solo .cog[aria-expanded=true]{opacity:1}}
 .set{position:absolute;inset:0;z-index:8;background:var(--k);color:var(--w);padding:clamp(18px,5%,34px) clamp(46px,15%,300px) clamp(90px,16%,190px) clamp(30px,6%,60px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:15px}
@@ -345,13 +349,14 @@ body.day .sm[aria-checked=false] svg:nth-of-type(2){fill:#17131f}
 .pgv{border:3px solid currentColor;padding:18px 18px 26px;position:relative}.pgv[hidden],.tiles[hidden]{display:none}.pgv .pgh{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;margin:0 0 16px}.pgv .pgh b{font:400 22px "Archivo Black"}.pgv .pgh span{font-size:15px;opacity:.8}.pgv .pgh em{font-style:normal;font-size:15px;flex-basis:100%;opacity:.8}
 .fg figcaption.fc{display:flex;gap:10px;align-items:center;justify-content:space-between}.fg .kb{display:flex;gap:8px;flex:none}.kc{all:unset;cursor:pointer;font:400 13px "Archivo Black";padding:5px 12px 6px;background:#ff8fc4;color:#17131f;box-shadow:3px 3px 0 #000;border:2px solid #000;transform:skewX(-8deg);transition:scale .15s cubic-bezier(.25,1.6,.4,1),rotate .15s cubic-bezier(.25,1.6,.4,1)}.kc:hover{scale:1.15;rotate:-4deg}.kc:focus-visible{outline:3px dashed currentColor;outline-offset:2px}.fg.off .kc.k{background:#17131f;color:#fff;border-color:#fff}.fg.off .t{opacity:.32;filter:grayscale(1);outline:3px dashed currentColor;outline-offset:-3px}.fg .t{transition:opacity .2s}
 .dts{display:flex;gap:1px;pointer-events:none;transform-origin:100% 50%}.dts i{flex:none;display:block;width:12px;height:12px;border-radius:50%;background:#bdbdc9;border:1px solid var(--k);box-shadow:1px 1px 0 var(--k)}.dts i.v{background:#fff;scale:1.2}.dts i.c{background:var(--CUR)}.dts i.v.c{box-shadow:0 0 0 1px #fff,1px 1px 0 1px var(--k)}
-.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:start}
+.pcl{display:flex;flex-direction:column;gap:18px;min-width:0;align-self:stretch}.pgp{margin:0;flex:1 0 74px;display:grid;place-items:center;padding:12px;font-size:17px;text-align:center;background:color-mix(in srgb,currentColor 9%,transparent)}@media(max-width:760px){.pcl{grid-column:1/-1!important}}.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:start}
 .t{min-width:0}@media(max-width:760px){.fg{grid-column:1/-1!important}}
+@@CSS2@@
 </style></head><body><script>
 const TZ='Australia/Melbourne',P=new URLSearchParams(location.search),DAY=864e5;
 const fmt=(o,d=new Date())=>new Intl.DateTimeFormat('en-AU',{timeZone:TZ,...o}).format(d);
 const iso=()=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const num=s=>Date.parse(s+'T00:00:00Z'),today=()=>num(P.get('today')||iso());
+const num=s=>Date.parse(s+'T00:00:00Z'),today=()=>num(P.get('today')||iso())||num(iso());
 const show=(n,o)=>new Intl.DateTimeFormat('en-AU',{timeZone:'UTC',...o}).format(new Date(n));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KJ='日月火水木金土';
@@ -370,6 +375,7 @@ const TH={
  red:['Red 5',night('050505 ffffff e60012 e60012 121212 ffffff',{PT:'#ffffff',DT:'#c4000f',m:'#a3000d',CUR:'#050505',CT:'#ffffff',WK:'#ffb3ba',CX:'#050505'}),day('ffffff 0a0a0a e60012 e60012 f4eded f7f3f3',{PT:'#ffffff',m:'#a3000d',DT:'#ff7d7d',CUR:'#050505',CT:'#ffffff'})],
  vapor:['Vapor Ice',night('0f0a14 f6faff d0207e 8fd6ff 3d0f3d e4f3fe'),day('fafdff 140c18 d0207e 8fd6ff cdeafd e6f5fe')],
  mint:['Ultramint',night('0c0a14 f3fffa 6a35d9 9ff0d0 24105e e3f8f0'),day('f9fffc 100c1a 6a35d9 8fe8c6 c9f3e2 e6f8f0')]};
+for(const k in TH)for(const j of[1,2]){const v=TH[k][j],a={sakura:[PINK,PI],purple:['#6fc3ff','#08205f'],red:['#050505','#ffffff'],vapor:['#8fd6ff','#3d0f3d'],mint:['#9ff0d0','#24105e']}[k];v.YH=a[0];v.YT=a[1];v.SH=k==='red'?v.w:v.p;v.YP=k==='red'&&j===2?'#ffffff':v.YH;v.YQ=k==='red'&&j===2?'#050505':v.YT;if(k==='red')v.NS='#e60012'}
 const swatch=t=>`--a:${t[1].i};--b:${t[0]==='Red 5'?'#000':t[1].spot||t[1].p}`;
 
 @@DATES@@@@QUOTES@@
@@ -385,7 +391,7 @@ const KDH='K<span>e</span>y <span>D</span>ate<span>s</span>';
 const AUTO=[['A','w',-5,1.12],['T','p',5,1.15],['B','w',-3,1],['D','i',5,.95],['A','w',-4,1.12],['T','W',4,1.12],['M','w',-5,.92],['A','w',5,1.12],['D','p',-5,1],['B','w',4,1.02],['T','i',-4,1.1],['A','W',5,1.05]];
 const pt=(t)=>String(t);
 const FP=(()=>{const z=@@FUTP@@;for(let i=1;i<z.D.length;i++)for(let k=0;k<z.D[i].length;k++)z.D[i][k]+=z.D[i-1][k];return z})();
-const PKU=r=>{const i=['auto','day','night'].indexOf(mode());r.querySelectorAll('.pa').forEach(b=>b.classList.toggle('end',(+b.dataset.s<0&&i===0)||(+b.dataset.s>0&&i===2)))};
+const PKU=r=>{const i=['auto','day','night'].indexOf(mode());r.querySelector('.pk').querySelectorAll('.pa').forEach(b=>b.classList.toggle('end',(+b.dataset.s<0&&i===0)||(+b.dataset.s>0&&i===2)))};
 const RGN={day:'LiGhT',night:'DaRK',auto:'AuTo'};
 const RG=m=>[...RGN[m]].map((c,i)=>{const r=[-7,5,-4,7,-6][i%5],y=[0,-3,3,-2,2][i%5],z=c===c.toLowerCase()?.93:[1.08,1,1.12,1,1.06][i%5];return `<i style="display:inline-block;font-style:normal;transform:translateY(${y}px) rotate(${r}deg) scale(${z});margin:0 1px">${c.toUpperCase()}</i>`}).join('');
 const autoRec=(t,s)=>[...t].map((c,j)=>c===':'||c==='-'?['B','n',0,.8]:AUTO[(j+s)%AUTO.length]);
@@ -424,8 +430,8 @@ const parseU=t=>t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&l[0]!=='#').map(l
 const UNITS='ENG1005 | Engineering mathematics | 0 | Name your other units in the cog, one per line';
 const parseS=t=>t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&l[0]!=='#').map(l=>{const a=l.split('|').map(x=>x.trim());return{n:a[0],v:+a[1]||0}}).filter(x=>x.n).slice(0,8);
 const SKILLS='Maths | 3\nPhysics | 3\nCoding | 4\nElectronics | 1\nFitness | 2';
-const parseM=t=>t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&l[0]!=='#').map(l=>{const a=l.split('|').map(x=>x.trim());return{n:a[0],u:a[1]||'#',d:a[2]||''}}).filter(x=>x.n).slice(0,8);
-const MENU='Courses | # | Open your units\nCalendar | # | Open your calendar\nSchedule | # | Open your timetable\nGoals | # | Open your goals';
+const parseM=t=>t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&l[0]!=='#').map(l=>{const a=l.split('|').map(x=>x.trim());let u=a[1]||'#';if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u))u='https://'+u;if(!/^(https?:|notion:|mailto:|#)/i.test(u))u='#';return{n:a[0],u,d:a[2]||''}}).filter(x=>x.n).slice(0,8);
+const MENU='Moodle | https://learning.monash.edu | Unit pages and quizzes\nMonash | https://my.monash.edu | Student portal, your home page\nTimetable | https://my-timetable.monash.edu/'+(new Date().getFullYear()%2?'odd':'even')+'/student | Allocate+, pick your classes\nEmail | https://mail.google.com/a/monash.edu | Student email\nEd | https://edstem.org/au/dashboard | Unit forums\nLibrary | https://www.monash.edu/library | Search, and book a room\nHandbook | https://handbook.monash.edu | Units and course maps\nYouTube | https://www.youtube.com | Lectures, honest';
 const rays=(cx,cy,n,c,id,cp='0,0 300,0 190,620 0,620')=>`<clipPath id="${id}"><polygon points="${cp}"/></clipPath><g clip-path="url(#${id})">${Array.from({length:n},(_,k)=>{const a=k*2*Math.PI/n,b=a+Math.PI/n;return`<polygon points="${cx},${cy} ${cx+900*Math.sin(a)},${cy-900*Math.cos(a)} ${cx+900*Math.sin(b)},${cy-900*Math.cos(b)}" fill="${c}"/>`}).join('')}</g>`;
 const WIN=(sel,n,k)=>Math.max(0,Math.min(sel-Math.floor(k/2),n-k));
 
@@ -483,17 +489,11 @@ const FACE={
   tick(put,o,t,el){const night=t.h<6||t.h>=18,f=((t.h+24-(night?18:6))%24+t.m/60)/12;turn(el,'hsky',-62+124*f);
    put('sky2','');el.querySelector('.sun').style.display=night?'none':'';el.querySelector('.moon').style.display=night?'':'none';
    el.querySelectorAll('.win').forEach((w,k)=>w.setAttribute('class','win'+(k<t.m?' on':k===t.m?' now':'')));
-   const tr=el.querySelector('.tr');tr.style.transition=t.x?'transform 1s linear':'none';tr.style.transform=`translateX(${t.x*9}px)`;
-   put('n',ab(16,40,150,letters(hhmm(o,t),timeRec(hhmm(o,t)),46,3),'height:64px;background:var(--k);padding:0 8px;box-shadow:-4px -4px 0 var(--w)',-3,'ls'))}},
- burst:{art:()=>{sd=2027;return'<g class="sh">'+[...Array(60)].map((_,k)=>{const a=k*6,L=R(104,142)+(k%5?0:20),w=R(4,7);return`<polygon class="ray" points="220,145 ${220-w},${145-L*.5} 220,${145-L} ${220+w*.7},${145-L*.45}" transform="translate(220 145) scale(1.3 1) translate(-220 -145) rotate(${a} 220 145)"/>`}).join('')+'</g>'+slabs('112,104 226,92 230,102 340,86 326,134 352,130 322,188 222,194 218,184 104,200 118,152 90,156')},
-  tick(put,o,t,el){el.querySelectorAll('.ray').forEach((p,k)=>{p.setAttribute('fill',k===t.x?'var(--HOT)':k<t.x?(k%3?'var(--p)':'var(--w)'):'var(--i)');p.style.opacity=k>t.x?.4:1});
-   put('n',ab(118,101,206,letters(hhmm(o,t),timeRec(hhmm(o,t)),68,3),'height:88px;width:206px;justify-content:center',-2,'ls'))}},
- text:{art:()=>slabs('14,92 210,70 216,84 428,58 408,130 440,126 404,214 240,222 236,210 34,236 48,170 6,178')+bars(18,250,22,16),
-  tick(put,o,t){put('n',ab(46,78,348,letters(hhmm(o,t),timeRec(hhmm(o,t)),104,3),'height:150px',0,'ls'))}}};
+   const tr=el.querySelector('.tr');tr.style.transition=t.x?'transform 1s linear':'none';tr.style.transform=`translateX(${t.x*9}px)`;}}};
 /* Each widget: size, art, and tick() for the parts that change. put(slot,html) only redraws when the text differs. */
 const W={
- clock:{W:440,H:290,o:{face:'moment',h24:'0'},f:[['face','Style',{moment:'Time of day',orbit:'Orbit',blade:'Blades',city:'City',burst:'Burst',text:'Letters'}],['h24','24 hour','checkbox']],bg:'d',seed:88,
-  back:o=>(o.face==='moment'?dots(-60,0,34,18,18,'var(--n)').replace(/<circle/g,'<circle opacity=".45"'):grid('var(--i)'))+(o.face==='burst'||o.face==='city'||o.face==='moment'?'':'<g class="sh">'+shards(o.face==='text'?330:410,o.face==='text'?60:30,o.face==='text'?26:14,120,235,150,o.face==='text'?430:300,'s'+uid++)+'</g>'),
+ clock:{W:440,H:290,o:{face:'moment',h24:'0'},f:[['face','Style',{moment:'Time of day',cafe:'Leblanc',station:'Station',shibuya:'Shibuya',city:'City',orbit:'Orbit',blade:'Blades'}],['h24','24 hour','checkbox']],bg:'d',seed:88,
+  back:o=>(o.face==='moment'?dots(-60,0,34,18,18,'var(--n)').replace(/<circle/g,'<circle opacity=".45"'):grid('var(--i)'))+(o.face==='city'||o.face==='moment'?'':'<g class="sh">'+shards(410,30,14,120,235,150,300,'s'+uid++)+'</g>'),
   art:o=>(FACE[o.face]||FACE.moment).art(),
   tick(put,o,el,st){const t=now(),sec=(today()-day0)/1e3+t.h*3600+t.m*60+t.x;turn(el,'hx',sec*6);turn(el,'hm',Math.floor(sec/60)*6+(t.x/10));turn(el,'hh',sec/120);
    (FACE[o.face]||FACE.moment).tick(put,o,t,el);if(!FACE[o.face]?.own){dateTag(put);if(o.face==='city')put('day','')}
@@ -604,7 +604,6 @@ const W={
    el.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',+b.dataset.s===so));
    put('rows',`<div style="position:absolute;left:372px;top:132px;width:470px;height:${K*60}px">${L.slice(w,w+K).map((x,k)=>`<div class="rw${w+k===st.sel?' sel':''}${x.s==='x'?' dn':''}${ia}" data-i="${w+k}" style="top:${k*60}px;width:466px;--n0:${k}"><button class="sk ${x.s}" data-i="${w+k}" aria-label="Next status">${lab[x.s]}</button><span class="tt">${esc(x.n)}</span><span class="pl ${x.p}">${x.p}</span></div>`).join('')}</div><div class="scr" style="left:860px;top:132px;height:${K*60}px"><i style="top:${N>K?w/N*100:0}%;height:${Math.min(1,K/Math.max(N,1))*100}%"></i></div>`);
    put('n',ab(28,16,270,letters('TO-DO',autoRec('TO-DO',3),92,5),'height:98px',-3,'ls'));put('sub',ab(36,122,200,'<b style="font-size:19px">Which task?</b>','',-3,'tag hard'));
-   const qq=QUOTES[(today()/DAY|0)%QUOTES.length];
    put('mt',`<div class="mt"><q><b>Q</b> Are you on top of things?</q><div class="bar"><i style="width:${pc}%"></i></div><span class="pc">${pc.toFixed(1)}%</span><small>${done} of ${N} done</small></div>`);
    put('h',`<div class="hint" style="left:34px;top:584px"><span><kbd>Wheel</kbd>Scroll</span><span><kbd>Q E</kbd>Sort</span><span><kbd>Tag</kbd>Next status</span></div>`);return 6e4},
   on(el,o,st,re,ui){ui(['Listed','Status','Priority'].map((t,k)=>`<button class="tab" data-s="${k}" style="left:${[392,548,708][k]}px;top:56px">${t}</button>`).join(''));
@@ -638,22 +637,15 @@ const W={
    put('n',ab(30,14,330,letters('STATS',autoRec('STATS',2),84,4),'height:92px',-3,'ls'));
    put('h',`<div class="hint" style="left:34px;top:566px"><span><kbd>Click</kbd>Level up</span><span><kbd>Shift</kbd>Level down</span></div>`);return 6e5},
   on(el,o,st,re){el.addEventListener('click',e=>{const s=e.target.closest('.sl');if(!s)return;const x=st.L.find(q=>q.n===s.dataset.n),z=store.get('uw2:skills',{});z[x.n]=e.shiftKey?Math.max(0,x.v-1):(x.v+1)%6;store.set('uw2:skills',z);re()})}},
- menu:{W:480,H:600,o:{list:''},f:[['list','Links','textarea']],ph:{list:'Courses | https://www.notion.so/... | Open your units'},bg:'k',seed:44,
+ menu:{W:480,H:600,o:{list:''},f:[['list','Links','textarea']],ph:{list:'Moodle | https://learning.monash.edu | Unit pages'},bg:'k',seed:44,
   back:()=>'',art:()=>rays(480,300,20,'var(--i)','m'+uid++,'250,0 480,0 480,620 340,620'),
   async tick(put,o,el,st){
    let L=parseM(o.list);if(!L.length)L=parseM(await text('menu.txt'));if(!L.length)L=parseM(MENU);const N=L.length,ia=st.an?'':' ia';st.an=1;
    put('mn',L.map((x,k)=>{const px=Math.max(30,Math.min(50,Math.floor(300/(Math.max(x.n.length,4)*.8)))),left=26+Math.round(46*Math.sin(N>1?k/(N-1)*Math.PI:0)),lk=x.u&&x.u!=='#'?(x.u[0]==='#'?` href="${esc(x.u)}"`:` href="${esc(x.u)}" target="_blank" rel="noopener"`):' tabindex="0"';return`<a class="mn${ia}" data-d="${esc(x.d)}"${lk} style="left:${left}px;top:${134+k*(Math.min(76,400/N))}px;--n0:${k}">${letters(x.n,autoRec(x.n,k),px,k+3)}</a>`}).join(''));
    put('n',ab(30,14,330,letters('MENU',autoRec('MENU',6),84,2),'height:92px',-3,'ls'));put('md','<div class="mdes" style="left:36px;top:566px">Pick a page</div>');return 6e5},
-  on(el){const d=a=>{const t=el.querySelector('.mdes');if(t)t.textContent=a?a.dataset.d||a.textContent:'Pick a page'};el.addEventListener('mouseover',e=>d(e.target.closest('.mn')));el.addEventListener('focusin',e=>d(e.target.closest('.mn')))}},
- quote:{W:880,H:290,o:{every:'day'},f:[['every','Change',{day:'Once a day',half:'Every 30 minutes',min:'Every minute',click:'Only when I click'}],['file','TXT','file']],bg:'p',seed:501,
-  back:()=>dots(0,8,24,16,18,'var(--m)')+'<g class="sh">'+shards(420,250,30,170,350,200,460,'s'+uid++)+'</g>',
-  art:()=>slabs('26,40 420,18 428,34 850,14 832,96 866,92 816,226 470,222 464,236 54,250 70,150 14,158'),
-  async tick(put,o,el,st){let L=parseQ(store.get('uw2:quotes','')||'');if(!L.length)L=parseQ(await text('quotes.txt'));if(!L.length)L=QUOTES;
-   const step={day:DAY,half:18e5,min:6e4}[o.every],b=step?Math.floor((o.every==='day'?today():Date.now())/step):0,k=(((b+(st.q||0))%L.length)+L.length)%L.length,[q,a]=L[k];
-   put('q',`<div class="l" style="--n0:0;position:absolute;left:84px;top:46px;width:700px;height:166px;justify-content:flex-start;font:400 ${q.length>150?22:q.length>100?28:q.length>62?35:q.length>40?42:52}px/1.12 'Archivo Black';color:var(--w);transform:rotate(-1.5deg);text-wrap:balance;overflow:hidden"><span>${esc(q)}</span></div>`);
-   put('a',a?ab(500,240,350,`<b style="font-size:19px">${esc(a)}</b>`,'',-2,'tag hard'):'');put('c',ab(118,256,90,(k+1)+'/'+L.length,'font-size:21px;color:var(--PT)'));return step&&step<DAY?5e3:6e4},
-  on(el,o,st,re,ui){ui('<button class="mini" style="left:24px;top:250px;width:40px;height:32px" aria-label="Previous quote">&lt;</button><button class="mini" style="left:68px;top:249px;width:40px;height:32px" aria-label="Next quote">&gt;</button>');const[a,b]=el.querySelectorAll('.mini');a.onclick=()=>{st.q=(st.q||0)-1;re()};b.onclick=()=>{st.q=(st.q||0)+1;re()}}}};
+  on(el){const d=a=>{const t=el.querySelector('.mdes');if(t)t.textContent=a?a.dataset.d||a.textContent:'Pick a page'};el.addEventListener('mouseover',e=>d(e.target.closest('.mn')));el.addEventListener('focusin',e=>d(e.target.closest('.mn')))}}};
 
+@@NEW@@
 /* Section headers. Any other text works too: ?w=header&text=Lab+notes&jp=実験 */
 const HD={
  todo:{t:'TO-Do LiST',jp:'やること',ic:'todo',sw:840,seed:77,msg:'まだ終わらない',r:[['A','W',-5,1.05],['M','w',4,1],['B','n',0,.8],['T','i',5,1.1],['D','w',-6,.8],,['A','w',3,1.15],['P','h',-6,1.1],['B','w',4,1],['T','W',6,1.12]]},
@@ -677,7 +669,7 @@ const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ALL='uw2:theme',MODE='uw2:mode',live=new Set(),modeLive=new Set();
 /* day, night, or auto (day from 7am to 7pm, Melbourne time) */
-const mode=()=>P.get('mode')||store.get(MODE,'auto');
+const mode=()=>{const m=P.get('mode')||store.get(MODE,'auto');return RGN[m]?m:'auto'};
 const isDay=()=>{const m=mode();return m==='auto'?(h=>h>=7&&h<19)(+fmt({hour:'numeric',hourCycle:'h23'})):m==='day'};
 const pal=t=>TH[t][isDay()?2:1];
 function setMode(m,from){if(!from)store.set(MODE,m);modeLive.forEach(f=>f())}
@@ -690,18 +682,36 @@ function mount(box,n,link,given,key,solo){
  VA=vasp(box,solo);
  const D=n==='header'?headerDef(link.text||link.h||'todo'):W[n],o={theme:'sakura',sync:'1',...D.o,...given,...store.get(key,{})};
  if(o.sync!=='0'){const a=store.get(ALL);if(TH[a])o.theme=a}if(!TH[o.theme])o.theme='sakura';
- const s=document.createElement('div');s.className='s'+(solo?' solo':'');s.dataset.w=n;sd=D.seed;
+ const s=document.createElement('div');s.className='s'+(solo?' solo':'')+(D.v2?' v2':'');if(D.v2)view2(box.clientWidth,box.clientHeight,D);s.dataset.w=n;sd=D.seed;
  const vb='0 0 '+(D.W>800&&!D.head?'440 290':D.W+' '+D.H),bq=D.back(o),bi=bq.indexOf('<g class="sh">'),bk=bi<0?[bq,'']:[bq.slice(0,bi),bq.slice(bi)];
  s.innerHTML=`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${D.bg?`<rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--sky,var(--${D.bg}))"/>`:''}${bk[0]}</svg>${D.bg&&!D.flat?`<div class="wipe${D.bg==='i'?' alt':''}"></div>`:''}${bk[1]?`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bk[1]}</svg>`:''}<div class="fr" style="width:${D.W}px;height:${D.H}px"><svg viewBox="0 0 ${D.W} ${D.H}" aria-hidden="true">${D.art(o)}</svg></div>
  <div class="set" hidden>@@SHAT@@<div class="sh2"><span class="fl">${pt("SETTINGS",autoRec("SETTINGS",9),28,9)}</span> <small>設定</small></div><div class="ths" role="group" aria-label="Theme">${Object.entries(TH).map(([k,t])=>`<button class="th" data-t="${k}" aria-label="${t[0]}" style="${swatch(t)}"></button>`).join('')}</div>
- <label class="f"><input type="checkbox" class="sy"><i class="alt"></i><span class="fl">${pt("Change every widget",autoRec("Change every widget",5),19,41)}</span></label><div class="f opt"><span class="fl">${pt("Appearance",autoRec("Appearance",5),19,41)}</span><div class="pk"><button class="pa" data-s="-1" aria-label="Previous option"></button><b class="pv"></b><button class="pa" data-s="1" aria-label="Next option"></button></div></div>${D.f.length?'<div class="gap"></div>'+D.f.map(([k,l,t])=>`<label class="f"><span class="fl">${pt(l,autoRec(l,k.length+2),19,k.length*7+3)}</span>${typeof t==='object'?`<select data-k="${k}">${Object.entries(t).map(([v,x])=>`<option value="${v}">${x}</option>`).join('')}</select>`:t==='textarea'?`<textarea data-k="${k}" rows="4" placeholder="${(D.ph||{})[k]||'2027-02-22 O Week'}"></textarea>`:`<input data-k="${k}" type="${t}"${t==='file'?' accept=".txt"':''}${t==='number'?' min="1" max="180"':''}>${t==='checkbox'?'<i class="alt"></i>':''}`}</label>`).join(''):''}<div class="gap"></div><div class="md" role="group" aria-label="Light or dark">${[['day','明 LIGHT'],['night','暗 DARK'],['auto','AUTO']].map(([m,l])=>`<button data-m="${m}">${l.includes(' ')?`<span class="jp">${l.split(' ')[0]}</span>`:''}<span class="fl">${pt(l.split(' ').pop(),autoRec(l,m.length+4),17,m.length*5+2)}</span></button>`).join('')}</div><div class="msg" aria-live="polite"></div><button class="act go copy">${pt("COPY LINK",autoRec("COPY LINK",6),17,17)}</button></div><button class="cog" aria-label="Settings" aria-expanded="false">${COG}</button>`;
+ <div class="lst"><label class="f"><input type="checkbox" class="sy"><i class="alt"></i><span class="fl">${pt("Change every widget",autoRec("Change every widget",5),19,41)}</span></label><div class="f opt"><span class="fl">${pt("Appearance",autoRec("Appearance",5),19,41)}</span><div class="pk"><button class="pa" data-s="-1" aria-label="Previous option"></button><b class="pv"></b><button class="pa" data-s="1" aria-label="Next option"></button></div></div>${D.f.length?'<div class="gap"></div>'+D.f.map(([k,l,t])=>typeof t==='object'?optRow(k,l):`<label class="f${t==='textarea'?' ta':''}"><span class="fl">${pt(l,autoRec(l,k.length+2),19,k.length*7+3)}</span>${typeof t==='object'?`<select data-k="${k}">${Object.entries(t).map(([v,x])=>`<option value="${v}">${x}</option>`).join('')}</select>`:t==='textarea'?`<textarea data-k="${k}" rows="4" placeholder="${(D.ph||{})[k]||'2027-02-22 O Week'}"></textarea>`:`<input data-k="${k}" type="${t}"${t==='file'?' accept=".txt"':''}${t==='number'?' min="1" max="180"':''}>${t==='checkbox'?'<i class="alt"></i>':''}`}</label>`).join(''):''}</div><div class="gap"></div><div class="md" role="group" aria-label="Light or dark">${[['day','明 LIGHT'],['night','暗 DARK'],['auto','AUTO']].map(([m,l])=>`<button data-m="${m}">${l.includes(' ')?`<span class="jp">${l.split(' ')[0]}</span>`:''}<span class="fl">${pt(l.split(' ').pop(),autoRec(l,m.length+4),17,m.length*5+2)}</span></button>`).join('')}</div><div class="msg" aria-live="polite"></div><button class="act go copy">${pt("COPY LINK",autoRec("COPY LINK",6),17,17)}</button></div><button class="cog" aria-label="Settings" aria-expanded="false">${COG}</button>`;
  box.replaceChildren(s);
+ if(!solo)uniq(s);
  const q=x=>s.querySelector(x),fr=q('.fr'),set=q('.set'),cog=q('.cog'),msg=q('.msg'),slots={};
- const size=()=>{const k=Math.min(s.clientWidth/D.W,s.clientHeight/D.H)*(D.head?.9:.95);fr.style.transform=`scale(${k}) translate(-50%,-50%)`;fr.style.setProperty('--kx',Math.max(0,s.clientWidth/k/2-440-26)+'px')};
+ const size=()=>{const k=Math.min(s.clientWidth/D.W,s.clientHeight/D.H)*(D.head?.9:.95);fr.style.transform=`scale(${k}) translate(-50%,-50%)`;fr.style.setProperty('--kx',Math.max(0,s.clientWidth/k/2-440-26)+'px');if(D.v2){fr.style.setProperty('--ex',Math.max(0,(s.clientWidth/k-D.W)/2)+'px');fr.style.setProperty('--ey',Math.max(0,(s.clientHeight/k-D.H)/2)+'px');s.fitSet&&s.fitSet()}};
  new ResizeObserver(size).observe(s);size();
  if(n==='calendar'){const want=()=>vasp(box,solo)*600/.95,built=want();let tm;const rs=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!s.isConnected){removeEventListener('resize',rs);return}if(Math.abs(want()-built)>.25&&(want()>1.5||built>1.5)){removeEventListener('resize',rs);mount(box,n,link,given,key,solo)}},250)};addEventListener('resize',rs)}
  const refit=()=>fr.querySelectorAll('.ab').forEach(fit);
- const put=(id,h)=>{const z=slots[id]||(slots[id]={el:fr.insertBefore(document.createElement('div'),fr.querySelector('.hit'))});if(z.h===h)return;const old=z.h?[...z.el.querySelectorAll('.l')].map(x=>x.textContent):null;z.h=h;z.el.innerHTML=h;if(old&&old.length)z.el.querySelectorAll('.l').forEach((x,k)=>x.style.animation=old[k]===x.textContent?'none':'tick .16s cubic-bezier(.2,1.7,.4,1)');z.el.querySelectorAll('.ab').forEach(fit)};
+ /* a timed redraw (every second on the clocks) keeps the elements and changes only what differs. Swapping them for copies made whatever sat under the mouse play its hover again, every second */
+ let soft=0;const frag=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content};
+ const patch=(L,a,b)=>{const A=[...a.childNodes],B=[...b.childNodes],N=[...L.childNodes];if(A.length!==B.length||N.length!==A.length)return L.replaceChildren(...B.map(n=>document.importNode(n,true)));
+  B.forEach((y,k)=>{const x=A[k],l=N[k];if(x.isEqualNode(y))return;if(x.nodeName!==y.nodeName||l.nodeName!==y.nodeName)return l.replaceWith(document.importNode(y,true));if(y.nodeType!==1){l.nodeValue=y.nodeValue;return}
+   for(const n of new Set([...x.getAttributeNames(),...y.getAttributeNames()]))if(x.getAttribute(n)!==y.getAttribute(n))y.hasAttribute(n)?l.setAttribute(n,y.getAttribute(n)):l.removeAttribute(n);patch(l,x,y)})};
+ const put=(id,h)=>{const z=slots[id]||(slots[id]={el:fr.insertBefore(document.createElement('div'),fr.querySelector('.hit'))});if(z.h===h)return;const old=z.h?[...z.el.querySelectorAll('.l')].map(x=>x.textContent):null;if(soft&&z.h)patch(z.el,frag(z.h),frag(h));else z.el.innerHTML=h;z.h=h;if(old&&old.length)z.el.querySelectorAll('.l').forEach((x,k)=>x.style.animation=old[k]===x.textContent?'none':'tick .16s cubic-bezier(.2,1.7,.4,1)');z.el.querySelectorAll('.ab').forEach(fit)};
+ /* a piece that tilts or grows on hover can slide out from under the mouse at its edge, let go, fall back and be grabbed again, many times a second. While it is hovered, an invisible plate stays where it was at rest */
+ s.addEventListener('pointerover',e=>{for(let x=e.target;x&&x!==s;x=x.parentElement){if(!(x instanceof HTMLElement)||x._hk)continue;const A=x.getAnimations().filter(a=>['scale','rotate','translate'].includes(a.transitionProperty));if(!A.length)continue;x._hk=1;
+  const c=getComputedStyle(x),v=[{},{}];for(const p of['scale','rotate','translate']){const a=A.find(a=>a.transitionProperty===p),f=a&&a.effect.getKeyframes();v[0][p]=f?f[0][p]:c[p];v[1][p]=f?f[f.length-1][p]:c[p]}
+  /* everything the piece covers at rest, letters that stick out included, seen from the piece at each step of its move */
+  const n=q=>[...(q.translate==='none'?[0]:q.translate.split(' ').map(parseFloat)),0].slice(0,2).concat(parseFloat(q.rotate)||0,q.scale==='none'?1:parseFloat(q.scale)),a0=n(v[0]),a1=n(v[1]),m=u=>{const[tx,ty,r,z]=a0.map((q,i)=>q+(a1[i]-q)*u);return new DOMMatrix().translate(tx,ty).rotate(r).scale(z)},X=new DOMMatrix(c.transform==='none'?'':c.transform),o=c.transformOrigin.split(' ').map(parseFloat),W=x.offsetWidth,H=x.offsetHeight;
+  const R=x.getBoundingClientRect(),k=fr.getBoundingClientRect().width/D.W||1,th=(a0[2]*Math.PI/180)+Math.atan2(X.b,X.a),co=Math.cos(th),si=Math.sin(th),z=co*co-si*si,h=[0,0,0,0];if(z>.3)for(const y of x.querySelectorAll('*')){const c=getComputedStyle(y);if(c.pointerEvents==='none'||c.display==='none')continue;const r=y.getBoundingClientRect();if(!r.width)continue;const dx=(r.left+r.right-R.left-R.right)/2/k,dy=(r.top+r.bottom-R.top-R.bottom)/2/k,A=Math.abs(si),w=(r.width*co-r.height*A)/z/k/2,H2=(r.height*co-r.width*A)/z/k/2,lx=dx*co+dy*si,ly=dy*co-dx*si;
+   [H2-ly-H/2,lx+w-W/2,ly+H2-H/2,w-lx-W/2].forEach((d,i)=>{h[i]=Math.max(h[i],d)})}
+  /* a clip-path would cut the plate off too. A mask of the same shape looks the same and leaves the mouse alone */
+  const cp=/^polygon\((.+)\)$/.exec(c.clipPath),pp=cp&&cp[1].split(',').map(q=>q.trim().split(' '));if(pp&&pp.every(q=>q.length===2&&q.every(n=>(n.endsWith('%')||parseFloat(n)===0)&&parseFloat(n)>=0&&parseFloat(n)<=100))){x.style.clipPath='none';x.style.mask=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M${pp.map(q=>q.map(parseFloat).join(' ')).join('L')}Z'/></svg>`)}") 0 0/100% 100% no-repeat`}
+  const g=[0,0,0,0];for(const u of[0,.25,.5,.75,1,1.12]){const P=X.inverse().multiply(m(u).inverse()).multiply(m(0)).multiply(X);for(const[px,py]of[[-h[3],-h[0]],[W+h[1],-h[0]],[W+h[1],H+h[2]],[-h[3],H+h[2]]]){const q=P.transformPoint({x:px-o[0],y:py-o[1]}),X1=q.x+o[0],Y1=q.y+o[1];g[0]=Math.max(g[0],-Y1);g[1]=Math.max(g[1],X1-W);g[2]=Math.max(g[2],Y1-H);g[3]=Math.max(g[3],-X1)}}
+  if(!g.every(isFinite))continue;x.style.setProperty('--hk',g.map(d=>-Math.min(44,d+2).toFixed(1)+'px').join(' '));
+  const free=q=>['none','normal'].includes(getComputedStyle(x,q).content);if(free('::after'))x.classList.add('hka');else if(free('::before'))x.classList.add('hkb')}});
  const st={i:0};if(D.on)D.on(s,o,st,()=>run&&run(),h=>fr.insertAdjacentHTML('beforeend',h));
  const fg=q('.fut'),rm=q('.room');if(fg){const K=FP.D.length,NL=FP.n.length,ps=FP.n.map((_,l)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',l<NL-2?'fa':'fe');return fg.appendChild(p)});
   const draw=t=>{t=Math.max(0,Math.min(K-1,t));const i=Math.min(K-2,Math.floor(t)),u=t-i,A=FP.D[i],B=FP.D[i+1];let o=0;
@@ -712,7 +722,7 @@ function mount(box,n,link,given,key,solo){
   const FX=0,FY=100,FS=1.52,SX=-50-1.2*Math.max(0,Math.min(1400,Math.max(0,Math.round((VA*600/.95-880)/2)+(VA*600/.95>900?60:0)))-84),rest=()=>{fg.setAttribute('transform',`translate(${FX+SX} ${FY}) scale(${FS})`);rm.setAttribute('transform','translate(-300 -20) scale(.75)')};
   let T=0,Tg=0,H=0,Hg=0,raf=0,t0=0,tl=0;const ez=x=>x*x*(3-2*x)*.75+x*.25;
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let lt=-1;
-  const frame=now=>{if(!s.isConnected){raf=0;return}const dt=Math.min(.05,(now-tl)/1000||0);tl=now;const sec=(now-t0)/1000;
+  const frame=now=>{if(!s.isConnected){raf=0;return}if(s._zz){tl=now;raf=requestAnimationFrame(frame);return}const dt=Math.min(.05,(now-tl)/1000||0);tl=now;const sec=(now-t0)/1000;
    T+=Math.sign(Tg-T)*Math.min(Math.abs(Tg-T),dt/(Tg>T?.55:.42));H+=(Hg-H)*Math.min(1,dt*5);
    const A=calm?0:.5+.5*H,e=ez(T);if(T!==lt||T===0&&lt!==0){draw(e*(K-1));lt=T}
    fg.setAttribute('transform','translate('+(FX+SX*(1-e)+Math.sin(sec*1.7)*5*A)+' '+(FY+Math.sin(sec*2.3)*8*A)+') rotate('+(Math.sin(sec*1.3)*2*A)+' 250 250) scale('+FS+') translate(200 230) scale('+(1+.22*e)+') translate(-200 -230)');
@@ -720,12 +730,12 @@ function mount(box,n,link,given,key,solo){
    raf=requestAnimationFrame(frame)};
   const go=v=>{Tg=v;Hg=v;if(!raf){t0=tl=performance.now();raf=requestAnimationFrame(frame)}};
   draw(0);rest();if(!calm){t0=tl=performance.now();raf=requestAnimationFrame(frame)}s.addEventListener('mouseenter',()=>go(1));s.addEventListener('mouseleave',()=>go(0))}
- let timer,run;const start=async()=>{clearInterval(timer);if(D.init){fr.querySelectorAll('.act,.hit').forEach(b=>(b.className==='hit'?b:b.parentNode).remove());run=D.init(put,o,s)}else run=()=>D.tick(put,o,s,st);if(!run)return;const ms=D.init?(run(),D.tick()):await run();if(ms)timer=setInterval(run,ms)};
+ NAP(s);let timer,run;const start=async()=>{clearInterval(timer);if(D.init){fr.querySelectorAll('.act,.hit').forEach(b=>(b.className==='hit'?b:b.parentNode).remove());run=D.init(put,o,s)}else run=()=>D.tick(put,o,s,st);if(!run)return;const ms=D.init?(run(),D.tick()):await run();s._wake=()=>{soft=1;try{run()}finally{soft=0}};if(ms)timer=setInterval(()=>{if(s._zz)return;soft=1;try{run()}finally{soft=0}},ms)};
  let seen=0;const nth=live.size;const paint=t=>{if(!seen||matchMedia('(prefers-reduced-motion:reduce)').matches){seen=1;return dye(t)}if(D.head){dye(t);fr.style.display='none';fr.offsetWidth;fr.style.display='';return}s.querySelectorAll('.cut').forEach(c=>c.remove());const c=document.createElement('div'),d=nth%8*28;c.className='cut';c.style.setProperty('--ca',pal(t).HOT);c.style.setProperty('--cd',d+'ms');s.append(c);o.theme=t;setTimeout(()=>dye(t),d+180);setTimeout(()=>c.remove(),d+420)};
- const dye=t=>{o.theme=t;const v=pal(t);(s._pk||[]).forEach(k=>{if(!(k in v))s.style.removeProperty('--'+k)});s._pk=Object.keys(v);for(const k in v)s.style.setProperty('--'+k,v[k]);s.dataset.day=isDay()?1:0;s.querySelector('.md').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode()));s.querySelector('.pv').innerHTML=RG(mode());PKU(s);s.querySelectorAll('.th').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
+ const dye=t=>{o.theme=t;s.dataset.theme=t;const v=pal(t);(s._pk||[]).forEach(k=>{if(!(k in v))s.style.removeProperty('--'+k)});s._pk=Object.keys(v);for(const k in v)s.style.setProperty('--'+k,v[k]);s.dataset.day=isDay()?1:0;s.querySelector('.md').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode()));s.querySelector('.pv').innerHTML=RG(mode());PKU(s);s.querySelectorAll('.th').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
  const save=()=>store.set(key,o),follow=t=>{if(o.sync!=='0')paint(t)};live.add(follow);modeLive.add(()=>paint(o.theme));
  let snap=null;
- const open=v=>{if(v)snap={o:JSON.stringify(o),mode:store.get(MODE,'auto'),all:store.get(ALL)};set.hidden=!v;fr.inert=v;cog.innerHTML=v?X:COG;cog.setAttribute('aria-expanded',v);cog.setAttribute('aria-label',v?'Close settings':'Settings')};
+ const open=v=>{if(!v&&s._remount){const f=s._remount;s._remount=0;return f()}if(v)snap={o:JSON.stringify(o),mode:store.get(MODE,'auto'),all:store.get(ALL)};set.hidden=!v;fr.inert=v;if(v&&s.fitSet)s.fitSet();cog.innerHTML=v?X:COG;cog.setAttribute('aria-expanded',v);cog.setAttribute('aria-label',v?'Close settings':'Settings')};
  const cancel=()=>{if(snap){const p=JSON.parse(snap.o);for(const k in o)delete o[k];Object.assign(o,p);save();
   if(store.get(MODE,'auto')!==snap.mode){store.set(MODE,snap.mode);setMode(snap.mode,1)}
   if(snap.all&&store.get(ALL)!==snap.all){store.set(ALL,snap.all);setAll(snap.all,1)}
@@ -734,11 +744,10 @@ function mount(box,n,link,given,key,solo){
  cog.onclick=()=>open(set.hidden);s.onkeydown=e=>{if(e.key==='Escape'&&!set.hidden){open(false);cog.focus()}};
  s.querySelectorAll('.th').forEach(b=>b.onclick=()=>{if(o.sync!=='0')setAll(b.dataset.t);else paint(b.dataset.t);save()});
  s.querySelectorAll('.md button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
- s.querySelectorAll('.pk').forEach(k=>k.onclick=e=>{const r=k.getBoundingClientRect(),d=e.clientX<r.left+r.width/2?-1:1,M=['auto','day','night'],n=M.indexOf(mode())+d;if(n<0||n>2)return;setMode(M[n]);PKU(s);const v=s.querySelector('.pv');v.innerHTML=RG(mode());v.classList.remove('flip');void v.offsetWidth;v.classList.add('flip')});
- const sy=q('.sy');sy.checked=o.sync!=='0';sy.onchange=()=>{o.sync=sy.checked?'1':'0';if(sy.checked)setAll(o.theme);save()};
- s.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(i.type==='checkbox')i.checked=o[k]==='1';else if(i.type!=='file')i.value=o[k];
+ s.querySelectorAll('.pk:not(.pko)').forEach(k=>k.onclick=e=>{const r=k.getBoundingClientRect(),d=e.clientX<r.left+r.width/2?-1:1,M=['auto','day','night'],n=M.indexOf(mode())+d;if(n<0||n>2)return;setMode(M[n]);PKU(s);const v=s.querySelector('.pv');v.innerHTML=RG(mode());v.classList.remove('flip');void v.offsetWidth;v.classList.add('flip')});
+ if(D.v2)wireV2(s,D,o,()=>{save();start()},k=>{save();mount(box,n,link,given,key,solo)});const sy=q('.sy');sy.checked=o.sync!=='0';sy.onchange=()=>{o.sync=sy.checked?'1':'0';if(sy.checked)setAll(o.theme);save()};
+ s.querySelectorAll('input[data-k],textarea[data-k],select[data-k]').forEach(i=>{const k=i.dataset.k;if(i.type==='checkbox')i.checked=o[k]==='1';else if(i.type!=='file')i.value=o[k];
   i.onchange=async()=>{msg.textContent='';
-   if(i.type==='file'){const t=i.files[0]&&await i.files[0].text(),l=parseQ(t||'');if(!l.length){msg.textContent='No quotes found. Put one on each line, like: Quote | Author';return}store.set('uw2:quotes',t);st.q=0;msg.textContent='Loaded '+l.length+(l.length===1?' quote':' quotes');return start()}
    if(i.type==='checkbox')o[k]=i.checked?'1':'0';
    else if(i.type==='number'){o[k]=String(Math.min(180,Math.max(1,Math.round(+i.value)||+D.o[k])));i.value=o[k]}
    else if(k==='place'){if(!i.value.trim())return;msg.textContent='Finding it';
@@ -757,43 +766,46 @@ function wireTabs(){const sm=document.querySelector('.sm'),cur=()=>TH[store.get(
  const f=()=>{const t=cur();document.body.classList.toggle('day',isDay());sm.setAttribute('aria-checked',!isDay());sm.style.setProperty('--now',TH[t][1].i);document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{setAll(b.dataset.t);f()});
  sm.onclick=()=>setMode(isDay()?'night':'day');modeLive.add(f);live.add(f);f()}
-const name=P.get('w'),bg=(P.get('bg')||'').replace(/[^0-9a-f]/gi,'');if(bg||window!==top)document.documentElement.style.setProperty('--page',bg?'#'+bg:'transparent');if(window!==top)document.head.insertAdjacentHTML('beforeend','<style>body.day{--page:transparent;color:inherit}</style>');
+const name=P.get('w')==='links'?'menu':P.get('w'),bg=(P.get('bg')||'').replace(/[^0-9a-f]/gi,'');if(bg||window!==top)document.documentElement.style.setProperty('--page',bg?'#'+bg:'transparent');if(window!==top)document.head.insertAdjacentHTML('beforeend','<style>body.day{--page:transparent;color:inherit}</style>');
 if(name==='header'||Object.hasOwn(W,name||'')){
  const g=Object.fromEntries(P),link={};for(const k of['h','text','jp'])if(name==='header'&&g[k])link[k]=g[k];
  document.body.style.overflow='hidden';mount(document.body,name,link,g,'uw2:'+location.search,true);
 }else if(name==='themes'){
  document.body.innerHTML='<div class="bar">'+TABS()+'</div>';wireTabs();
 }else{
- document.body.innerHTML='<main class="gal"><div class="top"><p>Pick a theme for everything. To change one widget, open its cog. Then copy its link, paste it into Notion and choose Embed.</p><div class="vws"><button class="vt" data-v="w" aria-pressed="true">Widgets</button><button class="vt" data-v="p" aria-pressed="false">Page preview</button></div>'+TABS()+'</div><div class="tiles"></div><div class="pgv" hidden><div class="pgh"><b>Page preview</b><span class="ps2"></span><em>A sample Notion page with every widget in its place. Hit KEEP on the ones you want. Hit it again to cut one. The clock slot has arrows to flip through the faces.</em></div><div class="tiles pgt"></div></div></main>';
+ document.body.innerHTML='<main class="gal"><div class="top"><p>Pick a theme for everything. To change one widget, open its cog. Then copy its link, paste it into Notion and choose Embed.</p><div class="vws"><button class="vt" data-v="w" aria-pressed="true">Widgets</button><button class="vt" data-v="p" aria-pressed="false">Page preview</button></div>'+TABS()+'</div><div class="tiles"></div><div class="pgv" hidden><div class="pgh"><b>Page preview</b><span class="ps2"></span><em>Your Notion page in the order of the plan: today at the top, fun at the bottom. The grey boxes are your own Notion content. Hit KEEP on the ones you want. Hit it again to cut one. The clock slot has arrows to flip through the faces.</em></div><div class="tiles pgt"></div></div></main>';
  const G=document.querySelector('.tiles');
- const LAB={todo:['Header: To-do list','Title banner for the to-do section. Hover it, nothing to click.'],courses:['Header: Courses','Title banner for your units.'],schedule:['Header: Schedule','Title banner for the timetable.'],database:['Header: Database','Title banner for the database section.'],reminders:['Header: Reminders','Title banner for reminders.'],goals:['Header: Goals','Title banner for goals.'],
- countdown:['Countdown','Persona-style countdown to your next key date. Click to jump to the next one. Events come from events.txt or the cog.'],weather:['Weather','Today near you. Click to flip between now, hourly rain and details.'],focus:['Focus timer','Study timer. Start, pause, reset, and add or remove 5 minutes.'],calendar:['Calendar','Month grid with today marked, teaching week numbers down the left and the next key dates. Q and E change month, T or the TODAY button jumps back to today. Events come from events.txt or the cog.'],tasks:['To-do list','Click the tag to change status, click a row to select it, scroll the wheel. Q and E change the sort order.'],courses:['Units','Click a unit, then click hearts to show how far through it you are.'],stats:['Stats','Click a skill to level it up, shift-click to level it down.'],menu:['Menu','Links to your Notion pages. Put the links in the cog.'],semester:['Semester tracker','Weeks 1 to 12 of the Monash semester. Click a week to inspect it.'],quote:['Quote','Cycles through quotes.txt. Arrows or click for the next one.']};
- const add=(n,link,span,r,key,given={})=>{const f=document.createElement('figure');f.className='fg';f.style.gridColumn='span '+span;const t=document.createElement('section');t.className='t';t.setAttribute('aria-label',key);t.style.cssText=`aspect-ratio:${r}`;const L=key.startsWith('clock ')?['Clock: '+(given.face==='moment'?'Time of day':given.face[0].toUpperCase()+given.face.slice(1)),'Click for the exact time with seconds.']:LAB[key]||[key,''];const c=document.createElement('figcaption');c.innerHTML='<b>'+L[0]+'</b><span>'+L[1]+'</span>';f.append(t,c);G.append(f);mount(t,n,link,given,'uw2:gallery:'+key,false)};
- for(const h of['courses','schedule'])add('header',{h},12,'1400/240',h);
+ const LAB={'h:courses':['Header: Courses','Title banner for your units.'],'h:todo':['Header: To-do list','Title banner for the to-do section.'],courses:['Header: Courses','Title banner for your units.'],schedule:['Header: Schedule','Title banner for the timetable.'],database:['Header: Database','Title banner for the database section.'],reminders:['Header: Reminders','Title banner for reminders.'],goals:['Header: Goals','Title banner for goals.'],
+ countdown:['Countdown','Days until the next key date. NEXT steps through the others. Click the number for weekdays or hours.'],units:['Units','Point at a unit and she draws its card. Click it to open its page, or MOODLE beside it. SEM 1 and SEM 2 switch semester. Put the links in the cog once.'],weather:['Weather','Weather now, advice and the next three days. MORE for the next hours and today in detail.'],focus:['Focus timer','Study timer. Start, pause, reset, and add or remove 5 minutes.'],calendar:['Calendar','Month grid with today marked, teaching week numbers down the left and the next key dates. Q and E change month, T or the TODAY button jumps back to today. Events come from events.txt or the cog.'],tasks:['To-do list','Click the tag to change status, click a row to select it, scroll the wheel. Q and E change the sort order.'],courses:['Units','Click a unit, then click hearts to show how far through it you are.'],stats:['Stats','Click a skill to level it up, shift-click to level it down.'],menu:['Links','Your uni links at Jose\'s shop. Point at one to see what it opens. Change them in the cog, one per line: name | address | note.'],semester:['Semester tracker','Weeks 1 to 12 of the Monash semester. Point at a week to see its dates.'],map:['Campus map','Monash Clayton. Pick a place, or click any building with a name. Put your own places in the cog once.'],music:['Music','Your Spotify playlist on a record deck. Paste the link in the cog once. Click the record to play or pause.'],roulette:['Break roulette','Spin to pick a break, then START times it. Change the list in the cog.']};
+ const add=(n,link,span,r,key,given={})=>{const f=document.createElement('figure');f.className='fg';f.style.gridColumn='span '+span;const t=document.createElement('section');t.className='t';t.setAttribute('aria-label',key);t.style.cssText=`aspect-ratio:${r}`;const L=key.startsWith('clock ')?['Clock: '+({moment:'Time of day',cafe:'Leblanc'}[given.face]||given.face[0].toUpperCase()+given.face.slice(1)),'The time, the part of the day and the date, all at once.']:(link.h&&LAB['h:'+link.h])||LAB[key]||[key,''];const c=document.createElement('figcaption');c.innerHTML='<b>'+L[0]+'</b><span>'+L[1]+'</span>';f.append(t,c);G.append(f);mount(t,n,link,given,'uw2:gallery:'+key,false)};
+ for(const h of['todo','schedule'])add('header',{h},12,'1400/240',h);
  for(const h of['database','reminders','goals'])add('header',{h},4,'760/240',h);
  for(const f of Object.keys(FACE))add('clock',{},4,'440/290','clock '+f,{face:f});add('countdown',{},4,'440/290','countdown');add('weather',{},4,'440/290','weather');
- add('calendar',{},8,'880/600','calendar');add('menu',{},4,'480/600','menu');add('semester',{},8,'880/290','semester');add('quote',{},8,'880/290','quote');
- const PT=document.querySelector('.pgt'),PV=document.querySelector('.pgv'),sum=document.querySelector('.ps2');let built=0;
+ add('roulette',{},4,'440/290','roulette');add('calendar',{},8,'880/600','calendar');add('menu',{},4,'480/600','menu');add('units',{},12,'1000/450','units');add('semester',{},12,'880/290','semester');add('map',{},7,'880/600','map');add('music',{},5,'880/290','music');
+ const PT=document.querySelector('.pgt'),PV=document.querySelector('.pgv'),sum=document.querySelector('.ps2');let built=0,HOST=PT;
  const getCut=()=>{try{return JSON.parse(store.get('uw2:cut')||'[]')}catch(e){return[]}},setCut=a=>store.set('uw2:cut',JSON.stringify(a));
  const upd=()=>{const f=[...PT.querySelectorAll('.fg')],c=f.filter(x=>x.classList.contains('off'));sum.textContent='Keeping '+(f.length-c.length)+', cutting '+c.length+(c.length?': '+c.map(x=>x.dataset.nm).join(', '):'')};
- const slot=(n,link,span,r,key,given={})=>{const f=document.createElement('figure');f.className='fg';f.dataset.nm=key;f.id='sec-'+key.replace(/ /g,'-');f.style.gridColumn='span '+span;const t=document.createElement('section');t.className='t';t.setAttribute('aria-label',key);t.style.cssText='aspect-ratio:'+r;const L=key==='clock'?['Clock','One clock is enough. Flip through the faces.']:key.endsWith(' banner')?['Banner: '+key.split(' ')[0],'']:LAB[key]||[key,''];const c=document.createElement('figcaption');c.className='fc';c.innerHTML='<b>'+L[0]+'</b><span class="kb"></span>';const kb=c.querySelector('.kb');
+ const slot=(n,link,span,r,key,given={})=>{const f=document.createElement('figure');f.className='fg';f.dataset.nm=key;f.id='sec-'+key.replace(/ /g,'-');f.style.gridColumn='span '+span;const t=document.createElement('section');t.className='t';t.setAttribute('aria-label',key);t.style.cssText='aspect-ratio:'+r;const L=key==='clock'?['Clock','One clock is enough. Flip through the faces.']:key.endsWith(' banner')?['Banner: '+key.split(' ')[0],'']:(link.h&&LAB['h:'+link.h])||LAB[key]||[key,''];const c=document.createElement('figcaption');c.className='fc';c.innerHTML='<b>'+L[0]+'</b><span class="kb"></span>';const kb=c.querySelector('.kb');
   if(key==='clock'){let i=0;const fs=Object.keys(FACE),go=d=>{i=(i+d+fs.length)%fs.length;mount(t,'clock',{},{face:fs[i]},'uw2:gallery:clock '+fs[i],false)};for(const [lb,d] of [['<',-1],['>',1]]){const b=document.createElement('button');b.className='kc';b.textContent=lb;b.setAttribute('aria-label',d<0?'Previous clock face':'Next clock face');b.onclick=()=>go(d);kb.append(b)}mount(t,'clock',{},{face:fs[0]},'uw2:gallery:clock '+fs[0],false)}
   else mount(t,n,link,given,'uw2:gallery:'+key,false);
   const k=document.createElement('button');k.className='kc k';k.textContent='KEEP';k.setAttribute('aria-pressed','true');k.onclick=()=>{const cut=f.classList.toggle('off');k.textContent=cut?'CUT':'KEEP';k.setAttribute('aria-pressed',!cut);setCut(getCut().filter(x=>x!==key).concat(cut?[key]:[]));upd()};
-  kb.append(k);f.append(t,c);PT.append(f);if(getCut().includes(key)){f.classList.add('off');k.textContent='CUT';k.setAttribute('aria-pressed','false')}};
+  kb.append(k);f.append(t,c);HOST.append(f);if(getCut().includes(key)){f.classList.add('off');k.textContent='CUT';k.setAttribute('aria-pressed','false')}};
  const build=()=>{if(built)return;built=1;
-  slot('countdown',{},4,'440/290','countdown');slot('weather',{},4,'440/290','weather');slot('clock',{},4,'440/290','clock');
-  slot('calendar',{},8,'880/600','calendar');slot('menu',{},4,'480/600','menu',{list:'Calendar | #sec-calendar | Jump to the calendar\nCourses | #sec-courses-banner | Jump to your courses\nSemester | #sec-semester | Jump to the semester tracker'});
-  
-  slot('header',{h:'courses'},12,'1400/240','courses banner');
-  slot('semester',{},8,'880/290','semester');slot('quote',{},4,'880/290','quote');upd()};
+  /* the same order as NOTION_PLAN.md: what you need today at the top, the fun things at the bottom */
+  const row=(...c)=>c.forEach(([span,...a])=>{const d=document.createElement('div');d.className='pcl';d.style.gridColumn='span '+span;PT.append(d);HOST=d;a.forEach(f=>f());HOST=PT});
+  const S=(...a)=>()=>slot(...a),H=(h,r)=>()=>slot('header',{h},12,r||'760/240',h),gap=t=>()=>{const g=document.createElement('p');g.className='pgp';g.textContent=t;HOST.append(g)};
+  row([4,S('clock',{},4,'440/290','clock')],[4,S('countdown',{},4,'440/290','countdown')],[4,S('weather',{},4,'440/290','weather')]);
+  row([8,H('todo','1400/240'),gap('Your to-do table'),S('semester',{},8,'880/290','semester')],[4,S('menu',{},4,'480/600','menu')]);
+  row([12,S('units',{},12,'1000/450','units')]);
+  row([8,H('schedule','1400/240'),gap('Your timetable'),S('calendar',{},8,'880/600','calendar')],[4,H('reminders'),gap('Your reminders'),H('goals'),gap('Your goals')]);
+  row([8,S('map',{},8,'880/600','map'),S('music',{},8,'880/290','music')],[4,H('database'),gap('Your three database links'),S('roulette',{},4,'440/290','roulette'),gap('Pictures you like')]);upd()};
  const GT=document.querySelector('.tiles:not(.pgt)'),view=v=>{const p=v==='p';if(p)build();GT.hidden=p;PV.hidden=!p;document.querySelectorAll('.vt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));store.set('uw2:view',v)};
  document.querySelectorAll('.vt').forEach(b=>b.onclick=()=>view(b.dataset.v));if(store.get('uw2:view')==='p')view('p');
  wireTabs();
 }
 
 /* hover box: each corner sits on a 16-segment circle around its home spot and jumps to a new segment every tick */
-(()=>{const T='.cd,.pad.kd li,.set .f,.md button,.set .copy',N=16;let el=null,tm=0,last=[];
+(()=>{const T='.cd,.hb,.pad.kd li,.set .f,.md button,.set .copy',N=16;let el=null,tm=0,last=[];
 const jig=e=>{const W=e.offsetWidth,Hh=e.offsetHeight,kd=e.matches('.pad.kd li'),st=e.matches('.set .f'),wide=W>Hh*4,r=st?13:kd?13:wide?Math.max(8,Math.min(16,Hh*.5)):Math.max(5,Math.min(12,Math.min(W,Hh)*.24)),rx=st?44:kd?40:wide?r*3.5:r,H=[[0,0],[100,0],[100,100],[0,100]];
 H.forEach((c,k)=>{for(const n of 'cd'){let g;do g=Math.floor(Math.random()*N);while(g===last[n+k]);last[n+k]=g;const a=g/N*Math.PI*2;
 e.style.setProperty('--'+n+k,`calc(${c[0]}% + ${(Math.cos(a)*rx).toFixed(1)}px) calc(${c[1]}% + ${(Math.sin(a)*r).toFixed(1)}px)`)}})};
@@ -841,8 +853,10 @@ def mkshat():
     return '<svg class="shat" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">'+''.join(P)+'</svg>'
 
 SHAT=mkshat()
-for a,b in {'FUTP':open('/home/claude/covers/brand/futposes.json').read(),'ROOM':open('/home/claude/covers/brand/room_inner.svg').read(),'SHAT':SHAT,'DATES':dates,'QUOTES':quotes,'IC':ic,'SHARDS':shards,'DOTS':dots,'COG':cog,'PLACE':place}.items(): html=html.replace('@@'+a+'@@',b)
-open('live.html','w').write(html)
+def parts(ext): return '\n'.join(open(f,encoding='utf-8').read() for f in sorted(glob.glob('w/*.'+ext)))
+for a,b in {'CSS2':parts('css'),'NEW':parts('js'),'FUTP':open('futposes.json',encoding='utf-8').read(),'ROOM':open('room_inner.svg',encoding='utf-8').read(),'SHAT':SHAT,'DATES':dates,'QUOTES':quotes,'IC':ic,'SHARDS':shards,'DOTS':dots,'COG':cog,'PLACE':place}.items(): html=html.replace('@@'+a+'@@',b)
+open('live.html','w',encoding='utf-8',newline='\n').write(html)
+open('../index.html','w',encoding='utf-8',newline='\n').write(html)
 import re
-loc='<link rel=stylesheet href="node_modules/@fontsource/alegreya/800.css">'+''.join(f'<link rel=stylesheet href="node_modules/@fontsource/{f}/400.css">' for f in 'anton archivo-black dela-gothic-one dotgothic16 rubik-mono-one special-elite'.split())
-open('live_test.html','w').write(re.sub(r'<link href="https://fonts.googleapis[^>]*>',loc,html).replace('<link rel="preconnect" href="https://fonts.googleapis.com">','').replace('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',''))
+loc='<link rel=stylesheet href="node_modules/@fontsource/alegreya/800.css"><link rel=stylesheet href="node_modules/@fontsource/arsenal/700.css">'+''.join(f'<link rel=stylesheet href="node_modules/@fontsource/{f}/400.css">' for f in 'anton archivo-black dela-gothic-one dotgothic16 rubik-mono-one special-elite'.split())
+open('live_test.html','w',encoding='utf-8').write(re.sub(r'<link href="https://fonts.googleapis[^>]*>',loc,html).replace('<link rel="preconnect" href="https://fonts.googleapis.com">','').replace('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',''))

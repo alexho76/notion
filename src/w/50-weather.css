@@ -1,0 +1,85 @@
+/* old desktop windows, tilted. Shared look with the pop-ups on the headers */
+.v2 .ex{position:absolute;box-sizing:border-box;background:var(--w);color:var(--k);border:4px solid var(--k);box-shadow:7px 7px 0 color-mix(in srgb,var(--rk) 62%,var(--i));transition:transform .36s cubic-bezier(.25,1.35,.4,1),scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1)}
+.v2 .exb{position:relative;height:25px;background:var(--k);color:var(--w);display:flex;align-items:center;gap:4px;padding:0 3px 0 8px;font:400 16px/1 'Archivo Black';white-space:nowrap}.v2 .exb span{flex:1}.v2 .exb em{font:400 18px/1 DotGothic16}
+.v2 .exb i{width:17px;height:17px;background:var(--w);position:relative}.v2 .exb .xm::after{content:'';position:absolute;left:3px;right:3px;bottom:3px;height:3px;background:var(--k)}
+.v2 .exb .xx{background:linear-gradient(45deg,transparent 43%,var(--k) 43% 57%,transparent 57%),linear-gradient(-45deg,var(--w) 43%,var(--k) 43% 57%,var(--w) 57%)}
+.v2 .tbar{position:absolute;left:-1000px;right:-1000px;top:250px;height:900px;background:var(--k);border-top:4px solid var(--w)}
+/* the weather itself */
+.v2 .wfx{position:absolute;inset:0;pointer-events:none;fill:color-mix(in srgb,var(--p) 66%,var(--i))}.v2 .wfx svg{position:absolute;inset:0;width:440px;height:290px;overflow:visible}
+.v2 .wfr{z-index:4;fill:var(--Wx);opacity:0;transition:opacity .12s}.v2:hover .wfr{opacity:1}
+.v2 .wfr .ra polygon{stroke:var(--Kx);stroke-width:3;paint-order:stroke}.v2 .wfr .sbm{fill:var(--YP);opacity:.3}.v2 .wfr .cf polygon{stroke:var(--Kx);stroke-width:7;paint-order:stroke}
+.v2 .wfr .cf{translate:-900px 0;transition:translate .7s cubic-bezier(.3,0,.2,1)}.v2:hover .wfr .cf{translate:760px 0}
+.v2 .bfl{fill:var(--p);opacity:0}.v2 .bolt{fill:var(--YP);stroke:#0b0810;stroke-width:12;paint-order:stroke;opacity:0}
+.v2 .sspin{transform-box:fill-box;transform-origin:50% 50%}
+.v2 .sbm{transform-origin:440px -40px}
+@media(prefers-reduced-motion:no-preference){.v2 .ra{animation:wra 1.5s linear infinite}.v2 .ra.rb{animation-duration:.62s}.v2 .ra.sn{animation-duration:9s}.v2 .ra.sn.rb{animation-duration:4s}
+.v2 .sspin{animation:wsp 60s linear infinite}.v2:hover .sspin{animation-duration:60s}.v2 .sbm{animation:wsb 3s ease-in-out infinite alternate}.v2 .wfx:not(.wfr) .cdr{animation:fa3 6s ease-in-out infinite alternate}
+.v2:hover .bfl{animation:cimp .034s steps(1) .12s}.v2:hover .bolt{animation:wbo 1.5s steps(1) .12s infinite}}
+@media(prefers-reduced-motion:reduce){.v2:hover .wfr{opacity:0}}
+@keyframes wra{to{transform:translate(-128px,400px)}}
+@keyframes wsp{to{transform:rotate(360deg)}}
+@keyframes wsb{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes wbo{0%{opacity:1}8%{opacity:0}13%{opacity:1}24%,100%{opacity:0}}
+.s[data-w=weather][data-theme=red]{--ct:#fff}
+.v2 .fday{position:absolute;top:259px;width:98px;height:27px;display:flex;align-items:center;justify-content:center;gap:2px;color:var(--k);z-index:5}.v2 .fday::before{content:'';position:absolute;inset:0;background:var(--w);transform:skewX(-14deg);z-index:-1}.v2 .fday b{font:400 15px/1 'Archivo Black'}.v2 .fday svg{width:22px;height:22px;flex:none}.v2 .fday:hover{scale:1.24;rotate:-6deg;z-index:8}
+.s[data-w=weather] .tbar{z-index:5}
+/* now */
+.v2 .wan{position:absolute;left:-20px;top:12px;width:240px;height:240px;overflow:visible;transform-origin:40% 100%;transition:transform .7s cubic-bezier(.4,0,.12,1);z-index:2}.v2:hover .wan{transform:translate(-6px,6px) scale(1.2)}
+.v2 .wtm{position:absolute;right:20px;top:8px;height:110px;display:flex;align-items:flex-start;z-index:3}.v2 .wtm i{font:400 80px/1 'Archivo Black';color:#fff;-webkit-text-stroke:6px var(--c0);paint-order:stroke;margin:-2px 0 0 2px}
+.v2 .wic{position:absolute;left:180px;top:20px;width:78px;height:78px;z-index:2;--w:#fff;--k:var(--c0)}.v2 .wic svg{width:100%;height:100%;overflow:visible}
+.v2 .wnm{position:absolute;right:-60px;top:115px;width:326px;height:30px;box-sizing:border-box;padding:0 74px 0 18px;background:var(--c0);color:#fff;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;gap:8px;white-space:nowrap;font:400 18px/1 'Archivo Black';z-index:3}.v2 .wnm em{font:400 18px/1 DotGothic16;color:var(--ct)}.v2 .wnm b{font-weight:400}.v2 .wnm span{margin-left:auto;font-size:16px;color:var(--p)}
+.v2 .wdl{position:absolute;left:160px;top:148px;width:272px;height:96px;color:#fff;z-index:4;transition:transform .4s cubic-bezier(.3,1.2,.4,1),scale .3s,rotate .3s}.v2 .wdl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.v2:hover .wdl{transform:translate(8px,2px)}
+.v2 .wdl p{position:absolute;left:52px;top:32px;margin:0;font:400 20px/1 'Archivo Black';white-space:nowrap}.v2 .wdl span{position:absolute;left:52px;top:59px;font:700 17px/1 Arsenal,sans-serif;white-space:nowrap}
+.v2 .wwh{position:absolute;left:34px;top:0;background:#fff;color:var(--c0);font:400 17px/1 'Archivo Black';padding:4px 12px;rotate:-6deg;clip-path:polygon(6% 0,100% 8%,94% 100%,0 92%)}
+.v2 .wpl{position:absolute;right:8px;top:88px;font:400 13px/1 'Archivo Black';background:#fff;color:var(--c0);padding:5px 9px;rotate:-3deg;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:4}
+/* next hours: the roofs */
+.v2 .wtt{position:absolute;right:44px;top:8px;background:var(--c0);color:#fff;padding:6px 14px;rotate:2deg;font:400 21px/1 'Archivo Black';box-shadow:0 0 0 3px #fff;display:flex;gap:9px;align-items:center;z-index:4}.v2 .wtt b{font-weight:400}.v2 .wtt em{font:400 19px/1 DotGothic16;color:var(--ct)}
+.v2 .hr{position:absolute;bottom:40px;z-index:2;background:var(--c0);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding-bottom:9px;box-sizing:border-box;transform-origin:50% 100%;box-shadow:0 0 0 3px #fff;clip-path:polygon(-20px -90px,calc(100% + 20px) -90px,calc(100% + 20px) 100%,-20px 100%);transition:transform .45s cubic-bezier(.3,1.2,.4,1);transition-delay:calc(var(--n)*25ms)}.v2 .hr::before{content:'';position:absolute;left:-3px;right:-3px;top:-11px;height:12px;background:#fff;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.v2:hover .hr{transform:scaleY(1.05)}.v2 .hr b{font:400 25px/1 'Archivo Black'}.v2 .hr s{text-decoration:none;font:400 14px/1 'Archivo Black';color:var(--p)}.v2 .hr span{font:400 16px/1 'Archivo Black';background:#fff;color:var(--c0);padding:3px 5px}
+.v2 .hr.nw{background:var(--c4);z-index:3}.v2 .hr.nw s{color:#fff}.v2 .hr.wet s{background:var(--ct);color:var(--c0);padding:2px 4px}.v2 .hr:hover{scale:1.1;z-index:6}
+.v2 .wih{position:absolute;left:50%;top:-46px;width:38px;height:38px;margin-left:-19px;overflow:visible;--w:#fff;--k:var(--c0)}.v2 .wdr{position:absolute;left:3px;top:-52px;width:60px;height:60px;overflow:visible}.v2 .wdr path{stroke:var(--ct);stroke-width:4}
+.v2 .wnw{position:absolute;left:0;width:0;height:0;z-index:1}.v2 .wnw .wan{left:-6px;top:0;width:108px;height:102px;z-index:1}.v2:hover .wnw .wan{transform:translateY(-4px) scale(1.3) rotate(4deg)}
+/* today: the status screen */
+.v2 .wst{position:absolute;left:92px;top:-6px;width:256px;height:256px;overflow:visible;transition:transform .5s cubic-bezier(.3,1.2,.4,1);z-index:1}.v2:hover .wst{transform:scale(1.16)}
+.v2 .wsa .wan{left:118px;top:66px;width:204px;height:192px;transform-origin:50% 100%}.v2:hover .wsa .wan{transform:scale(1.18)}
+.v2 .dt4{position:absolute;width:140px;height:102px;z-index:4;color:#fff;transition:transform .45s cubic-bezier(.3,1.2,.4,1)}.v2 .dt4::before{content:'';position:absolute;inset:0;background:var(--c0);z-index:-1;clip-path:polygon(0 0,100% 6%,92% 100%,3% 94%)}.v2 .dt4>span{position:absolute;left:12px;top:8px;z-index:2;font:400 15px/1 'Archivo Black';color:var(--p)}.v2 .dtv{position:absolute;left:14px;top:27px;display:flex;align-items:flex-end;gap:5px}.v2 .dtv em{font:400 14px/1 'Archivo Black';padding-bottom:9px}
+.v2 .dt4>b{position:absolute;left:8px;bottom:-5px;font:400 14px/1 'Archivo Black';background:var(--ct);color:var(--c0);padding:4px 8px;white-space:nowrap;rotate:-2deg}
+.v2 .d0{left:6px;top:8px;rotate:-3deg}.v2 .d1{right:6px;top:10px;rotate:3deg}.v2 .d2{left:8px;top:134px;rotate:2deg}.v2 .d3{right:6px;top:132px;rotate:-3deg}.v2:hover .d0{transform:translate(-4px,-4px)}.v2:hover .d1{transform:translate(4px,-4px)}.v2:hover .d2{transform:translate(-4px,2px)}.v2:hover .d3{transform:translate(4px,2px)}.v2 .dt4:hover{scale:1.1;z-index:6}
+@media(prefers-reduced-motion:no-preference){.v2 .ws1{animation:wsp 70s linear infinite}.v2 .ws2{animation:wsp 46s linear infinite reverse}.v2 .wdr path{animation:wdr .7s linear calc(var(--n)*-.29s) infinite}.v2 .wic svg{animation:wsw 3.4s ease-in-out infinite alternate}.v2 .wih{animation:wsw 2.8s ease-in-out calc(var(--n)*-.6s) infinite alternate}}
+@keyframes wdr{to{transform:translate(-16px,58px)}}
+@keyframes wsw{from{transform:translateY(-2px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}
+.v2 .wtm,.v2 .wic,.v2 .wnm{transition:scale .3s cubic-bezier(.25,1.25,.4,1),rotate .3s cubic-bezier(.25,1.25,.4,1)}.v2 .wtm:hover{scale:1.08;rotate:-3deg}.v2 .wic:hover{scale:1.2;rotate:8deg}.v2 .wnm:hover{scale:1.05;rotate:-1.5deg}.v2 .wdl:hover{scale:1.05;rotate:-1.5deg}
+/* the roof: sky and sun follow the clock and the weather; hover walks you up to the fence */
+.v2 .wsk{fill:var(--c6);transition:fill 1s}.v2 .wsk2{fill:var(--c7);opacity:.45}.v2 .wsun{fill:var(--ct)}.v2 .wst2{opacity:0}.v2 .wlt{fill:var(--c5);opacity:.7}.v2 .wpd{fill:var(--c5);opacity:0}
+.s[data-w=weather][data-nt='1'] .wsk{fill:var(--c1)}.s[data-w=weather][data-nt='1'] .wsk2{fill:var(--c4)}.s[data-w=weather][data-nt='1'] .wst2{opacity:1}.s[data-w=weather][data-nt='1'] .wlt{fill:var(--ct);opacity:1}.s[data-w=weather][data-nt='1'] .wsun{fill:#fff}.s[data-w=weather][data-nt='1'] :is(.wc1,.wc2){opacity:.4}
+.s[data-w=weather][data-k=wet] .wsk{fill:var(--c3)}.s[data-w=weather][data-k=wet] .wsk2{fill:var(--c5)}.s[data-w=weather][data-k=wet] .wsun{opacity:0}.s[data-w=weather][data-k=wet] .wpd{opacity:1}.s[data-w=weather][data-k=wet] .wst2{opacity:0}
+.v2 :is(.wfar,.wmid,.wnear,.wrof){transform-origin:300px 170px;transition:transform .9s cubic-bezier(.4,0,.12,1)}.v2:hover .wfar{transform:scale(1.06)}.v2:hover .wmid{transform:scale(1.18)}.v2:hover .wnear{transform:scale(1.34)}.v2:hover .wrof{transform:scale(1.6) translateY(4px)}
+@media(prefers-reduced-motion:no-preference){.v2 .wc1{animation:wdf 70s ease-in-out infinite alternate}.v2 .wc2{animation:wdf 38s ease-in-out -9s infinite alternate-reverse}}
+@keyframes wdf{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+.v2 .wf-sun:not(.wfr){display:none}
+/* the mouse area stays put while the piece inside moves, so nothing flickers at the edge */
+.v2 .wtm:hover,.v2 .wic:hover,.v2 .wnm:hover,.v2 .wdl:hover{rotate:none}.v2 .wnm:hover{scale:1.04}
+.s[data-w=weather][data-nt='1'] .wsun{fill:var(--c4)}.s[data-w=weather][data-nt='1'] .wf-sun{display:none}
+
+.v2 .wpl{transition:scale .3s cubic-bezier(.25,1.25,.4,1)}.v2 .wpl:hover{scale:1.2}
+/* the bars rise and settle slowly instead of jumping */
+.v2 .hr{transition:transform .7s cubic-bezier(.3,0,.2,1),scale .55s cubic-bezier(.3,0,.2,1)}.v2 .hr:hover{scale:1.05 1.09}.v2 .hr b{transition:scale .5s cubic-bezier(.3,0,.2,1)}.v2 .hr:hover b{scale:1.14}
+.v2:hover .wrof{transform:scale(1.3) translateY(6px)}
+.v2 .wnw .wan{top:-26px}.v2 .wsa .wan{top:64px}
+.v2 .wtm i{pointer-events:none}
+/* the full picture, 804 by 651, its foot behind the bar at the bottom */
+.v2 .wan{left:-22px;top:50px;width:252px;height:auto;transform-origin:35% 100%}.v2:hover .wan{transform:translate(4px,2px) scale(1.12)}
+.v2 .wnw .wan{left:-14px;top:-32px;width:122px;height:auto}.v2:hover .wnw .wan{transform:scale(1.22)}
+.v2 .wsa .wan{left:86px;top:49px;width:250px;height:auto}.v2:hover .wsa .wan{transform:scale(1.12)}
+/* sunbeams fall behind her and the words, everything else falls in front */
+.v2 .wfr:is(.wf-sun,.wf-part,.wf-rain,.wf-storm){z-index:1}.v2 .wfr .sbm{fill:var(--c8);opacity:.26}
+/* hover on this widget is slow and soft: things grow, nothing snaps */
+.v2 .dt4{transition:transform .8s cubic-bezier(.3,0,.12,1),scale .55s cubic-bezier(.3,0,.2,1),rotate .55s cubic-bezier(.3,0,.2,1)}.v2 .dt4:hover{scale:1.1;rotate:0deg}.v2 .dt4::before{transition:background .45s}.v2 .dt4:hover::before{background:var(--c4)}.v2 .dt4>span{transition:color .45s}.v2 .dt4:hover>span{color:#fff}.v2 .dt4>b{transition:scale .55s cubic-bezier(.3,0,.2,1);transform-origin:0 50%}.v2 .dt4:hover>b{scale:1.12}
+.v2 .wtt{transition:scale .5s cubic-bezier(.3,0,.2,1),rotate .5s cubic-bezier(.3,0,.2,1)}.v2 .wtt:hover{scale:1.12;rotate:-1deg}.v2 .wih{transition:scale .5s cubic-bezier(.3,0,.2,1),translate .5s cubic-bezier(.3,0,.2,1);transform-origin:50% 80%}.v2 .hr:hover .wih{scale:1.3;translate:0 -3px}.v2 .hr:hover s{color:#fff}.v2 .hr.wet:hover s{color:#0b0810}.v2 .hr{transition:transform .7s cubic-bezier(.3,0,.2,1),scale .55s cubic-bezier(.3,0,.2,1),background .45s}.v2 .hr:hover{background:var(--c4)}.v2 .hr.nw:hover{background:var(--c5)}.v2 .hr span,.v2 .hr s{transition:scale .5s cubic-bezier(.3,0,.2,1)}.v2 .hr:hover span,.v2 .hr:hover s{scale:1.12}
+/* real colours: rain is blue, the sun is yellow */
+.v2 .hr.wet s{background:#5cb8ff;color:#0b0810}.v2 .wdr path{stroke:#5cb8ff}
+.s[data-w=weather]:not([data-nt='1']) .wsun{fill:#ffcb3d}.v2 .wfr .sbm{fill:#ffe08a}
+/* click Ann: the area over her, and the one star */
+.v2 .wanb{position:absolute;left:24px;top:62px;width:172px;height:150px;padding:0;border:0;background:none;cursor:pointer;z-index:4}.v2 .wans{position:absolute;left:4px;top:58px;width:92px;height:92px;overflow:visible;pointer-events:none;z-index:5}
+.v2 .wnw .wanb{left:0;top:-24px;width:100px;height:82px}.v2 .wnw .wans{left:-10px;top:-40px;width:56px;height:56px}
+.v2 .wsa .wanb{left:136px;top:66px;width:160px;height:150px}.v2 .wsa .wans{left:112px;top:40px;width:80px;height:80px}

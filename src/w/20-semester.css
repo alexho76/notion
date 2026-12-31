@@ -1,0 +1,52 @@
+.v2 .nb{fill:color-mix(in srgb,var(--i) 16%,var(--k))}.v2 .riv{fill:none;stroke:color-mix(in srgb,var(--i) 34%,var(--k));stroke-width:34}
+.v2 .n1,.v2 .n2{fill:none;stroke-width:9;stroke:color-mix(in srgb,var(--i) 62%,var(--k))}.v2 .n2{stroke-width:7;stroke:color-mix(in srgb,var(--p) 34%,var(--k))}
+.v2 .ns{fill:var(--k);stroke:color-mix(in srgb,var(--i) 70%,var(--k));stroke-width:5}
+.v2 .rte{position:absolute;inset:0;width:880px;height:290px;overflow:visible}.v2 .rte path{fill:none;stroke-linejoin:miter}.v2 .ln0{stroke:var(--w);stroke-width:30}.v2 .ln1{stroke:var(--i);stroke-width:18}
+.v2 .trn{position:absolute;left:0;top:0;width:120px;height:56px;offset-rotate:auto;offset-anchor:46% 50%;offset-distance:var(--to);z-index:4;pointer-events:none}.v2 .trn svg{display:block;width:120px;height:56px;overflow:visible}.v2 .tb{fill:var(--YH);stroke:var(--w);stroke-width:7;paint-order:stroke}.v2 .tw{fill:var(--YT)}
+.v2 .trn.br svg,.v2 .trn.br b{scale:.72}.v2 .trn.br b{transform-origin:36px 28px}.v2 .nm.solo1 span{font-size:26px;text-align:center}
+.v2 .trn b{position:absolute;left:24px;top:0;width:64px;height:56px;display:grid;place-items:center;font:400 36px/1 'Archivo Black',DotGothic16;color:var(--YT)}
+@media(prefers-reduced-motion:no-preference){.v2:hover .trn{animation:ride .85s cubic-bezier(.3,.1,.15,1)}}
+@keyframes ride{from{offset-distance:1300px}}
+.v2 .wk{all:unset;position:absolute;width:48px;height:48px;display:grid;place-items:center;cursor:default;z-index:2;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1)}
+.v2 .wk::before,.v2 .wk::after{content:'';position:absolute;inset:0;background:var(--w);clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.v2 .wk::after{inset:5px;background:var(--k)}
+.v2 .wk b{position:relative;z-index:1;font:400 22px/1 'Archivo Black';color:var(--w)}
+.v2 .wk.dn::after{background:var(--i)}.v2 .wk.dn b{color:#fff}
+.v2 .wk.now{opacity:0;width:96px;margin-left:-24px;z-index:4}
+.v2 .wk:hover{scale:1.36;rotate:-10deg;z-index:5}.v2 .wk:not(.now):hover::after{background:var(--w)}.v2 .wk:not(.now):hover b{color:var(--k)}
+.v2 .bkm{position:absolute;width:34px;height:34px;display:grid;place-items:center;z-index:2}.v2 .bkm::before{content:'';position:absolute;inset:3px;background:var(--k);border:4px solid var(--w);transform:rotate(45deg);box-sizing:border-box}.v2 .bkm b{position:relative;font:400 17px/1 DotGothic16;color:var(--w)}
+.v2 .bkm.now{opacity:0}.v2 .bkm:hover{scale:1.6;rotate:14deg}
+/* station name board */
+.v2 .note{position:absolute;left:606px;top:18px;width:254px;background:var(--w);color:var(--k);border:5px solid var(--k);outline:4px solid var(--w);transform:rotate(2deg);transition:transform .34s cubic-bezier(.25,1.45,.4,1),scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1)}
+.v2 .nm{min-height:84px;box-sizing:border-box;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:12px}
+.v2 .nbar{display:block;height:20px;background:var(--i);position:relative}.v2 .nbar::after{content:'';position:absolute;left:50%;top:-4px;width:24px;height:24px;margin-left:-12px;background:var(--YH);outline:4px solid var(--w)}
+.v2:hover .note{transform:rotate(-2deg) scale(1.03)}.v2 .note:hover{scale:1.07;rotate:-2deg}
+.v2 .note b{font:400 66px/1 Anton,'Archivo Black';color:var(--i)}.v2 .note b.w{font-size:42px}
+.v2 .note span{font:400 20px/1.12 'Archivo Black'}.v2 .note small{display:block;font:400 17px/1.2 'Special Elite',monospace;margin-top:4px}
+.v2 .note.hot{background:var(--warn);color:#0b0b0b}.v2 .note.hot b{color:#0b0b0b}.s[data-day='1'] .note:not(.hot) b{color:var(--p)}
+.s[data-w=semester][data-day='1'] .hd{--CUR:var(--i);--CT:#fff}
+/* the marker on the name board is your real progress through teaching */
+.v2 .nbar::after{left:clamp(8px,var(--pc),calc(100% - 8px))}.v2 .nbar{background:linear-gradient(90deg,var(--i) var(--pc),color-mix(in srgb,var(--i) 40%,var(--k)) 0)}
+.v2 .nbar em{position:absolute;right:7px;top:2px;font:400 15px/1 'Archivo Black';color:#fff}
+.v2 .nbar.lf em{right:auto;left:7px}
+/* stops hop as the train goes by */
+@media(prefers-reduced-motion:no-preference){.v2:hover .wk:not(.now) b,.v2:hover .bkm:not(.now) b{animation:hop .26s cubic-bezier(.3,0,.2,1) calc(.12s + var(--n,4)*.035s)}}
+@keyframes hop{40%{transform:translateY(-15px) scale(1.35)}}
+/* Mementos: tunnel ribs. Each rib is 1.5 times the last, so growing by 1.5 loops without a seam */
+.v2 .mtz{fill:none;stroke:color-mix(in srgb,var(--i) 30%,var(--k));transform-origin:470px 150px}.v2 .net{opacity:.55}
+.v2 .trn b{left:4px;top:-20px;width:46px;height:32px;font-size:26px;rotate:-3deg;background:var(--YH);border:3px solid #0b0810}.v2 .trn.br b{scale:1}.v2 .trn.br svg{scale:1}
+@media(prefers-reduced-motion:no-preference){.v2:hover .mtz{animation:mtz .9s linear infinite}.v2 .trn svg{animation:mbus .5s cubic-bezier(.4,0,.6,1) infinite alternate}}
+@keyframes mtz{to{transform:scale(1.5)}}
+@keyframes mbus{from{transform:translateY(0)}to{transform:translateY(-3px) rotate(-1.2deg)}}
+/* parked between semesters: dozing on the line before week 1 or after week 12 */
+.v2 .nxb{top:249px;translate:-50% 0;font-size:16px;rotate:-2deg;white-space:nowrap;pointer-events:none;z-index:3}.v2 .trn.prk svg{transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){.v2 .trn.prk svg{animation:mnap 1.8s ease-in-out infinite alternate}.v2:hover .trn.prk svg{animation:mbus .16s linear infinite alternate}}
+@keyframes mnap{from{transform:scale(1.02,.97)}to{transform:scale(.99,1.03)}}
+/* the bus is a button: click it and it jumps */
+.v2 .mjp{all:unset;display:block;position:relative;width:120px;height:56px;cursor:pointer;pointer-events:auto;transform-origin:46% 88%}.v2 .mjp:focus-visible{outline:4px solid var(--YH);outline-offset:4px}/* grow the button, never .trn: scale on .trn also stretches its place along the line */.v2 .mjp{transition:scale .3s cubic-bezier(.25,1.45,.4,1)}.v2 .wk.now,.v2 .bkm.now{pointer-events:none}.v2 .mjp:hover{scale:1.12}
+.v2 .mdu{position:absolute;left:50px;top:40px;opacity:0;background:var(--w);clip-path:polygon(0 20%,70% 0,100% 80%,30% 100%);pointer-events:none}
+/* extras: life in the tunnel at rest, without zooming */
+.v2 .mtz .mtp{stroke:var(--p);stroke-opacity:0}.v2 .mtz .mth{opacity:.7}.v2 .nrun{fill:none;stroke:var(--p);stroke-width:7;stroke-dasharray:34 6 34 6 34 2600;stroke-dashoffset:200;opacity:.55}
+@media(prefers-reduced-motion:no-preference){.v2 .mtp{animation:mtp 5.200s linear calc(var(--n)*.24s) infinite}.v2 .nrun{animation:nrun 13s linear infinite}.v2 .nrun.r2{animation-duration:17s;animation-delay:-6s}.v2 .nrun.r3{animation-duration:21s;animation-delay:-13s}}
+@keyframes mtp{0%{stroke-opacity:0}5%{stroke-opacity:.6}16%,100%{stroke-opacity:0}}
+@keyframes nrun{from{stroke-dashoffset:200}to{stroke-dashoffset:-2516}}

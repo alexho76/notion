@@ -1,0 +1,35 @@
+/* the deadline banner. --ck is the one colour, everything else is black. The background sits between the two so both show */
+.s[data-w=countdown]{--ck:var(--p);--cb:color-mix(in srgb,var(--i) 62%,#0b0810)}.s[data-w=countdown][data-day='1']{--cb:color-mix(in srgb,var(--i) 20%,#fff)}
+.v2 .cb0{fill:var(--cb)}.v2 .ck{fill:var(--ck)}
+.v2 .clb,.v2 .cev,.v2 .cst,.v2 .cnum{position:absolute;color:var(--ck);white-space:nowrap;transform-origin:0 50%;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1),translate .3s cubic-bezier(.25,1.45,.4,1)}
+/* the game's lettering: Helvetica Bold squeezed and slightly fattened. The black outline is a copy behind, so it never eats the letters */
+.v2 .clb b,.v2 .cev b{--ol:13px;--fat:1.3px;display:block;position:relative;isolation:isolate;font-weight:700;font-family:'Heros Cn','Arial Narrow',sans-serif;-webkit-text-stroke:var(--fat) var(--ck);transform-origin:0 50%}
+.v2 .clb b::before,.v2 .cev b::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#0b0810;-webkit-text-stroke:var(--ol) #0b0810;stroke-linejoin:miter;text-shadow:2px 2px 0 #0b0810,4px 4px 0 #0b0810,6px 6px 0 #0b0810}
+.v2 .clb b,.v2 .cev b{pointer-events:none}.v2 .clb{z-index:1}
+.v2 .clb{left:24px;top:172px}.v2 .clb b{--ol:9px;--fat:.5px;font-size:22px;line-height:1}
+.v2 .cev{left:22px;top:192px;height:48px;display:flex;align-items:center}.v2 .cev b{font-size:49px;line-height:1;letter-spacing:-.022em}
+/* number cards */
+.v2 .cnum{transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1);right:22px;top:150px;height:92px;width:calc(var(--cw)*var(--n));rotate:-13deg;transform-origin:60% 60%}
+.v2 .cnum.cn1{--n:1;--f:84px}.v2 .cnum.cn2{--n:2;--f:78px}.v2 .cnum.cn3{--n:3;--f:62px}.v2 .cnum.cn4{--n:4;--f:50px}.v2 .cnum.cn5{--n:5;--f:41px}.v2 .cnum.nw{--f:44px}
+.v2 .cbk,.v2 .cfr{position:absolute;inset:0}
+.v2 .cnum b{position:absolute;left:calc(var(--k)*var(--cw));top:calc(var(--k)*6px);width:calc(var(--cw) + 1px);height:88px;display:grid;place-items:center}
+.v2 .cbk b{background:#0b0810;outline:10px solid #0b0810;box-shadow:12px 11px 0 #0b0810,14px 13px 0 #0b0810,16px 15px 0 #0b0810}
+.v2 .cfr b{background:var(--ck);color:#0b0810;font:700 var(--f)/1 Heros,Arial,sans-serif;-webkit-text-stroke:calc(var(--f)*.062) #0b0810;stroke-linejoin:miter}
+.v2 .cfr span{letter-spacing:-.02em}.v2 .nw .cfr span{letter-spacing:-.04em}.v2 .nw .cfr b:first-child{z-index:1}.v2 .nw b:first-child span{translate:3px 0}.v2 .nw b:last-child span{translate:-3px 0}
+.v2 .cnum.pk2{cursor:pointer;pointer-events:auto}
+/* strip */
+.v2 .cst{left:-6px;top:241px;width:452px;height:47px;rotate:.6deg;transform-origin:50% 50%}.v2 .cst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.v2 .cst b{position:absolute;left:30px;right:30px;top:5px;height:31px;display:grid;place-items:center;color:#0b0810}.v2 .cst span{font:700 23px/1 Arsenal,Optima,sans-serif;-webkit-text-stroke:.7px #0b0810;transform:scaleX(1.15)}
+.v2 .ccnt{position:absolute;left:314px;top:15px;width:56px;height:26px;display:grid;place-items:center;color:var(--ck);z-index:6}.v2 .ccnt b{position:relative;isolation:isolate;font:700 21px/1 'Heros Cn','Arial Narrow',sans-serif;white-space:nowrap}.v2 .ccnt b::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#0b0810;-webkit-text-stroke:11px #0b0810;stroke-linejoin:miter}
+.v2 .car svg{display:block;width:100%;height:100%;fill:currentColor}.s[data-w=countdown] .car.car{border:0;background:#0b0810;color:var(--ck);box-shadow:none}.s[data-w=countdown] .car.car:hover{background:var(--ck);color:#0b0810}
+.v2 .clb:hover{scale:1.18;rotate:-3deg}.v2 .cst:hover{scale:1.06}.v2 .cev:hover{scale:1.05;rotate:-1.5deg}.v2:hover .cnum{rotate:-9deg;scale:1.07}
+/* Joker. Black, with the thin coloured edge he has in the game */
+.v2 .cty{overflow:visible}.v2 .jkr{fill:#0b0810;filter:drop-shadow(3.5px -1.5px 0 var(--ck))}
+.v2 .cmo{fill:color-mix(in srgb,var(--ck) 46%,var(--cb))}
+.v2 .ctf{fill:color-mix(in srgb,var(--cb) 84%,#0b0810)}.v2 .ctfw{fill:color-mix(in srgb,var(--cb) 86%,var(--ck))}.v2 .ctm{fill:color-mix(in srgb,var(--cb) 58%,#0b0810)}.v2 .ctmw{fill:color-mix(in srgb,var(--cb) 80%,var(--ck))}.v2 .co{fill:color-mix(in srgb,var(--cb) 34%,#0b0810)}.v2 .ctrf{fill:#0b0810}.v2 .ctw{fill:color-mix(in srgb,var(--cb) 62%,#0b0810)}
+.v2 .jf{visibility:hidden}.v2 .jf:nth-child(8){visibility:visible}
+/* the run is driven from the script: hover and he runs, leave and he finishes the stride and hangs in mid leap */
+.v2 .cdl{fill:color-mix(in srgb,var(--ck) 24%,var(--cb))}.v2 .ctk{fill:var(--ck)}
+@media(prefers-reduced-motion:no-preference){.v2 .ctk{animation:ctk 6s steps(1) calc(var(--n)*-1.37s) infinite}.v2 .ctk.bcn{animation:ctk 1.8s steps(1) calc(var(--n)*-.7s) infinite}}
+@keyframes ctk{0%{opacity:1}46%{opacity:0}58%{opacity:1}63%{opacity:0}67%{opacity:1}82%,100%{opacity:0}}
+.v2 .ctoff{fill:color-mix(in srgb,var(--cb) 58%,#0b0810)}
+@media(prefers-reduced-motion:no-preference){.v2 .ctoff{animation:ctk 9s steps(1) calc(var(--n)*-1.07s) infinite}}
