@@ -1,11 +1,24 @@
 /* CLOCK */
-.v2 .xjk,.v2 .xck,.v2 .xsk,.v2 .xhb,.v2 .xsg,.v2 .xas,.v2 .xuf,.v2 .xbt{pointer-events:auto;cursor:pointer}.v2 .xsk{fill:transparent}
-.v2 .xas,.v2 .xuf,.v2 .xsg{transition:scale .22s cubic-bezier(.25,1.6,.4,1)}.v2 .xsg{transform-box:fill-box;transform-origin:50% 0;}.v2 .xsg:hover{scale:1.14}.v2 .xas:hover,.v2 .xuf:hover{scale:1.02}.v2 .xb2{transition:scale .22s}
+.v2 .xjk,.v2 .xck,.v2 .xsk,.v2 .xhb,.v2 .xsg,.v2 .xas,.v2 .xuf,.v2 .xcr{pointer-events:auto;cursor:pointer}.v2 .xsk{fill:transparent}
+.v2 .xsg{transition:scale .22s cubic-bezier(.25,1.6,.4,1)}.v2 .xsg{transform-box:fill-box;transform-origin:50% 0;}.v2 .xsg:hover{scale:1.14}/* they fly, so what grows is inside them: it grows from their own middle */.v2 .xas>*,.v2 .xuf>*{transition:scale .22s cubic-bezier(.25,1.6,.4,1)}.v2 .xas:hover>*,.v2 .xuf:hover>*{scale:1.05}
 .s.hacked .cnr .win,.s.hacked .cnr .shtw,.s.hacked .cwv,.s.hacked .xsg,.hacked .cnr .win,.hacked .cnr .cwv,.hacked .xsg{opacity:0!important;animation:none!important}
-.v2 .xpp,.v2 .ctnl{display:none}.s[data-rush='1'] .xpp{display:block}.xbn,.s:is([data-ph=dusk],[data-ph=eve],[data-ph=deep]) .xbd{display:none}.s:is([data-ph=dusk],[data-ph=eve],[data-ph=deep]) :is(.xbn,.ctnl){display:block}
+.v2 .xpp,.v2 .ctnl{display:none}.s[data-rush='1'] .xpp{display:block}.s:is([data-ph=dusk],[data-ph=eve],[data-ph=deep]) .ctnl{display:block}
 .s:is([data-ph=morn],[data-ph=noon]) .cbm{display:none}
 .v2 .cnr,.v2 .cbm{transition:none}
 .v2 .xmt{display:none}.s[data-ph=morn] .xmt{display:block}
 /* after eleven the street goes to bed: no glow between the houses, only her screen, the bar and the moon */
 .s[data-ph=deep] :is([data-lf=cte],[data-lf=cth]){display:none}.s[data-ph=deep] .cfar{filter:brightness(.62)}.s[data-ph=deep] .cmd{filter:brightness(.55)}
 .s{--xh:var(--ch)}.s[data-theme=red]{--xh:#ff4338}
+/* the road. --prd asphalt, --ppv pavement, --pkb kerb, --pln paint on the road. --ka --kb --kd car colours, --wa --wb people, --ha --hb the stars behind her on TAKE YOUR HEART */
+.s[data-face=city]{--prd:color-mix(in srgb,var(--c6) 50%,var(--c3));--ppv:color-mix(in srgb,var(--c6) 45%,#fff);--pkb:var(--c6);--pln:#fff;--ka:#fff;--kb:var(--c1);--kd:var(--c4);--wa:var(--c0);--wb:var(--c3);--ha:#fff;--hb:var(--c0)}
+.s[data-face=city][data-theme=red]{--prd:color-mix(in srgb,var(--c4) 60%,#fff);--pkb:#fff}
+.s[data-face=city][data-dus='1']{--prd:color-mix(in srgb,var(--c5) 40%,var(--c1));--ppv:color-mix(in srgb,var(--c5) 80%,#ff9d85);--pkb:var(--c7);--ka:#ffeadb;--kb:var(--c0);--kd:var(--c4);--ha:#ffe6d2}
+.s[data-face=city][data-nt='1']{--prd:color-mix(in srgb,var(--c3) 62%,var(--c0));--ppv:color-mix(in srgb,var(--c4) 72%,var(--c0));--pkb:var(--c5);--pln:var(--c7);--ka:var(--c7);--kb:var(--c0);--kd:var(--c5);--wa:#fff;--wb:var(--c6);--ha:var(--c7)}
+.s[data-face=city][data-ph=deep]{--prd:var(--c2);--ppv:var(--c3);--pkb:var(--c4);--pln:var(--c6);--ha:var(--c6)}
+.s[data-face=city][data-ph=dawn]{--ha:#fff;--hb:var(--c4)}
+.xs1{fill:var(--c7)}.xs2{fill:#fff}.xs3{fill:var(--c6)}.s:is([data-nt='1'],[data-dus='1']) .xs1{fill:#ffce80}.s:is([data-nt='1'],[data-dus='1']) .xs3{fill:var(--xh)}
+/* late at night most shops are shut */
+.s[data-ph=deep] :is(.xs1,.xs3){fill:var(--c1)}.s[data-ph=deep] .xs2{fill:#ffce80}
+.xgw{fill:var(--c1)}.s[data-nt='1'] .xgw{fill:var(--c2)}.xgb{fill:var(--c2)}.s:is([data-nt='1'],[data-dus='1']) .xgb{fill:#ffdc9a}
+.xbm{display:none}.s:is([data-nt='1'],[data-dus='1']) .xbm{display:block}.xtl{opacity:.45;stroke:#ff4a5a;stroke-width:0}
+.v2 .xrd{transition:transform 1.1s cubic-bezier(.4,0,.12,1);transform-origin:215px 250px}.v2:hover .xrd{transform:scale(1.08)}

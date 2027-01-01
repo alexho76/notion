@@ -25,11 +25,8 @@
 @keyframes lfc{0%{opacity:0;transform:translate(var(--x0),var(--y0))}1%{opacity:1}6%{opacity:1}9%,100%{opacity:0;transform:translate(var(--x1),var(--y1))}}
 /* steam: a soft wisp that rises, grows and thins out */
 .lfk{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-/* a firework, far away, now and then */
-.lfx{opacity:0;transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:no-preference){.lfk{animation:lfk var(--d,7s) ease-out calc(var(--n,0)*-1s) infinite}.lfx{animation:lfx var(--d,17s) cubic-bezier(.1,.7,.3,1) calc(var(--n,0)*-1s) infinite}}
+@media(prefers-reduced-motion:no-preference){.lfk{animation:lfk var(--d,7s) ease-out calc(var(--n,0)*-1s) infinite}}
 @keyframes lfk{0%{opacity:0;transform:translate(0,0) scale(.35,.3)}25%{opacity:var(--o,.7)}100%{opacity:0;transform:translate(var(--x,8px),var(--y,-26px)) scale(1.25,1.15)}}
-@keyframes lfx{0%{opacity:0;transform:scale(.05)}.6%{opacity:1}7%{opacity:.95;transform:scale(1)}13%,100%{opacity:0;transform:scale(1.08) translateY(9px)}}
 /* flat clouds make way for the painted ones */
 .s[data-w=clock][data-face=shibuya] .pcd{display:none}
 .lfo{opacity:0;transform-box:fill-box;transform-origin:center}
@@ -87,3 +84,6 @@
 .s[data-w=weather]:has(.wf-cloud,.wf-fog,.wf-snow) :is(.wsun,.lw-glow){opacity:.3}.wxnk{fill:var(--c0);opacity:0}.s[data-w=weather][data-k=wet][data-nt='1'] .wxnk{opacity:.58}
 /* Station in a tunnel: no daylight in the carriage */
 .s[data-tun='1'] .sti .hq{visibility:hidden}
+/* the headers stand on the bare page: the comet lights up and goes out inside the frame, so its tail is never cut */
+.s[data-w=header] .lfc{animation-name:hcmt}
+@keyframes hcmt{0%{opacity:0;transform:translate(var(--x0),var(--y0))}2%{opacity:0}3.500%{opacity:.9}4.600%{opacity:.9}5.800%{opacity:0}9%,100%{opacity:0;transform:translate(var(--x1),var(--y1))}}

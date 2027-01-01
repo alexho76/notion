@@ -41,3 +41,6 @@
 @keyframes htoj{0%,100%{transform:translateY(12px) rotate(0)}45%{transform:translateY(-22px) rotate(9deg)}}
 @keyframes heaj{0%,44%,100%{transform:translateY(64px)}52%,86%{transform:none}69%{transform:translateY(7px)}}
 .v2 .hgst{fill:var(--YH)}.v2[data-theme=red] .hgst{fill:#fff}
+/* to-do: the outlines light up from the inside out */
+@media(prefers-reduced-motion:no-preference){.v2 .hrg{animation:hrg 2.4s steps(1) calc(var(--n)*.3s - 2.4s) infinite}}
+@keyframes hrg{0%{opacity:1}45%{opacity:.6}70%,100%{opacity:.28}}

@@ -5,7 +5,7 @@ const jt=(x,y,s,t,c,e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${Cq(
 /* rooms: ROOM.x() is the drawing on its own, ROOMON.x(el) gives a function to run on every frame. Time of day shows them too */
 const ROOM={},ROOMON={};
 /* seconds as a smooth number, so things can be on time to the second */
-const secs=t=>{const a=P.get('at');return a?(now().x+t)%60:(Date.now()/1000)%60};
+const secs=t=>{if(FAKE)return((Date.now()-FAKE.t)/1e3)%60;const a=P.get('at');return a?(now().x+t)%60:(Date.now()/1000)%60};
 /* how full this part of the day is, 0 to 1 */
 const partU=t=>{const p=part(t.h);let a=t.h,b=t.h+1;while(a>0&&part(a-1)===p)a--;while(b<24&&part(b)===p)b++;return(t.h*60+t.m+t.x/60-a*60)/((b-a)*60)};
 

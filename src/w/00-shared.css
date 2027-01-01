@@ -6,7 +6,7 @@
 .v2 .fr .ab,.v2 .fr .tg{pointer-events:auto}
 .v2 .hd,.v2 .tg,.v2 .it{cursor:default;pointer-events:auto;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1),translate .3s cubic-bezier(.25,1.25,.4,1)}
 .v2 .hd{position:absolute;display:flex;flex-direction:column;align-items:flex-start;transform-origin:20% 60%}
-.v2 .hd:hover{scale:1.07;rotate:3deg}
+.v2 .hd:hover{scale:1.07;rotate:3deg}/* the title leans from its left end, so its far end moves most: an unseen margin keeps the mouse on it */.v2 .hd:hover::after{content:'';position:absolute;inset:-18px -12px;z-index:-1;pointer-events:auto}
 .v2 .hd .ls{flex:none;white-space:nowrap;transform-origin:0 50%}
 .v2 .tg{position:absolute;white-space:nowrap;font:400 20px/1 'Archivo Black';background:var(--w);color:var(--k);padding:6px 12px 7px;box-shadow:5px 5px 0 var(--k);z-index:3}
 .v2 .tg.dk{background:var(--k);color:var(--w);box-shadow:5px 5px 0 color-mix(in srgb,var(--i) 45%,#000)}
@@ -14,7 +14,8 @@
 .v2 .tg:hover{scale:1.22;rotate:-7deg;z-index:6}
 /* the pink clickable plate, same as TODAY on the calendar */
 .v2 .mini:not(.ghost){background:var(--YB,var(--HOT));color:var(--YC,var(--HT));z-index:7}
-.v2 .mini:hover,.v2 .mini:not(.ghost):hover{scale:1.2;rotate:-5deg}
+.v2 .mini:hover,.v2 .mini:not(.ghost):hover{scale:1.2;rotate:none;translate:none}
+/* calendar: a day jumps up when pointed at. An unseen margin (hold, in the script) keeps the mouse on it where it stood, or it drops the mouse and jumps again. The title letters grow in place */.cd>.egc{position:absolute;inset:-3px -3px -12px;z-index:-2}.cd.td>.egc{bottom:-24px}.s[data-w=calendar]:hover .fr .l:hover{translate:none;scale:1.14}
 .v2 .stage{position:absolute;inset:0;pointer-events:none}
 /* silhouettes: three tones close to the flat segment */
 .v2 .z1{fill:color-mix(in srgb,var(--rk) 14%,var(--fl))}.v2 .z2{fill:color-mix(in srgb,var(--rk) 27%,var(--fl))}.v2 .z3{fill:color-mix(in srgb,var(--rk) 42%,var(--fl))}.v2 .zl{fill:color-mix(in srgb,var(--lt) 26%,var(--fl))}
@@ -62,7 +63,7 @@
 .v2 .set[hidden]{display:none!important}
 /* small pieces that also answer the mouse */
 .v2 .cdots,.v2 .mds,.v2 .qnm{pointer-events:auto;transition:scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1),transform .34s cubic-bezier(.25,1.5,.4,1)}
-.v2 .ab.it:hover{scale:1.08;rotate:3deg}.v2 .cdots:hover{scale:1.35;rotate:4deg}.v2 .mds.mds:hover{scale:1.06;rotate:3deg}.v2 .qnm:hover{scale:1.12;rotate:3deg}
+.v2 .ab.it:hover{scale:1.08;rotate:3deg}.v2 .cdots:hover{scale:1.35;rotate:4deg}.v2 .mds.mds:hover{scale:1.06}.v2 .qnm:hover{scale:1.12;rotate:3deg}
 .v2 .qpad{transition:transform .36s cubic-bezier(.25,1.45,.4,1),scale .3s cubic-bezier(.25,1.45,.4,1),rotate .3s cubic-bezier(.25,1.45,.4,1)}.v2 .qpad:hover{scale:1.025;rotate:-1.5deg}
 .v2 .cdots,.v2 .mds{transform-origin:0 50%}
 .v2 .set .sfut{position:absolute;left:5%;bottom:0;height:62%;zoom:1!important;overflow:visible;pointer-events:none;display:none}

@@ -9,7 +9,7 @@ async def main():
     b=await p.chromium.launch(args=['--allow-file-access-from-files']);sem=asyncio.Semaphore(4)
     async def go(q):
       async with sem:
-        w=q.split('&')[0];W,HH=(480,600) if w=='menu' else (1000,330) if w in('semester','music') else (1000,171) if q=='header&h=courses' else (760,240) if w=='header' else (720,475)
+        w=q.split('&')[0];W,HH=(480,600) if w=='menu' else (1000,330) if w in('semester','music') else (1000,193) if q=='header&h=courses' else (880,300) if w=='header' else (720,475)
         pg=await b.new_page(viewport={'width':W,'height':HH});await pg.route('**/api.open-meteo.com/**',lambda r:r.fulfill(path=os.path.join(H,'weather-rain.json'),content_type='application/json'));await pg.goto(U+'?w='+q);await pg.mouse.move(3,HH-3);await pg.wait_for_timeout(1200)
         T="i=>{const e=[...document.querySelectorAll('.s .fr :is(%s)')][i],c=getComputedStyle(e),b=getComputedStyle(e,'::before');return[c.transform,c.scale,c.rotate,c.translate,b.opacity].join()}"%P
         L=await pg.evaluate("()=>[...document.querySelectorAll('.s .fr :is(%s)')].map((e,i)=>{const r=e.getBoundingClientRect();return{i,n:e.className+' '+e.textContent.trim().slice(0,16),x:r.x+r.width/2,y:r.y+r.height/2,v:r.width>0&&!e.closest('.flipw')}})"%P);dead=[];hid=[]

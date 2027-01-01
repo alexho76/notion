@@ -56,3 +56,6 @@ Base link: https://alexho76.github.io/notion/
 Clock faces: add `&face=` moment, cafe, station, shibuya, city, orbit or blade. Colours: `&theme=` sakura, purple, red, vapor or mint, and `&mode=` day or night.
 
 Open the base link with nothing after it to see the gallery.
+
+## Preview other times of day
+Open the page without `?w=`, choose Page preview, and use the two rows of arrows under the clock: the first flips through the clocks, the second through eight times of day. NOW goes back to the real time. It is only for looking: embedded widgets always show the real time.

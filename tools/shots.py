@@ -8,8 +8,8 @@ import sys,os,asyncio,io,time
 from PIL import Image
 from playwright.async_api import async_playwright
 w,kind,out=sys.argv[1:4];X=dict(a.split('=',1) for a in sys.argv[4:])
-AS={'countdown':(440,290),'clock':(440,290),'weather':(440,290),'roulette':(440,290),'semester':(880,290),'units':(1000,450),'quote':(880,290),'menu':(480,600),'calendar':(880,600),'header':(1400,240)}[w]
-if w=='header' and X.get('h') in('database','reminders','goals'):AS=(760,240)
+AS={'countdown':(440,290),'clock':(440,290),'weather':(440,290),'roulette':(440,290),'semester':(880,290),'units':(1000,450),'quote':(880,290),'menu':(480,600),'calendar':(880,600),'header':(1556,300)}[w]
+if w=='header' and X.get('h') in('database','reminders','goals'):AS=(880,300)
 def at(W):return W,round(W*AS[1]/AS[0])
 base=at(720 if AS[0]<500 else 1000)
 if w=='menu':base=(480,600)

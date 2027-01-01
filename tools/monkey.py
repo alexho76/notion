@@ -1,8 +1,9 @@
 """Random moves and clicks all over every widget, at several hours. Lists every script error and every widget that ends up empty."""
-import asyncio,os,random
+import asyncio,os,random,sys
 from playwright.async_api import async_playwright
 U='file:///'+os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','live_test.html').replace('\\','/')
-Q=['clock&face=%s&at=%s'%(f,h) for f in 'moment cafe station shibuya city orbit blade'.split() for h in('06:40','12:40','18:40','23:40')]+['clock&face=city&at=15:40&today=2026-10-31','clock&face=city&at=21:40&today=2026-12-25']+['header&h='+h for h in 'todo schedule courses database reminders goals'.split()]+['countdown','weather','roulette','menu','units','map','music','semester','calendar']
+Q=['clock&face=%s&at=%s'%(f,h) for f in 'moment cafe station shibuya city orbit blade'.split() for h in('06:40','12:40','18:40','23:40')]+['header&h='+h for h in 'todo schedule courses database reminders goals'.split()]+['countdown','weather','roulette','menu','units','map','music','semester','calendar']
+Q=[q for q in Q if not sys.argv[1:] or any(a in q for a in sys.argv[1:])]  # words in the address, e.g. face=city
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--allow-file-access-from-files']);sem=asyncio.Semaphore(4);bad=0
